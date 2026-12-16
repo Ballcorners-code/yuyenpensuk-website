@@ -306,8 +306,8 @@
                         <span class="text-xs font-bold">LINE</span>
                     </a>
 
-                    <!-- Clear Customer Contact Notification Button -->
-                    <button onclick="openNotificationAlerts()" id="inquiry-alert-btn" class="relative h-9 px-3.5 rounded-full bg-amber-300/95 hover:bg-amber-200 text-amber-950 inline-flex items-center gap-1.5 transition-all border border-amber-200 shadow-md whitespace-nowrap shrink-0" title="แจ้งเตือนลูกค้าติดต่อเข้ามาในเว็บไซต์">
+                    <!-- Admin-Only Private Notification Button (Hidden from general public visitors) -->
+                    <button onclick="openNotificationAlerts()" id="inquiry-alert-btn" class="hidden relative h-9 px-3.5 rounded-full bg-amber-300/95 hover:bg-amber-200 text-amber-950 inline-flex items-center gap-1.5 transition-all border border-amber-200 shadow-md whitespace-nowrap shrink-0" title="แจ้งเตือนข้อความลูกค้าใหม่ (เฉพาะผู้ดูแลระบบ)">
                         <svg class="w-4 h-4 text-amber-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                         <span class="text-xs font-extrabold">แจ้งเตือน</span>
                         <span id="inquiry-alert-badge" class="min-w-[20px] h-[20px] px-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow ring-2 ring-white animate-pulse">1</span>
@@ -985,7 +985,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.2.04</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.2.06</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1131,9 +1131,12 @@
                     <span>ยอดสุทธิโดยประมาณ</span>
                     <span id="cart-total" class="text-yuyen-emerald">0 ฿</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2 pt-2">
-                    <button onclick="copyCartToLine()" class="py-2.5 px-3 rounded-xl bg-[#06C755] text-white text-xs font-bold hover:opacity-95">คัดลอกส่ง LINE</button>
-                    <button onclick="printA4Quotation()" class="py-2.5 px-3 rounded-xl bg-yuyen-dark text-white text-xs font-bold hover:bg-yuyen-primary">พิมพ์ใบสรุป A4</button>
+                <div class="space-y-2 pt-2">
+                    <button type="button" onclick="submitCartToAdmin()" class="w-full py-2.5 px-3 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-extrabold shadow-xs transition-colors">ส่งรายการขอใบเสนอราคาถึงวิศวกร (แจ้งเตือนทันที)</button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="copyCartToLine()" class="py-2.5 px-3 rounded-xl bg-[#06C755] text-white text-xs font-bold hover:opacity-95">คัดลอกส่ง LINE</button>
+                        <button type="button" onclick="printA4Quotation()" class="py-2.5 px-3 rounded-xl bg-yuyen-dark text-white text-xs font-bold hover:bg-yuyen-primary">พิมพ์ใบสรุป A4</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1287,27 +1290,91 @@
         </div>
     </div>
 
-    <!-- ==================== ADMIN CMS PANEL MODAL (FULL MANAGEMENT V.2.04) ==================== -->
+    <!-- ==================== CUSTOMER INQUIRY SENT CONFIRMATION MODAL (V.2.06) ==================== -->
+    <div id="inquiry-success-modal" onclick="if(event.target===this) closeInquirySuccessModal()" class="hidden fixed inset-0 z-50 bg-[#02150B]/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#F8FDFA] rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl relative border-2 border-yuyen-lime/80 text-center">
+            <button type="button" onclick="closeInquirySuccessModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-emerald-100 hover:bg-emerald-200 text-yuyen-dark font-bold">✕</button>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yuyen-dark to-yuyen-emerald text-yuyen-bright mx-auto flex items-center justify-center shadow-lg">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="space-y-1.5">
+                <h3 class="text-xl font-extrabold text-yuyen-dark">ส่งข้อมูลติดต่อเรียบร้อยแล้ว!</h3>
+                <p id="inq-success-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">ระบบบันทึกข้อมูลและแจ้งเตือนไปยังทีมวิศวกร บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด เรียบร้อยแล้วครับ</p>
+            </div>
+            <div id="inq-success-preview" class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-left text-xs text-yuyen-dark space-y-1 max-h-40 overflow-y-auto"></div>
+            <div id="inq-success-line-wrap" class="space-y-2 pt-1">
+                <button type="button" onclick="forwardLastInquiryToLine()" class="w-full py-3.5 px-4 rounded-2xl bg-[#06C755] hover:bg-[#05B04B] text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                    <span>คัดลอก & เปิดแชท LINE ส่งถึงวิศวกรทันที</span>
+                </button>
+                <p class="text-[11px] text-slate-500">ระบบคัดลอกข้อความให้อัตโนมัติ สามารถกดวาง (Paste) ในแชท LINE บริษัทได้ทันที</p>
+            </div>
+            <button type="button" onclick="closeInquirySuccessModal()" class="w-full py-2.5 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-yuyen-dark text-xs font-bold">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- ==================== GOOGLE APPS SCRIPT HELPER MODAL (EMAIL + SHEETS + LINE MESSAGING API V.2.06) ==================== -->
+    <div id="gas-script-modal" onclick="if(event.target===this) closeGasScriptModal()" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-[#F8FDFA] rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
+            <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-extrabold text-base">โค้ด Google Apps Script สำเร็จรูป (แจ้งเตือนเข้าอีเมล + Google Sheets + LINE OA)</h3>
+                    <p class="text-[11px] text-emerald-200">ติดตั้งฟรีบนบัญชี Google ของบริษัท ไม่ต้องเช่าเซิร์ฟเวอร์</p>
+                </div>
+                <button type="button" onclick="closeGasScriptModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+                    <div class="font-extrabold text-yuyen-dark text-sm">ขั้นตอนติดตั้ง 4 ขั้นตอน (ใช้เวลา ~2 นาที):</div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-700">
+                        <li>เข้าเว็บไซต์ <strong>https://script.google.com</strong> ด้วยบัญชี Google ของบริษัท → กด <strong>โครงการใหม่ (New project)</strong></li>
+                        <li>ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดด้านล่างนี้ลงไป (หากต้องการแจ้งเตือนเข้า LINE OA ด้วย ให้ใส่ค่า <code>LINE_CHANNEL_TOKEN</code> และ <code>LINE_TARGET_ID</code> ในบรรทัดบนสุด)</li>
+                        <li>กดปุ่มสีน้ำเงิน <strong>การทำให้ใช้งานได้ (Deploy)</strong> → <strong>รายการใหม่ (New deployment)</strong> → เลือกประเภท <strong>เว็บแอป (Web app)</strong> → ช่องผู้มีสิทธิ์เข้าถึงเลือก <strong>ทุกคน (Anyone)</strong> → กดยืนยันและอนุญาตสิทธิ์</li>
+                        <li>คัดลอก <strong>URL เว็บแอป (ลงท้ายด้วย /exec)</strong> มาวางในช่อง <em>Google Apps Script Web App URL</em> ในระบบหลังบ้านแล้วกดบันทึก</li>
+                    </ol>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-yuyen-dark">โค้ด Code.gs (ตั้งค่าอีเมลผู้รับให้อัตโนมัติแล้ว):</span>
+                    <button type="button" onclick="copyGasScriptCode()" class="px-4 py-1.5 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white font-bold shadow-xs">คัดลอกโค้ดทั้งหมด</button>
+                </div>
+                <pre id="gas-script-code-box" class="p-4 rounded-2xl bg-[#042413] text-emerald-100 text-[11px] font-mono overflow-x-auto leading-relaxed select-all border border-emerald-800"></pre>
+            </div>
+            <div class="px-6 py-3.5 bg-emerald-50 border-t border-emerald-200 flex justify-end gap-2">
+                <button type="button" onclick="copyGasScriptCode()" class="px-4 py-2 rounded-xl bg-yuyen-lime hover:bg-yuyen-bright text-yuyen-dark text-xs font-extrabold">คัดลอกโค้ด</button>
+                <button type="button" onclick="closeGasScriptModal()" class="px-4 py-2 rounded-xl bg-yuyen-dark text-white text-xs font-bold">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN CMS PANEL MODAL (FULL MANAGEMENT V.2.06) ==================== -->
     <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.2.04</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.2.06</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="switchAdminTab('inbox')" id="admin-header-inbox-pill" class="inline-flex items-center gap-1.5 text-xs bg-amber-300 hover:bg-amber-200 text-amber-950 px-3 py-1.5 rounded-lg font-extrabold shadow-xs transition-colors" title="เปิดกล่องข้อความลูกค้า">
+                        <svg class="w-3.5 h-3.5 text-amber-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span id="admin-header-inbox-text">กล่องข้อความใหม่ (1)</span>
+                    </button>
                     <label class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg font-semibold cursor-pointer">
                         นำเข้าข้อมูล (.JSON)
                         <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
                     </label>
                     <button onclick="exportBackupJSON()" class="text-xs bg-yuyen-lime hover:bg-yuyen-bright text-yuyen-dark px-3 py-1.5 rounded-lg font-bold">สำรองข้อมูล (.JSON)</button>
+                    <button type="button" onclick="minimizeAdminPanel()" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg font-semibold" title="ซ่อนหน้าต่างหลังบ้านชั่วคราวโดยยังคงสถานะเข้าระบบไว้">ดูหน้าเว็บ</button>
                     <button onclick="logoutAdmin()" class="text-xs bg-amber-400/90 hover:bg-amber-300 text-amber-950 px-3 py-1.5 rounded-lg font-bold">ออกจากระบบ</button>
                     <button onclick="closeAdminPanel()" class="p-1.5 rounded-lg hover:bg-white/10 font-bold" title="ปิดและออกจากระบบ">✕</button>
                 </div>
             </div>
 
             <div class="bg-emerald-50 px-5 py-2.5 flex flex-wrap gap-1.5 border-b border-emerald-200 text-xs font-bold">
-                <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="admin-tab-btn px-3 py-2 rounded-xl bg-yuyen-dark text-white">กล่องข้อความ (<span id="admin-inbox-count">0</span>)</button>
+                <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="admin-tab-btn px-3 py-2 rounded-xl bg-yuyen-dark text-white inline-flex items-center gap-1.5">
+                    <span>กล่องข้อความ (<span id="admin-inbox-count">0</span>)</span>
+                    <span id="admin-tab-unread-badge" class="px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px] font-extrabold">ใหม่ 1</span>
+                </button>
                 <button onclick="switchAdminTab('content')" id="tab-btn-content" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">ข้อความหน้าแรก & สถิติ</button>
                 <button onclick="switchAdminTab('brand')" id="tab-btn-brand" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">โลโก้ ภาพ Hero & รหัสผ่าน</button>
                 <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">สินค้า & ราคาแอร์</button>
@@ -1318,12 +1385,68 @@
             </div>
 
             <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-                <!-- TAB 1: INBOX -->
+                <!-- TAB 1: INBOX (PRIVATE ADMIN NOTIFICATION & MESSAGE CENTER V.2.06) -->
                 <div id="admin-tab-inbox" class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-extrabold text-yuyen-dark">รายการลูกค้าติดต่อเข้ามาในเว็บไซต์</h4>
-                        <button onclick="markAllInquiriesRead()" class="text-xs font-bold text-yuyen-emerald hover:underline">ทำเครื่องหมายว่าอ่านแล้วทั้งหมด</button>
+                    <div class="p-4 rounded-2xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-extrabold text-sm sm:text-base text-yuyen-dark">กล่องข้อความแจ้งเตือนลูกค้า (เฉพาะผู้ดูแลระบบ)</h4>
+                                <span id="notif-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">ยังไม่ได้เชื่อม Webhook อีเมล/LINE</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ตั้งค่าให้ส่งแจ้งเตือนเข้า <strong>อีเมล</strong> และ <strong>LINE</strong> อัตโนมัติทันทีเมื่อมีลูกค้ากรอกติดต่อหน้าเว็บไซต์</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="toggleInboxNotifSettings()" class="px-3.5 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs">
+                                <span>ตั้งค่าแจ้งเตือนเข้าอีเมล & LINE</span>
+                            </button>
+                            <div class="inline-flex rounded-xl bg-emerald-50 p-1 border border-emerald-200 text-xs font-bold">
+                                <button type="button" onclick="setInboxFilter('all')" id="inbox-filter-all" class="px-3 py-1 rounded-lg bg-yuyen-dark text-white">ทั้งหมด</button>
+                                <button type="button" onclick="setInboxFilter('unread')" id="inbox-filter-unread" class="px-3 py-1 rounded-lg text-yuyen-dark hover:bg-emerald-100">ยังไม่อ่าน</button>
+                                <button type="button" onclick="setInboxFilter('read')" id="inbox-filter-read" class="px-3 py-1 rounded-lg text-yuyen-dark hover:bg-emerald-100">อ่านแล้ว</button>
+                            </div>
+                            <button type="button" onclick="markAllInquiriesRead()" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-yuyen-dark text-xs font-bold">อ่านแล้วทั้งหมด</button>
+                        </div>
                     </div>
+
+                    <!-- Email & LINE Automatic Alert Configuration Card (V.2.06) -->
+                    <div id="inbox-notif-settings-panel" class="p-5 rounded-2xl bg-emerald-50/90 border-2 border-yuyen-lime/70 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-3">
+                            <div>
+                                <h5 class="font-extrabold text-sm text-yuyen-dark">ตั้งค่าส่งแจ้งเตือนเข้าอีเมล & LINE อัตโนมัติ (เมื่อลูกค้าติดต่อมา)</h5>
+                                <p class="text-[11px] text-slate-600">รองรับทั้ง <strong>Google Apps Script Web App</strong> (ส่งอีเมล + บันทึก Google Sheets + แจ้งเตือน LINE OA พร้อมกัน) และ <strong>Web3Forms</strong></p>
+                            </div>
+                            <button type="button" onclick="openGasScriptModal()" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-xs">
+                                ดู & คัดลอกโค้ด Google Apps Script (อีเมล + LINE)
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-yuyen-dark mb-1">1. อีเมลรับแจ้งเตือน (Recipient Email)</label>
+                                <input id="cfg-notif-email" type="email" placeholder="yuyenpensuk.th@gmail.com" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-yuyen-dark mb-1">2. Google Apps Script Web App URL (แนะนำ — อีเมล + LINE)</label>
+                                <input id="cfg-notif-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-yuyen-dark mb-1">3. Web3Forms Access Key (ทางเลือกส่งเข้าอีเมลอย่างเดียว)</label>
+                                <input id="cfg-notif-web3-key" type="text" placeholder="เช่น xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-yuyen-dark cursor-pointer select-none">
+                                <input id="cfg-notif-line-btn" type="checkbox" checked class="w-4 h-4 accent-yuyen-emerald rounded">
+                                <span>แสดงปุ่มให้ลูกค้ากดส่งรายละเอียดเข้าแชท LINE บริษัททันทีหลังกรอกฟอร์ม</span>
+                            </label>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="testNotificationDispatch()" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-yuyen-dark text-xs font-bold">ทดสอบส่งแจ้งเตือน</button>
+                                <button type="button" onclick="saveNotificationConfig()" class="px-5 py-2 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-extrabold shadow-xs">บันทึกการตั้งค่าแจ้งเตือน</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="admin-inbox-list" class="space-y-3"></div>
                 </div>
 
@@ -2052,6 +2175,12 @@
             adminPass: '1234',
             marqueeSpeed: '28s',
             clients: [{"id": 301, "name": "ศูนย์การแพทย์บูรพา", "type": "โรงพยาบาล & คลินิก", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8cmVjdCB4PSIxNCIgeT0iMTgiIHdpZHRoPSI1NCIgaGVpZ2h0PSI1NCIgcng9IjE0IiBmaWxsPSIjMEQ1QzMxIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik00MSAyOXYzMk0yNSA0NWgzMiIgc3Ryb2tlPSIjOThEODRFIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICAgICAgICA8dGV4dCB4PSI4MCIgeT0iNDMiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwNjNCMUYiPkJVUkFQSEE8L3RleHQ+CiAgICAgICAgICAgIDx0ZXh0IHg9IjgwIiB5PSI2MSIgZm9udC1mYW1pbHk9IlByb21wdCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE2N0Q0MiI+TUVESUNBTCBDRU5URVI8L3RleHQ+CiAgICAgICAgPC9zdmc+"}, {"id": 302, "name": "เดอะ ไลท์เฮาส์ พร็อพเพอร์ตี้", "type": "อาคารสำนักงาน", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjQxLDE0IDU4LDcyIDI0LDcyIiBmaWxsPSIjMDYzQjFGIi8+CiAgICAgICAgICAgIDxwb2x5Z29uIHBvaW50cz0iNDEsMjQgNTAsNTIgMzIsNTIiIGZpbGw9IiM3QkMxNDIiLz4KICAgICAgICAgICAgPGNpcmNsZSBjeD0iNDEiIGN5PSIyMCIgcj0iNSIgZmlsbD0iIzk4RDg0RSIvPgogICAgICAgICAgICA8dGV4dCB4PSI3MiIgeT0iNDMiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwNjNCMUYiPkxJR0hUSE9VU0U8L3RleHQ+CiAgICAgICAgICAgIDx0ZXh0IHg9IjcyIiB5PSI2MCIgZm9udC1mYW1pbHk9IlByb21wdCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNDc1NTY5Ij5QUk9QRVJUWSBHUk9VUDwvdGV4dD4KICAgICAgICA8L3N2Zz4="}, {"id": 303, "name": "สยาม ออโต้ โมทีฟ", "type": "โชว์รูมรถยนต์", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ1IiByPSIyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEY0QzgxIiBzdHJva2Utd2lkdGg9IjYiLz4KICAgICAgICAgICAgPHBhdGggZD0iTTIzIDQ1aDM4TTQyIDIwdjUwIiBzdHJva2U9IiMxOEI3QjIiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICAgICAgICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ1IiByPSI3IiBmaWxsPSIjMEY0QzgxIi8+CiAgICAgICAgICAgIDx0ZXh0IHg9Ijc4IiB5PSI0MyIgZm9udC1mYW1pbHk9IlByb21wdCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzBGNEM4MSI+U0lBTSBBVVRPPC90ZXh0PgogICAgICAgICAgICA8dGV4dCB4PSI3OCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBFNzQ5MCI+U0hPV1JPT00gJmFtcDsgU0VSVklDRTwvdGV4dD4KICAgICAgICA8L3N2Zz4="}, {"id": 304, "name": "เอเพ็กซ์ อินดัสเทรียล เทค", "type": "โรงงานอุตสาหกรรม", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8cmVjdCB4PSIxNiIgeT0iMjAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjMUUyOTNCIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0yNiA1NmwxNS0yNiAxNSAyNmgtOWwtNi0xMS02IDExeiIgZmlsbD0iIzdCQzE0MiIvPgogICAgICAgICAgICA8dGV4dCB4PSI3NiIgeT0iNDMiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxRTI5M0IiPkFQRVggVEVDSDwvdGV4dD4KICAgICAgICAgICAgPHRleHQgeD0iNzYiIHk9IjYwIiBmb250LWZhbWlseT0iUHJvbXB0LCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM2NDc0OEIiPklORFVTVFJJQUwgQ09SUC48L3RleHQ+CiAgICAgICAgPC9zdmc+"}, {"id": 305, "name": "กรีนพาร์ค ออฟฟิศ ทาวเวอร์", "type": "อาคารพาณิชย์", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8cmVjdCB4PSIxOCIgeT0iMjYiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0NCIgcng9IjMiIGZpbGw9IiMwRDVDMzEiLz4KICAgICAgICAgICAgPHJlY3QgeD0iMzgiIHk9IjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iNTQiIHJ4PSIzIiBmaWxsPSIjMTY3RDQyIi8+CiAgICAgICAgICAgIDxyZWN0IHg9IjU5IiB5PSIzNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0iIzdCQzE0MiIvPgogICAgICAgICAgICA8dGV4dCB4PSI4MCIgeT0iNDMiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwNjNCMUYiPkdSRUVOUEFSSzwvdGV4dD4KICAgICAgICAgICAgPHRleHQgeD0iODAiIHk9IjYwIiBmb250LWZhbWlseT0iUHJvbXB0LCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNjdENDIiPk9GRklDRSBUT1dFUjwvdGV4dD4KICAgICAgICA8L3N2Zz4="}, {"id": 306, "name": "เมโทร รีเทล พลาซ่า", "type": "ศูนย์การค้า & รีเทล", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8cmVjdCB4PSIxNiIgeT0iMjAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgcng9IjI1IiBmaWxsPSIjMEQ5NDg4Ii8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0yOCA1NFYzNGwxMyAxMiAxMy0xMnYyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICAgICAgICA8dGV4dCB4PSI3NiIgeT0iNDMiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUuNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzExNUU1OSI+TUVUUk8gUExBWkE8L3RleHQ+CiAgICAgICAgICAgIDx0ZXh0IHg9Ijc2IiB5PSI2MCIgZm9udC1mYW1pbHk9IlByb21wdCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMEQ5NDg4Ij5SRVRBSUwgJmFtcDsgTElGRVNUWUxFPC90ZXh0PgogICAgICAgIDwvc3ZnPg=="}, {"id": 307, "name": "บางชัน โคลด์ โลจิสติกส์", "type": "คลังสินค้าควบคุมอุณหภูมิ", "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgOTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iOTAiPgogICAgICAgICAgICA8cG9seWdvbiBwb2ludHM9IjQxLDE1IDY1LDI5IDY1LDU5IDQxLDczIDE3LDU5IDE3LDI5IiBmaWxsPSIjMDYzQjFGIi8+CiAgICAgICAgICAgIDxwb2x5Z29uIHBvaW50cz0iNDEsMjQgNTcsMzQgNTcsNTQgNDEsNjQgMjUsNTQgMjUsMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4RDg0RSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICAgICAgICAgICAgPGNpcmNsZSBjeD0iNDEiIGN5PSI0NCIgcj0iNiIgZmlsbD0iIzE4QjdCMiIvPgogICAgICAgICAgICA8dGV4dCB4PSI3NiIgeT0iNDMiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwNjNCMUYiPkJBTkdDSEFOPC90ZXh0PgogICAgICAgICAgICA8dGV4dCB4PSI3NiIgeT0iNjAiIGZvbnQtZmFtaWx5PSJQcm9tcHQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzBENUMzMSI+Q09MRCBMT0dJU1RJQ1M8L3RleHQ+CiAgICAgICAgPC9zdmc+"}],
+            notificationConfig: {
+                notifyEmail: 'yuyenpensuk.th@gmail.com',
+                gasWebhookUrl: '',
+                web3formsKey: '',
+                lineForwardOption: true
+            },
             inquiries: [
                 { id: 1, name: 'คุณธนพล (ฝ่ายจัดซื้ออาคาร)', phone: '089-555-1234', line: '@thanapol_eng', topic: 'ขอใบเสนอราคางานระบบ M&E / HVAC', detail: 'ต้องการประเมินราคาติดตั้งแอร์สี่ทิศทาง 36,000 BTU จำนวน 6 ชุด ย่านรามอินทรา', time: 'วันนี้ 10:45 น.', unread: true }
             ]
@@ -2091,6 +2220,7 @@
         function mergeWithDefaults(parsed) {
             const base = JSON.parse(JSON.stringify(defaultState));
             const merged = Object.assign(base, parsed || {});
+            merged.notificationConfig = Object.assign({}, defaultState.notificationConfig, (parsed && parsed.notificationConfig) || {});
             if (!Array.isArray(merged.clients) || merged.clients.length === 0) merged.clients = JSON.parse(JSON.stringify(defaultState.clients));
             if (!Array.isArray(merged.trustStats) || merged.trustStats.length < 3) merged.trustStats = JSON.parse(JSON.stringify(defaultState.trustStats));
             if (!Array.isArray(merged.features) || merged.features.length < 4) merged.features = JSON.parse(JSON.stringify(defaultState.features));
@@ -2887,7 +3017,127 @@
             if (errEl) errEl.classList.add('hidden');
         }
 
-        function submitCustomerInquiry(e) {
+        let lastSubmittedInquiry = null;
+
+        function formatInquiryMessage(inq) {
+            return [
+                `📩 แจ้งเตือนลูกค้าติดต่อใหม่ — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด`,
+                `• ชื่อลูกค้า/บริษัท: ${inq.name}`,
+                `• เบอร์โทรติดต่อกลับ: ${inq.phone}`,
+                `• LINE ID: ${inq.line || '-'}`,
+                `• หัวข้อที่ติดต่อ: ${inq.topic}`,
+                `• รายละเอียด: ${inq.detail}`,
+                `• เวลาส่งข้อมูล: ${inq.time}`
+            ].join('\n');
+        }
+
+        async function dispatchOnlineNotification(inq, isTest = false) {
+            const cfg = appState.notificationConfig || defaultState.notificationConfig;
+            const gasUrl = (cfg.gasWebhookUrl || '').trim();
+            const web3Key = (cfg.web3formsKey || '').trim();
+            const recipientEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
+            const messageText = formatInquiryMessage(inq);
+            const results = [];
+
+            if (gasUrl) {
+                try {
+                    await fetch(gasUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            source: 'YuyenEngineeringWeb_V2_06',
+                            isTest: !!isTest,
+                            notifyEmail: recipientEmail,
+                            companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
+                            inquiry: inq,
+                            formattedText: messageText
+                        })
+                    });
+                    results.push('Google Apps Script (อีเมล / LINE)');
+                } catch (err) {
+                    console.warn('GAS dispatch error:', err);
+                }
+            }
+
+            if (web3Key) {
+                try {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            access_key: web3Key,
+                            subject: `${isTest ? '[ทดสอบระบบ] ' : ''}ลูกค้าติดต่อใหม่: ${inq.topic} — ${inq.name}`,
+                            from_name: 'เว็บไซต์ บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
+                            name: inq.name,
+                            phone: inq.phone,
+                            line_id: inq.line || '-',
+                            topic: inq.topic,
+                            message: messageText
+                        })
+                    });
+                    if (res.ok) results.push('Web3Forms Email');
+                } catch (err) {
+                    console.warn('Web3Forms dispatch error:', err);
+                }
+            }
+
+            return results;
+        }
+
+        function openInquirySuccessModal(inq, dispatchedChannels = []) {
+            lastSubmittedInquiry = inq;
+            const modal = document.getElementById('inquiry-success-modal');
+            const previewEl = document.getElementById('inq-success-preview');
+            const lineWrap = document.getElementById('inq-success-line-wrap');
+            const descEl = document.getElementById('inq-success-desc');
+            if (!modal) return;
+
+            if (descEl) {
+                descEl.textContent = dispatchedChannels.length > 0
+                    ? `ระบบบันทึกข้อมูลและส่งแจ้งเตือนไปยังอีเมล/LINE ของทีมวิศวกรเรียบร้อยแล้วครับ`
+                    : `ระบบบันทึกข้อมูลติดต่อของท่านเรียบร้อยแล้ว ทีมวิศวกรจะติดต่อกลับโดยเร็วที่สุดครับ`;
+            }
+
+            if (previewEl) {
+                previewEl.innerHTML = `
+                    <div><strong>ผู้ติดต่อ:</strong> ${escapeHtml(inq.name)}</div>
+                    <div><strong>เบอร์โทร:</strong> ${escapeHtml(inq.phone)} | <strong>LINE:</strong> ${escapeHtml(inq.line || '-')}</div>
+                    <div><strong>หัวข้อ:</strong> ${escapeHtml(inq.topic)}</div>
+                    <div><strong>รายละเอียด:</strong> ${escapeHtml(inq.detail)}</div>
+                `;
+            }
+
+            const cfg = appState.notificationConfig || defaultState.notificationConfig;
+            if (lineWrap) {
+                lineWrap.classList.toggle('hidden', cfg.lineForwardOption === false);
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeInquirySuccessModal() {
+            const modal = document.getElementById('inquiry-success-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function forwardLastInquiryToLine() {
+            if (!lastSubmittedInquiry) return;
+            const text = formatInquiryMessage(lastSubmittedInquiry);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            const lineUrl = (appState.lineUrl || '').trim();
+            closeInquirySuccessModal();
+            if (lineUrl && lineUrl.startsWith('http')) {
+                window.open(lineUrl, '_blank', 'noopener');
+                alert('คัดลอกรายละเอียดการติดต่อเรียบร้อยแล้ว สามารถกดวาง (Paste) ส่งในแชท LINE ได้ทันทีครับ');
+            } else {
+                openLineModal();
+                alert('คัดลอกรายละเอียดการติดต่อเรียบร้อยแล้ว สแกน QR Code แล้วกดวางส่งในแชท LINE ได้ทันทีครับ');
+            }
+        }
+
+        async function submitCustomerInquiry(e) {
             e.preventDefault();
             const captchaInput = document.getElementById('inq-captcha');
             const errEl = document.getElementById('captcha-error');
@@ -2908,11 +3158,11 @@
             errEl.classList.add('hidden');
             const newInq = {
                 id: Date.now(),
-                name: document.getElementById('inq-name').value,
-                phone: document.getElementById('inq-phone').value,
-                line: document.getElementById('inq-line').value || '-',
+                name: document.getElementById('inq-name').value.trim(),
+                phone: document.getElementById('inq-phone').value.trim(),
+                line: (document.getElementById('inq-line').value || '').trim() || '-',
                 topic: document.getElementById('inq-topic').value,
-                detail: document.getElementById('inq-detail').value,
+                detail: document.getElementById('inq-detail').value.trim(),
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: true
             };
@@ -2920,7 +3170,38 @@
             saveState();
             e.target.reset();
             generateCaptcha();
-            alert('ยืนยันตัวตนและส่งข้อมูลติดต่อเรียบร้อยแล้ว! ระบบแจ้งเตือนไปยังทีมวิศวกรทันทีครับ');
+
+            const dispatched = await dispatchOnlineNotification(newInq, false);
+            openInquirySuccessModal(newInq, dispatched);
+        }
+
+        async function submitCartToAdmin() {
+            if (cart.length === 0) return alert('กรุณาเลือกรายการสินค้าหรือบริการก่อนครับ');
+            const custName = (document.getElementById('quote-cust-name').value || '').trim();
+            const custPhone = (document.getElementById('quote-cust-phone').value || '').trim();
+            if (!custName || !custPhone) {
+                alert('กรุณากรอก "ชื่อลูกค้า / บริษัท" และ "เบอร์โทรติดต่อ" ด้านบนตะกร้าก่อนส่งรายการถึงวิศวกรครับ');
+                if (!custName) document.getElementById('quote-cust-name').focus();
+                else document.getElementById('quote-cust-phone').focus();
+                return;
+            }
+            const lines = cart.map((c, i) => `${i+1}. ${c.name} จำนวน ${c.qty} ${c.unit || 'รายการ'} (${c.price > 0 ? (c.price*c.qty).toLocaleString() + ' บาท' : 'ประเมินหน้างาน'})`);
+            const detailText = `รายการขอใบเสนอราคาจากตะกร้าเว็บไซต์:\n${lines.join('\n')}\nยอดสุทธิโดยประมาณ: ${document.getElementById('cart-total').textContent}`;
+            const newInq = {
+                id: Date.now(),
+                name: custName,
+                phone: custPhone,
+                line: '-',
+                topic: 'ขอใบเสนอราคาจากตะกร้าสินค้า/บริการ',
+                detail: detailText,
+                time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
+                unread: true
+            };
+            appState.inquiries.unshift(newInq);
+            saveState();
+            toggleCartDrawer();
+            const dispatched = await dispatchOnlineNotification(newInq, false);
+            openInquirySuccessModal(newInq, dispatched);
         }
 
         /* ==================== OUR VALUED CLIENTS MARQUEE ==================== */
@@ -3209,19 +3490,92 @@
             renderAdminLists();
         }
 
+        let inboxFilterMode = 'all';
+
         function updateNotificationUI() {
-            const unreadCount = appState.inquiries.filter(i => i.unread).length;
+            const totalCount = (appState.inquiries || []).length;
+            const unreadCount = (appState.inquiries || []).filter(i => i.unread).length;
+            const readCount = totalCount - unreadCount;
+
+            // Public top utility bar button: ONLY visible when Admin is logged in!
+            const alertBtn = document.getElementById('inquiry-alert-btn');
             const badge = document.getElementById('inquiry-alert-badge');
-            document.getElementById('admin-inbox-count').textContent = appState.inquiries.length;
+            if (alertBtn) {
+                if (isAdminLoggedIn) {
+                    alertBtn.classList.remove('hidden');
+                } else {
+                    alertBtn.classList.add('hidden');
+                }
+            }
+            if (badge) {
+                if (isAdminLoggedIn && unreadCount > 0) {
+                    badge.textContent = unreadCount;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            // Admin Panel internal badges
+            const inboxCountEl = document.getElementById('admin-inbox-count');
+            if (inboxCountEl) inboxCountEl.textContent = totalCount;
+
+            const tabUnreadBadge = document.getElementById('admin-tab-unread-badge');
+            if (tabUnreadBadge) {
+                if (unreadCount > 0) {
+                    tabUnreadBadge.textContent = `ใหม่ ${unreadCount}`;
+                    tabUnreadBadge.classList.remove('hidden');
+                } else {
+                    tabUnreadBadge.classList.add('hidden');
+                }
+            }
+
+            const hdrInboxPill = document.getElementById('admin-header-inbox-pill');
+            const hdrInboxText = document.getElementById('admin-header-inbox-text');
+            if (hdrInboxPill && hdrInboxText) {
+                if (unreadCount > 0) {
+                    hdrInboxText.textContent = `ข้อความใหม่ (${unreadCount})`;
+                    hdrInboxPill.className = 'inline-flex items-center gap-1.5 text-xs bg-amber-300 hover:bg-amber-200 text-amber-950 px-3 py-1.5 rounded-lg font-extrabold shadow-xs transition-colors';
+                } else {
+                    hdrInboxText.textContent = `กล่องข้อความ (${totalCount})`;
+                    hdrInboxPill.className = 'inline-flex items-center gap-1.5 text-xs bg-white/15 hover:bg-white/25 text-emerald-50 px-3 py-1.5 rounded-lg font-semibold transition-colors';
+                }
+            }
+
+            const fAll = document.getElementById('inbox-filter-all');
+            const fUnread = document.getElementById('inbox-filter-unread');
+            const fRead = document.getElementById('inbox-filter-read');
+            if (fAll) fAll.textContent = `ทั้งหมด (${totalCount})`;
+            if (fUnread) fUnread.textContent = `ยังไม่อ่าน (${unreadCount})`;
+            if (fRead) fRead.textContent = `อ่านแล้ว (${readCount})`;
+
             const clientsCountEl = document.getElementById('admin-clients-count');
             if (clientsCountEl) clientsCountEl.textContent = (appState.clients || []).length;
+        }
 
-            if (unreadCount > 0) {
-                badge.textContent = unreadCount;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
+        function setInboxFilter(mode) {
+            inboxFilterMode = mode || 'all';
+            ['all', 'unread', 'read'].forEach(m => {
+                const btn = document.getElementById('inbox-filter-' + m);
+                if (!btn) return;
+                btn.className = m === inboxFilterMode
+                    ? 'px-3 py-1 rounded-lg bg-yuyen-dark text-white'
+                    : 'px-3 py-1 rounded-lg text-yuyen-dark hover:bg-emerald-100';
+            });
+            renderAdminLists();
+        }
+
+        function toggleInquiryRead(id) {
+            const item = (appState.inquiries || []).find(i => i.id === id);
+            if (!item) return;
+            item.unread = !item.unread;
+            saveState();
+            renderAdminLists();
+        }
+
+        function minimizeAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.add('hidden');
+            updateNotificationUI();
         }
 
         function openNotificationAlerts() {
@@ -3232,6 +3586,164 @@
             } else {
                 openAdminGate();
             }
+        }
+
+        function toggleInboxNotifSettings() {
+            const panel = document.getElementById('inbox-notif-settings-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function populateNotificationConfigForm() {
+            const cfg = appState.notificationConfig || defaultState.notificationConfig;
+            setVal('cfg-notif-email', cfg.notifyEmail || 'yuyenpensuk.th@gmail.com');
+            setVal('cfg-notif-gas-url', cfg.gasWebhookUrl || '');
+            setVal('cfg-notif-web3-key', cfg.web3formsKey || '');
+            const lineChk = document.getElementById('cfg-notif-line-btn');
+            if (lineChk) lineChk.checked = cfg.lineForwardOption !== false;
+
+            const pill = document.getElementById('notif-status-pill');
+            if (pill) {
+                const hasGas = !!(cfg.gasWebhookUrl || '').trim();
+                const hasWeb3 = !!(cfg.web3formsKey || '').trim();
+                if (hasGas || hasWeb3) {
+                    pill.textContent = `เชื่อมต่อแจ้งเตือนออนไลน์แล้ว (${hasGas ? 'Email + LINE Webhook' : 'Email'})`;
+                    pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-yuyen-emerald border border-emerald-300';
+                } else {
+                    pill.textContent = 'ยังไม่ได้เชื่อม Webhook อีเมล/LINE';
+                    pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300';
+                }
+            }
+        }
+
+        function saveNotificationConfig() {
+            const notifyEmail = (document.getElementById('cfg-notif-email').value || '').trim() || 'yuyenpensuk.th@gmail.com';
+            const gasWebhookUrl = (document.getElementById('cfg-notif-gas-url').value || '').trim();
+            const web3formsKey = (document.getElementById('cfg-notif-web3-key').value || '').trim();
+            const lineForwardOption = !!document.getElementById('cfg-notif-line-btn').checked;
+
+            appState.notificationConfig = {
+                notifyEmail,
+                gasWebhookUrl,
+                web3formsKey,
+                lineForwardOption
+            };
+            saveState();
+            populateNotificationConfigForm();
+            alert('บันทึกการตั้งค่าแจ้งเตือนเข้าอีเมล & LINE เรียบร้อยแล้วครับ');
+        }
+
+        async function testNotificationDispatch() {
+            saveNotificationConfig();
+            const cfg = appState.notificationConfig;
+            if (!cfg.gasWebhookUrl && !cfg.web3formsKey) {
+                return alert('กรุณากรอก Google Apps Script Web App URL หรือ Web3Forms Access Key ก่อนกดทดสอบครับ');
+            }
+            const sampleInq = {
+                id: Date.now(),
+                name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
+                phone: appState.phone || '097-428-9224',
+                line: '@yuyen_test',
+                topic: 'ทดสอบการส่งแจ้งเตือนเข้าอีเมล & LINE',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.2.06',
+                time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
+                unread: false
+            };
+            const res = await dispatchOnlineNotification(sampleInq, true);
+            if (res.length > 0) {
+                alert(`ส่งข้อมูลทดสอบไปยัง ${res.join(' และ ')} เรียบร้อยแล้ว กรุณาตรวจสอบกล่องอีเมล (${cfg.notifyEmail}) หรือแชท LINE ของท่านครับ`);
+            } else {
+                alert('ส่งคำขอทดสอบไม่สำเร็จ กรุณาตรวจสอบความถูกต้องของ URL หรือ Access Key อีกครั้งครับ');
+            }
+        }
+
+        function getGeneratedGasScriptCode() {
+            const cfg = appState.notificationConfig || defaultState.notificationConfig;
+            const targetEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
+            return `// =====================================================================
+// Google Apps Script รับแจ้งเตือนลูกค้าติดต่อ (Email + Google Sheets + LINE OA)
+// บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด (Web Portal V.2.06)
+// =====================================================================
+
+const NOTIFY_EMAIL = "${targetEmail}";
+const LINE_CHANNEL_TOKEN = ""; // (ไม่บังคับ) ใส่ Channel Access Token ของ LINE OA หากต้องการให้บอทแจ้งเข้า LINE ด้วย
+const LINE_TARGET_ID = "";     // (ไม่บังคับ) ใส่ User ID หรือ Group ID ปลายทางใน LINE
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    const data = JSON.parse(raw);
+    const inq = data.inquiry || {};
+    const emailTo = data.notifyEmail || NOTIFY_EMAIL;
+
+    const subject = (data.isTest ? "[ทดสอบระบบ] " : "") +
+      "ลูกค้าติดต่อใหม่: " + (inq.topic || "สอบถามงานระบบ") + " — " + (inq.name || "ลูกค้าเว็บไซต์");
+
+    const bodyText = data.formattedText || [
+      "แจ้งเตือนลูกค้าติดต่อใหม่จากหน้าเว็บไซต์ บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด",
+      "ชื่อลูกค้า/บริษัท: " + (inq.name || "-"),
+      "เบอร์โทรติดต่อกลับ: " + (inq.phone || "-"),
+      "LINE ID: " + (inq.line || "-"),
+      "หัวข้อที่ติดต่อ: " + (inq.topic || "-"),
+      "รายละเอียด: " + (inq.detail || "-"),
+      "เวลาส่งข้อมูล: " + (inq.time || new Date().toLocaleString("th-TH"))
+    ].join("\n");
+
+    // 1. ส่งแจ้งเตือนเข้าอีเมลทันที
+    if (emailTo) {
+      MailApp.sendEmail({
+        to: emailTo,
+        subject: subject,
+        body: bodyText
+      });
+    }
+
+    // 2. บันทึกลง Google Sheets อัตโนมัติ (สร้างไฟล์ชื่อ Yuyen_Website_Inquiries ใน Google Drive)
+    const files = DriveApp.getFilesByName("Yuyen_Website_Inquiries");
+    const ss = files.hasNext() ? SpreadsheetApp.open(files.next()) : SpreadsheetApp.create("Yuyen_Website_Inquiries");
+    const sheet = ss.getSheets()[0];
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["วันเวลาที่บันทึก", "ชื่อลูกค้า / บริษัท", "เบอร์โทรศัพท์", "LINE ID", "หัวข้อที่ติดต่อ", "รายละเอียด"]);
+    }
+    sheet.appendRow([new Date(), inq.name || "-", inq.phone || "-", inq.line || "-", inq.topic || "-", inq.detail || "-"]);
+
+    // 3. ส่งแจ้งเตือนเข้า LINE Messaging API (หากตั้งค่า Token และ Target ID ไว้)
+    if (LINE_CHANNEL_TOKEN && LINE_TARGET_ID) {
+      UrlFetchApp.fetch("https://api.line.me/v2/bot/message/push", {
+        method: "post",
+        contentType: "application/json",
+        headers: { "Authorization": "Bearer " + LINE_CHANNEL_TOKEN },
+        payload: JSON.stringify({
+          to: LINE_TARGET_ID,
+          messages: [{ type: "text", text: bodyText }]
+        })
+      });
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: String(err) })).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+        }
+
+        function openGasScriptModal() {
+            const box = document.getElementById('gas-script-code-box');
+            if (box) box.textContent = getGeneratedGasScriptCode();
+            const modal = document.getElementById('gas-script-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeGasScriptModal() {
+            const modal = document.getElementById('gas-script-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyGasScriptCode() {
+            const code = getGeneratedGasScriptCode();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code);
+            }
+            alert('คัดลอกโค้ด Google Apps Script เรียบร้อยแล้ว สามารถนำไปวางใน https://script.google.com ได้ทันทีครับ');
         }
 
         function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
@@ -3277,6 +3789,7 @@
                 document.getElementById('admin-pass-input').value = '';
                 const lbl = document.getElementById('hdr-login-btn-label');
                 if (lbl) lbl.textContent = 'จัดการระบบ';
+                updateNotificationUI();
                 openAdminPanel();
                 switchAdminTab(pendingAdminTab || 'inbox');
             } else {
@@ -3311,12 +3824,14 @@
             document.getElementById('admin-panel-modal').classList.add('hidden');
             const lbl = document.getElementById('hdr-login-btn-label');
             if (lbl) lbl.textContent = 'เข้าระบบ';
+            updateNotificationUI();
         }
 
         function openAdminPanel() {
             closeAdminGate();
             document.getElementById('admin-panel-modal').classList.remove('hidden');
             populateContentEditorForm();
+            populateNotificationConfigForm();
             renderAdminLists();
         }
 
@@ -3329,6 +3844,7 @@
                     ? 'admin-tab-btn px-3 py-2 rounded-xl bg-yuyen-dark text-white'
                     : 'admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200';
             });
+            if (tab === 'inbox') populateNotificationConfigForm();
             if (tab === 'content' || tab === 'brand') populateContentEditorForm();
             if (tab === 'promo') populatePromoEditorForm();
             renderAdminLists();
@@ -3686,20 +4202,33 @@
         function renderAdminLists() {
             renderBrandSelects();
 
-            document.getElementById('admin-inbox-list').innerHTML = appState.inquiries.map(inq => `
-                <div class="p-4 rounded-2xl border ${inq.unread ? 'border-amber-400 bg-amber-50/80' : 'border-emerald-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2">
-                            ${inq.unread ? '<span class="px-2 py-0.5 text-[10px] font-bold bg-amber-500 text-white rounded-full">ใหม่</span>' : ''}
+            const filteredInquiries = (appState.inquiries || []).filter(inq => {
+                if (inboxFilterMode === 'unread') return !!inq.unread;
+                if (inboxFilterMode === 'read') return !inq.unread;
+                return true;
+            });
+
+            document.getElementById('admin-inbox-list').innerHTML = filteredInquiries.map(inq => `
+                <div class="p-4 rounded-2xl border ${inq.unread ? 'border-amber-400 bg-amber-50/85 shadow-xs' : 'border-emerald-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${inq.unread
+                                ? '<span class="px-2.5 py-0.5 text-[10px] font-extrabold bg-amber-500 text-white rounded-full">ยังไม่อ่าน • ใหม่</span>'
+                                : '<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-yuyen-emerald rounded-full">อ่านแล้ว</span>'}
                             <span class="font-bold text-sm text-yuyen-dark">${escapeHtml(inq.name)}</span>
                             <span class="text-xs text-slate-400">• ${escapeHtml(inq.time)}</span>
                         </div>
-                        <div class="text-xs font-semibold text-yuyen-emerald">หัวข้อ: ${escapeHtml(inq.topic)} | โทร: ${escapeHtml(inq.phone)} | LINE: ${escapeHtml(inq.line)}</div>
-                        <p class="text-xs text-slate-600">${escapeHtml(inq.detail)}</p>
+                        <div class="text-xs font-semibold text-yuyen-emerald">หัวข้อ: ${escapeHtml(inq.topic)} | โทร: <a href="tel:${escapeHtml(inq.phone)}" class="underline hover:text-yuyen-dark">${escapeHtml(inq.phone)}</a> | LINE: ${escapeHtml(inq.line)}</div>
+                        <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(inq.detail)}</p>
                     </div>
-                    <button type="button" onclick="deleteInquiry(${inq.id})" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold shrink-0">ลบข้อความ</button>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="toggleInquiryRead(${inq.id})" class="px-2.5 py-1.5 rounded-lg ${inq.unread ? 'bg-yuyen-emerald hover:bg-yuyen-dark text-white' : 'bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200'} text-xs font-bold transition-colors">
+                            ${inq.unread ? 'ทำเครื่องหมายว่าอ่านแล้ว' : 'ทำเครื่องหมายว่ายังไม่อ่าน'}
+                        </button>
+                        <button type="button" onclick="deleteInquiry(${inq.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">ลบข้อความ</button>
+                    </div>
                 </div>
-            `).join('') || '<div class="text-center py-8 text-xs text-slate-400">ยังไม่มีข้อความติดต่อเข้ามา</div>';
+            `).join('') || `<div class="text-center py-8 text-xs text-slate-400 bg-white rounded-2xl border border-emerald-100">${inboxFilterMode === 'unread' ? 'ไม่มีข้อความที่ยังไม่อ่าน' : (inboxFilterMode === 'read' ? 'ยังไม่มีข้อความที่อ่านแล้ว' : 'ยังไม่มีข้อความติดต่อเข้ามา')}</div>`;
 
             const adminBrandRankMap = getBrandRankMap();
             const sortedAdminProducts = appState.products
@@ -4487,7 +5016,7 @@
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v2_04.json';
+            a.download = 'yuyen_website_backup_v2_06.json';
             a.click();
         }
 
