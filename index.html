@@ -970,7 +970,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.06</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.07</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1416,7 +1416,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.06</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.07</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1870,12 +1870,24 @@
 
                             <!-- Row 5: Image Upload + URL + Ctrl+V Paste + Live Preview -->
                             <div class="sm:col-span-3 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center bg-white p-2.5 rounded-xl border border-emerald-200">
-                                <div id="prod-form-img-preview-wrap" class="hidden md:col-span-12 flex items-center gap-3 pb-2 mb-1 border-b border-emerald-100">
-                                    <img id="prod-form-img-preview" src="" alt="ตัวอย่างภาพสินค้า" class="w-20 h-14 rounded-xl object-contain p-1 smooth-site-img-wrap border border-emerald-200 shrink-0">
-                                    <div class="text-[11px] text-slate-600 min-w-0">
-                                        <div id="prod-form-img-preview-label" class="font-bold text-yuyen-dark">รูปภาพสินค้าปัจจุบัน</div>
-                                        <div class="text-[10px] text-slate-500">หากไม่เปลี่ยนรูปสามารถเว้นว่างช่องเลือกไฟล์ไว้ได้เลย (หรืออัปโหลด/วาง Ctrl+V เพื่อเปลี่ยนใหม่)</div>
+                                <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-2 pb-2 mb-1 border-b border-emerald-100">
+                                    <div id="prod-form-img-preview-wrap" class="hidden flex items-center gap-3 min-w-0">
+                                        <img id="prod-form-img-preview" src="" alt="ตัวอย่างภาพสินค้า" class="w-20 h-14 rounded-xl object-contain p-1 smooth-site-img-wrap border border-emerald-200 shrink-0">
+                                        <div class="text-[11px] text-slate-600 min-w-0">
+                                            <div id="prod-form-img-preview-label" class="font-bold text-yuyen-dark">รูปภาพสินค้าปัจจุบัน</div>
+                                            <div class="text-[10px] text-slate-500">หากไม่เปลี่ยนรูปสามารถเว้นว่างช่องเลือกไฟล์ไว้ได้เลย</div>
+                                        </div>
                                     </div>
+                                    <button type="button" onclick="toggleExistingProductImagePicker()" class="ml-auto px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-yuyen-dark text-[11px] font-extrabold whitespace-nowrap">
+                                        เลือกรูปเดิมจากในระบบ
+                                    </button>
+                                </div>
+                                <div id="existing-img-picker-panel" class="hidden md:col-span-12 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-[11px] font-extrabold text-yuyen-dark">คลังรูปภาพที่มีอยู่แล้วในระบบ (คลิกเลือกรูปได้เลย ไม่ต้องก๊อปปี้จากภายนอก)</span>
+                                        <input id="existing-img-picker-search" type="text" oninput="renderExistingProductImagePicker()" placeholder="ค้นหารุ่น / แบรนด์ / หมวด..." class="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] w-48 focus:outline-none focus:border-yuyen-primary">
+                                    </div>
+                                    <div id="existing-img-picker-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-56 overflow-y-auto pr-1"></div>
                                 </div>
                                 <div class="md:col-span-5 flex items-center gap-2 min-w-0">
                                     <span class="text-[11px] font-bold text-yuyen-dark whitespace-nowrap shrink-0">อัปโหลดไฟล์:</span>
@@ -4383,7 +4395,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V3_06',
+                            source: 'YuyenEngineeringWeb_V3_07',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -5275,8 +5287,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.06',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.06',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.07',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.07',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -5295,7 +5307,7 @@
             const targetEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
             const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || getAdminSecretKey()).trim();
             return `// =====================================================================
-// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.06)
+// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.07)
 // ส่งแจ้งเตือน Email + บันทึก Google Sheets + ส่ง LINE OA + ดึงกลับโชว์เฉพาะแอดมิน
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
@@ -7227,7 +7239,61 @@ function doGet(e) {
             }
         }
 
-        function cloneProduct(id) {
+        function toggleExistingProductImagePicker() {
+            const panel = document.getElementById('existing-img-picker-panel');
+            if (!panel) return;
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            if (willOpen) {
+                const inp = document.getElementById('existing-img-picker-search');
+                if (inp) inp.value = '';
+                renderExistingProductImagePicker();
+            }
+        }
+
+        function renderExistingProductImagePicker() {
+            const grid = document.getElementById('existing-img-picker-grid');
+            if (!grid) return;
+            const q = ((document.getElementById('existing-img-picker-search') && document.getElementById('existing-img-picker-search').value) || '').trim().toLowerCase();
+            const seen = new Set();
+            const items = [];
+            (appState.products || []).forEach(p => {
+                const src = String(p.img || '').trim();
+                if (!src || seen.has(src)) return;
+                const hay = `${p.name || ''} ${p.brand || ''} ${getCategoryLabel(p.cat || '')}`.toLowerCase();
+                if (q && !hay.includes(q)) return;
+                seen.add(src);
+                items.push(p);
+            });
+            if (items.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-4 text-[11px] text-slate-400">ไม่พบรูปเดิมที่ตรงกับคำค้นหา</div>';
+                return;
+            }
+            grid.innerHTML = items.map(p => `
+                <button type="button" onclick="selectExistingProductImage(${p.id})" class="p-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 hover:border-yuyen-emerald text-left transition-all flex flex-col gap-1 group" title="คลิกเพื่อใช้รูปของ ${escapeHtml(p.name)}">
+                    <div class="h-14 w-full rounded-lg smooth-site-img-wrap flex items-center justify-center overflow-hidden border border-emerald-100">
+                        <img src="${p.img}" alt="${escapeHtml(p.name)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform">
+                    </div>
+                    <div class="text-[9px] font-extrabold text-yuyen-emerald truncate">${escapeHtml(p.brand || '')}</div>
+                    <div class="text-[10px] font-semibold text-yuyen-dark truncate">${escapeHtml(p.name || '')}</div>
+                </button>
+            `).join('');
+        }
+
+        function selectExistingProductImage(sourceId) {
+            const srcProd = (appState.products || []).find(x => x.id === sourceId);
+            if (!srcProd || !srcProd.img) return;
+            const fileInput = document.getElementById('new-prod-img-file');
+            if (fileInput) fileInput.value = '';
+            const urlInput = document.getElementById('new-prod-img-url');
+            if (urlInput) urlInput.value = String(srcProd.img).startsWith('http') ? srcProd.img : '';
+            pendingFormPastedImage = srcProd.img;
+            setProdFormPreview(srcProd.img, `เลือกรูปเดิมจาก: ${srcProd.name} ✓`);
+            const panel = document.getElementById('existing-img-picker-panel');
+            if (panel) panel.classList.add('hidden');
+        }
+
+                function cloneProduct(id) {
             const p = (appState.products || []).find(x => x.id === id);
             if (!p) return;
             if (p.brand && !(appState.brands || []).includes(p.brand)) {
@@ -7805,7 +7871,7 @@ function doGet(e) {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v3_06.json';
+            a.download = 'yuyen_website_backup_v3_07.json';
             a.click();
         }
 
