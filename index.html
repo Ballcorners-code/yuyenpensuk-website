@@ -970,7 +970,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.07</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.08</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1416,7 +1416,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.07</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.08</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1794,9 +1794,14 @@
                                 <h4 id="prod-form-heading" class="font-extrabold text-sm text-yuyen-dark">3. เพิ่ม / แก้ไขรายการสินค้าและอะไหล่</h4>
                                 <p class="text-[11px] text-slate-600">มี Dropdown เลือกค่าเดิมซ้ำได้ทันที (ขนาด BTU, ป้ายจุดเด่น/หมายเหตุ, สเปก, รายละเอียด) + อัปโหลดภาพความชัดสูงสุด (HD) พร้อมพื้นหลังเนียนกลืนธีมเว็บ</p>
                             </div>
-                            <button type="button" onclick="smoothAllExistingProductImages(false)" id="btn-smooth-all-prod-imgs" class="px-3 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-[11px] font-extrabold shadow-2xs whitespace-nowrap" title="ล้างพื้นหลังดำ/ขาวแข็งของรูปที่อัปโหลดไว้แล้วให้เนียนกลืนกับธีมเว็บ">
-                                ปรับภาพคมชัด + พื้นหลังเนียน (ทุกรูป)
-                            </button>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="autoFixAllProductCategories(false)" id="btn-autofix-prod-cats" class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-[11px] font-extrabold shadow-2xs whitespace-nowrap" title="ตรวจสอบรหัสรุ่นสินค้าทั้งหมดและย้ายรายการที่อยู่ผิดหมวดให้ถูกต้องอัตโนมัติ">
+                                    ตรวจ &amp; จัดหมวดแอร์ให้ตรงรุ่น (ทุกรายการ)
+                                </button>
+                                <button type="button" onclick="smoothAllExistingProductImages(false)" id="btn-smooth-all-prod-imgs" class="px-3 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-[11px] font-extrabold shadow-2xs whitespace-nowrap" title="ล้างพื้นหลังดำ/ขาวแข็งของรูปที่อัปโหลดไว้แล้วให้เนียนกลืนกับธีมเว็บ">
+                                    ปรับภาพคมชัด + พื้นหลังเนียน (ทุกรูป)
+                                </button>
+                            </div>
                         </div>
                         <input id="edit-prod-id" type="hidden" value="">
 
@@ -1804,15 +1809,16 @@
                             <!-- Row 1: Model Name, Brand, Category -->
                             <div>
                                 <label for="new-prod-name" class="block text-[11px] font-bold text-yuyen-dark mb-1">ชื่อรุ่นแอร์ / ชื่ออะไหล่ *</label>
-                                <input id="new-prod-name" type="text" required placeholder="เช่น Mitsubishi Heavy Duty DXK13YYM-W1" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white focus:outline-none focus:border-yuyen-primary">
+                                <input id="new-prod-name" type="text" required oninput="onProductFormMetaChange('name')" placeholder="เช่น Mitsubishi Heavy Duty DXK13YYM-W1" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white focus:outline-none focus:border-yuyen-primary">
                             </div>
                             <div>
                                 <label for="new-prod-brand" class="block text-[11px] font-bold text-yuyen-dark mb-1">แบรนด์ / ยี่ห้อ *</label>
-                                <select id="new-prod-brand" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold"></select>
+                                <select id="new-prod-brand" onchange="onProductFormMetaChange('brand')" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold"></select>
                             </div>
                             <div>
                                 <label for="new-prod-cat" class="block text-[11px] font-bold text-yuyen-dark mb-1">ชนิดแอร์ / หมวดหมู่ *</label>
-                                <select id="new-prod-cat" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold"></select>
+                                <select id="new-prod-cat" onchange="onProductFormMetaChange('cat')" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold"></select>
+                                <div id="prod-cat-guard-hint" class="hidden mt-1 text-[10px] font-bold rounded-lg px-2 py-1 leading-snug"></div>
                             </div>
 
                             <!-- Row 2: BTU (Smart Dropdown + Custom Number), Price, Badge/Note (Smart Dropdown + Custom Text) -->
@@ -1884,8 +1890,14 @@
                                 </div>
                                 <div id="existing-img-picker-panel" class="hidden md:col-span-12 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="text-[11px] font-extrabold text-yuyen-dark">คลังรูปภาพที่มีอยู่แล้วในระบบ (คลิกเลือกรูปได้เลย ไม่ต้องก๊อปปี้จากภายนอก)</span>
-                                        <input id="existing-img-picker-search" type="text" oninput="renderExistingProductImagePicker()" placeholder="ค้นหารุ่น / แบรนด์ / หมวด..." class="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] w-48 focus:outline-none focus:border-yuyen-primary">
+                                        <span class="text-[11px] font-extrabold text-yuyen-dark">คลังรูปภาพที่มีอยู่แล้วในระบบ (กรองตามชนิดแอร์ที่เลือกเพื่อกันสับสน)</span>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-yuyen-dark cursor-pointer select-none">
+                                                <input id="existing-img-picker-same-cat" type="checkbox" checked onchange="renderExistingProductImagePicker()" class="w-3.5 h-3.5 accent-yuyen-emerald rounded">
+                                                <span>เฉพาะชนิดแอร์ที่เลือก</span>
+                                            </label>
+                                            <input id="existing-img-picker-search" type="text" oninput="renderExistingProductImagePicker()" placeholder="ค้นหารุ่น / แบรนด์ / หมวด..." class="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] w-44 focus:outline-none focus:border-yuyen-primary">
+                                        </div>
                                     </div>
                                     <div id="existing-img-picker-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 max-h-56 overflow-y-auto pr-1"></div>
                                 </div>
@@ -3382,8 +3394,11 @@
                 merged.categories = JSON.parse(JSON.stringify(defaultState.categories));
             }
             (merged.products || []).forEach(p => {
-                if (p.cat && !merged.categories.some(c => c.id === p.cat)) {
-                    merged.categories.push({ id: p.cat, label: p.cat });
+                if (p.cat) {
+                    p.cat = normalizeCategoryId(p.cat, merged.categories);
+                    if (!merged.categories.some(c => c.id === p.cat)) {
+                        merged.categories.push({ id: p.cat, label: p.cat });
+                    }
                 }
             });
             // V.2.01 Hero Multi-Image Slideshow (migrate legacy single heroBg if present)
@@ -3522,6 +3537,7 @@
                 `).join('');
             }
             renderCategorySelects();
+            if (!appState.autoRepairedCategoriesV308) { autoFixAllProductCategories(true); }
             renderProducts();
             renderServiceRates();
             renderGalleries();
@@ -3945,7 +3961,7 @@
             const list = appState.products
                 .map((p, origIdx) => ({ p, origIdx }))
                 .filter(({ p }) => {
-                    if (selectedCategory !== 'all' && p.cat !== selectedCategory) return false;
+                    if (selectedCategory !== 'all' && normalizeCategoryId(p.cat) !== normalizeCategoryId(selectedCategory)) return false;
                     if (brand !== 'all' && p.brand !== brand) return false;
                     if (btu !== 'all') {
                         const b = parseInt(btu);
@@ -3988,8 +4004,8 @@
                         </div>
                         <div class="p-4 space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
-                                <div class="text-[11px] font-semibold text-yuyen-emerald">${p.btu > 0 ? p.btu.toLocaleString() + ' BTU' : (p.cat === 'cat_1797430717869' ? 'เครื่องฟอกอากาศ PM2.5' : 'อะไหล่แท้ & อุปกรณ์')}</div>
-                                <span class="text-[10px] font-bold text-slate-400 group-hover:text-yuyen-emerald transition-colors">ดูสเปก ›</span>
+                                <div class="text-[11px] font-semibold text-yuyen-emerald truncate">${p.btu > 0 ? p.btu.toLocaleString() + ' BTU • ' + escapeHtml(getCategoryLabel(p.cat)) : escapeHtml(getCategoryLabel(p.cat))}</div>
+                                <span class="text-[10px] font-bold text-slate-400 group-hover:text-yuyen-emerald transition-colors shrink-0">ดูสเปก ›</span>
                             </div>
                             <h3 class="font-bold text-sm text-yuyen-dark group-hover:text-yuyen-emerald transition-colors line-clamp-2 min-h-[40px]">${escapeHtml(p.name)}</h3>
                             ${p.spec ? `<p class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(p.spec)}</p>` : ''}
@@ -4395,7 +4411,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V3_07',
+                            source: 'YuyenEngineeringWeb_V3_08',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -5287,8 +5303,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.07',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.07',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.08',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.08',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -5307,7 +5323,7 @@
             const targetEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
             const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || getAdminSecretKey()).trim();
             return `// =====================================================================
-// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.07)
+// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.08)
 // ส่งแจ้งเตือน Email + บันทึก Google Sheets + ส่ง LINE OA + ดึงกลับโชว์เฉพาะแอดมิน
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
@@ -5752,7 +5768,214 @@ function doGet(e) {
         }
 
         // ===== CUSTOM AC CATEGORIES MANAGER (V.2.01) =====
-        function getCategoryLabel(catId) {
+        /* ==================== STRICT CATEGORY INTEGRITY & AUTO-PREVENTION ENGINE (V.3.08) ==================== */
+        let prodCatManuallyChosen = false;
+
+        function resolveCategoryIdByRole(role, customCats) {
+            const cats = Array.isArray(customCats) && customCats.length > 0
+                ? customCats
+                : ((typeof appState !== 'undefined' && appState && Array.isArray(appState.categories) && appState.categories.length > 0)
+                    ? appState.categories
+                    : defaultState.categories);
+            const findBy = (pred, fallbackId) => {
+                const hit = cats.find(pred);
+                return hit ? hit.id : fallbackId;
+            };
+            if (role === 'wall') return findBy(c => c.id === 'wall' || /ติดผนัง|wall/i.test(c.label || ''), 'wall');
+            if (role === 'cassette') return findBy(c => c.id === 'cat_1797424889253' || /สี่ทิศทาง|4\s*ทิศทาง|cassette/i.test(c.label || ''), 'cat_1797424889253');
+            if (role === 'ceiling') return findBy(c => c.id === 'cat_1797424910167' || (/แขวนใต้ฝ้า|ceiling/i.test(c.label || '') && !/ตั้งพื้น|floor/i.test(c.label || '')), 'cat_1797424910167');
+            if (role === 'duct') return findBy(c => c.id === 'duct' || /ต่อท่อลม|duct/i.test(c.label || ''), 'duct');
+            if (role === 'floor') return findBy(c => c.id === 'floor' || /ตั้งพื้น|ตู้ตั้ง|floor/i.test(c.label || ''), 'floor');
+            if (role === 'vrv') return findBy(c => c.id === 'vrv' || /vrv|vrf/i.test(c.label || ''), 'vrv');
+            if (role === 'purifier') return findBy(c => c.id === 'cat_1797430717869' || /ฟอกอากาศ|purifier/i.test(c.label || ''), 'cat_1797430717869');
+            if (role === 'parts') return findBy(c => c.id === 'parts' || /อะไหล่|อุปกรณ์|parts/i.test(c.label || ''), 'parts');
+            return '';
+        }
+
+        function normalizeCategoryId(rawCat, customCats) {
+            const s = String(rawCat || '').trim();
+            if (!s) return resolveCategoryIdByRole('wall', customCats);
+            if (s === 'all') return 'all';
+            const cats = Array.isArray(customCats) && customCats.length > 0
+                ? customCats
+                : ((typeof appState !== 'undefined' && appState && Array.isArray(appState.categories) && appState.categories.length > 0)
+                    ? appState.categories
+                    : defaultState.categories);
+            if (cats.some(c => c.id === s)) return s;
+            if (s.toLowerCase() === 'cassette') return resolveCategoryIdByRole('cassette', cats);
+            const byLabel = cats.find(c => String(c.label || '').trim().toLowerCase() === s.toLowerCase());
+            if (byLabel) return byLabel.id;
+            return s;
+        }
+
+        // Detects the true HVAC category from real Thai AC model codes & Thai/English keywords
+        function inferExpectedCategoryForProduct(prod, customCats) {
+            if (!prod) return null;
+            const name = String(prod.name || '').trim();
+            const brand = String(prod.brand || '').trim();
+            const spec = String(prod.spec || '').trim();
+            const combined = `${name} ${spec}`;
+            const upperName = name.toUpperCase();
+
+            // 1. Genuine Spare Parts & Accessories
+            if (brand === 'อะไหล่แท้' || /คอมเพรสเซอร์|แผงบอร์ด|ท่อทองแดง|น้ำยา\s*r\d+|อะไหล่แท้|แคปรัน|มอเตอร์พัดลม/i.test(name)) {
+                return resolveCategoryIdByRole('parts', customCats);
+            }
+
+            // 2. Air Purifiers
+            if (/เครื่องฟอกอากาศ|AIR\s*PURIFIER/i.test(combined)
+                || /\b(MC30|MC40|MC55|MC70|MC80|MCM55|MCK\d+|MA-E\d+|FP-[A-Z]\d+)/i.test(upperName)) {
+                return resolveCategoryIdByRole('purifier', customCats);
+            }
+
+            // 3. VRV / VRF Central Systems
+            if (/\b(VRV|VRF|RXYQ|RXQ\d+)\b/i.test(upperName)) {
+                return resolveCategoryIdByRole('vrv', customCats);
+            }
+
+            // 4. Concealed Duct Type (check BEFORE ceiling/wall because Carrier 42TGV...BP vs 42TGV...CP!)
+            if (/ต่อท่อลม|ซ่อนฝ้า|\bDUCT(?:ED)?\b|CONCEALED/i.test(combined)
+                || /\b(42TGF\d+BP|42TGV\d+BP|42GCV\d+BP|42DB\d+|PE-M\d+|PEY-\w+|PEAD-\w+|SEZ-\w+|FDUM\d+|FDU\d+|FDUT\d+|FDMRN\d+|FDMNQ\d+|FBFC\d+|FBA\d+|FDN\d+)/i.test(upperName)) {
+                return resolveCategoryIdByRole('duct', customCats);
+            }
+
+            // 5. 4-Way Ceiling Cassette (FDT, PLY, PLZ, PLA, SLZ, FCFC, FCTF, 40TGV, 40TGF, HCSI, MCD, MCA...)
+            if (/สี่ทิศทาง|4\s*ทิศทาง|4-WAY|CASSETTE|ฝังฝ้า/i.test(combined)
+                || /\b(FDT\d+|PLY-\w+|PLZ-\w+|PLA-\w+|SLZ-\w+|FCFC\d+|FCTF\d+|FCF\d+|FCQ\d+|FCRN\d+|FFQ\d+|40TGV\d+|40TGF\d+|40GCV\d+|40KCV\d+|HCSI\d+|MCD\d+|MCA\d+|GKH\d+)/i.test(upperName)) {
+                return resolveCategoryIdByRole('cassette', customCats);
+            }
+
+            // 6. Floor-Standing / Convertible Floor-Ceiling (check BEFORE ceiling-only)
+            if (/ตั้งพื้น|ตู้ตั้ง|FLOOR\s*STANDING|CONVERTIBLE/i.test(combined)
+                || /\b(MUE-\d+|FHNQ|FVQ\d+|FVA\d+|FDF\d+|SRF\d+)/i.test(upperName)) {
+                return resolveCategoryIdByRole('floor', customCats);
+            }
+
+            // 7. Ceiling-Suspended Under-Ceiling (PCY, FDE, FHFC, FHA, 42TSR, 42TGV...CP, HCFI...)
+            if (/แขวนใต้ฝ้า|CEILING\s*SUSPENDED/i.test(combined)
+                || /\b(PCY-\w+|PCA-\w+|PC-\w+|FDE\d+|FHFC\d+|FHA\d+|FHQ\d+|42TSR\d+|42TGV\d+CP|42TGF\d+CP|42GSR\d+|HCFI-?\d+)/i.test(upperName)) {
+                return resolveCategoryIdByRole('ceiling', customCats);
+            }
+
+            // 8. Wall-Mounted Split AC (DXK, SRK, MSY, MSZ, FTKQ, FTKF, FTKM, FTKC, FTKZ, FTKB, 42TVAB, 42TEV, HSU, MSCE, MSEPC, GWC, GWH...)
+            if (/ติดผนัง|WALL[\s-]*(?:TYPE|MOUNTED)/i.test(combined)
+                || /\b(DXK\d+|SRK\d+|MSY-\w+|MSZ-\w+|MS-\w+|FTKQ\d+|FTKF\d+|FTKM\d+|FTKC\d+|FTKZ\d+|FTKB\d+|FTM\d+|FTV\d+|ATM\d+|42TVAB\d+|42TVAA\d+|42TEV\d+|42TSAA\d+|42TSAB\d+|42AFV\d+|42TVDA\d+|HSU-\d+|MSCE-\d+|MSEPC-\d+|MSAF\w+|MSAG\w+|MSAB\w+|GWC\d+|GWH\d+)/i.test(upperName)) {
+                return resolveCategoryIdByRole('wall', customCats);
+            }
+
+            return null;
+        }
+
+        function updateProdCatGuardHint() {
+            const hintEl = document.getElementById('prod-cat-guard-hint');
+            const nameEl = document.getElementById('new-prod-name');
+            const brandEl = document.getElementById('new-prod-brand');
+            const catEl = document.getElementById('new-prod-cat');
+            const specEl = document.getElementById('new-prod-spec');
+            if (!hintEl || !nameEl || !catEl) return;
+
+            const nameVal = (nameEl.value || '').trim();
+            if (!nameVal) {
+                hintEl.classList.add('hidden');
+                return;
+            }
+            const detected = inferExpectedCategoryForProduct({
+                name: nameVal,
+                brand: brandEl ? brandEl.value : '',
+                spec: specEl ? specEl.value : ''
+            });
+            const curCat = normalizeCategoryId(catEl.value);
+            if (!detected) {
+                hintEl.classList.add('hidden');
+                return;
+            }
+            if (detected === curCat) {
+                hintEl.className = 'mt-1 text-[10px] font-bold rounded-lg px-2 py-1 leading-snug bg-emerald-100/80 text-yuyen-emerald border border-emerald-200';
+                hintEl.textContent = `✓ ชนิดแอร์ตรงกับรหัสรุ่นแล้ว (${getCategoryLabel(detected)})`;
+            } else {
+                const safeDet = detected.replace(/'/g, "\\'");
+                hintEl.className = 'mt-1 text-[10px] font-bold rounded-lg px-2 py-1 leading-snug bg-amber-100 text-amber-950 border border-amber-300 flex items-center justify-between gap-2';
+                hintEl.innerHTML = `<span>⚠ รหัสรุ่นนี้คือ "${escapeHtml(getCategoryLabel(detected))}"</span><button type="button" onclick="applyDetectedCategoryToForm('${safeDet}')" class="underline text-yuyen-dark hover:text-yuyen-emerald shrink-0">เปลี่ยนเป็น ${escapeHtml(getCategoryLabel(detected))}</button>`;
+            }
+        }
+
+        function applyDetectedCategoryToForm(catId) {
+            const catEl = document.getElementById('new-prod-cat');
+            if (catEl && catId) {
+                catEl.value = catId;
+                prodCatManuallyChosen = false;
+                updateProdCatGuardHint();
+                const panel = document.getElementById('existing-img-picker-panel');
+                if (panel && !panel.classList.contains('hidden')) renderExistingProductImagePicker();
+            }
+        }
+
+        function onProductFormMetaChange(sourceField) {
+            const catEl = document.getElementById('new-prod-cat');
+            if (sourceField === 'cat') {
+                prodCatManuallyChosen = true;
+                updateProdCatGuardHint();
+                const panel = document.getElementById('existing-img-picker-panel');
+                if (panel && !panel.classList.contains('hidden')) renderExistingProductImagePicker();
+                return;
+            }
+            const nameVal = (document.getElementById('new-prod-name') ? document.getElementById('new-prod-name').value : '').trim();
+            const brandVal = (document.getElementById('new-prod-brand') ? document.getElementById('new-prod-brand').value : '').trim();
+            const specVal = (document.getElementById('new-prod-spec') ? document.getElementById('new-prod-spec').value : '').trim();
+            const detected = inferExpectedCategoryForProduct({ name: nameVal, brand: brandVal, spec: specVal });
+            if (detected && catEl && !prodCatManuallyChosen) {
+                if ((appState.categories || defaultState.categories).some(c => c.id === detected)) {
+                    catEl.value = detected;
+                }
+            }
+            updateProdCatGuardHint();
+        }
+
+        function quickChangeProductCategory(id, newCatId) {
+            const prod = (appState.products || []).find(p => p.id === id);
+            if (!prod || !newCatId) return;
+            prod.cat = normalizeCategoryId(newCatId);
+            saveState();
+            renderProducts();
+            renderAdminLists();
+        }
+
+        function autoFixAllProductCategories(silent = false) {
+            const list = appState.products || [];
+            let fixedList = [];
+            list.forEach(p => {
+                const normCur = normalizeCategoryId(p.cat);
+                if (p.cat !== normCur) {
+                    p.cat = normCur;
+                }
+                const expected = inferExpectedCategoryForProduct(p);
+                if (expected && expected !== p.cat) {
+                    const oldLbl = getCategoryLabel(p.cat);
+                    const newLbl = getCategoryLabel(expected);
+                    p.cat = expected;
+                    fixedList.push(`• ${p.name}: ${oldLbl} → ${newLbl}`);
+                }
+            });
+            appState.autoRepairedCategoriesV308 = true;
+            if (fixedList.length > 0) {
+                saveState();
+                renderProducts();
+                renderAdminLists();
+            } else if (!appState._savedCatRepairFlagV308) {
+                appState._savedCatRepairFlagV308 = true;
+                saveState();
+            }
+            if (!silent) {
+                if (fixedList.length > 0) {
+                    alert(`จัดหมวดหมู่สินค้าที่อยู่ผิดชนิดให้ถูกต้องเรียบร้อยแล้ว ${fixedList.length} รายการ:\n\n${fixedList.join('\n')}`);
+                } else {
+                    alert('ตรวจสอบครบทุกรายการแล้ว — สินค้าทุกชนิดอยู่ในหมวดหมู่ที่ถูกต้องตรงรุ่นทั้งหมดครับ ✓');
+                }
+            }
+            return fixedList.length;
+        }
+
+                function getCategoryLabel(catId) {
             const cats = appState.categories || defaultState.categories;
             const found = cats.find(c => c.id === catId);
             return found ? found.label : catId;
@@ -5993,7 +6216,7 @@ function doGet(e) {
                 .map((p, origIdx) => ({ p, origIdx, rank: getBrandRank(p.brand, adminBrandRankMap) }))
                 .filter(({ p }) => {
                     if (fBrand !== 'all' && p.brand !== fBrand) return false;
-                    if (fCat !== 'all' && p.cat !== fCat) return false;
+                    if (fCat !== 'all' && normalizeCategoryId(p.cat) !== normalizeCategoryId(fCat)) return false;
                     if (fQ && !(p.name || '').toLowerCase().includes(fQ) && !(p.brand || '').toLowerCase().includes(fQ) && !(p.spec || '').toLowerCase().includes(fQ) && !String(p.btu || '').includes(fQ)) return false;
                     return true;
                 })
@@ -6018,11 +6241,21 @@ function doGet(e) {
                                 <span class="font-bold text-yuyen-dark truncate">${escapeHtml(p.name)}</span>
                             </div>
                             <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(getCategoryLabel(p.cat))}${p.btu ? ' • ' + p.btu.toLocaleString() + ' BTU' : ''}${p.spec ? ' • ' + escapeHtml(p.spec) : ''}${p.badge ? ' • ' + escapeHtml(p.badge) : ''}</div>
+                            ${(() => {
+                                const sug = inferExpectedCategoryForProduct(p);
+                                if (sug && sug !== normalizeCategoryId(p.cat)) {
+                                    return `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[10px] font-extrabold text-amber-950"><span>⚠ น่าจะเป็น "${escapeHtml(getCategoryLabel(sug))}"</span><button type="button" onclick="quickChangeProductCategory(${p.id}, '${escapeHtml(sug).replace(/'/g, "\'")}')" class="underline text-yuyen-dark hover:text-yuyen-emerald">ย้ายทันที</button></div>`;
+                                }
+                                return '';
+                            })()}
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                         <button type="button" onclick="moveProductInBrand(${p.id}, -1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนรุ่นนี้ขึ้นก่อนในแบรนด์เดียวกัน">↑</button>
                         <button type="button" onclick="moveProductInBrand(${p.id}, 1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนรุ่นนี้ลงหลังในแบรนด์เดียวกัน">↓</button>
+                        <select onchange="quickChangeProductCategory(${p.id}, this.value)" class="rounded-lg border border-emerald-200 bg-[#F7FCF9] px-2 py-1 text-[11px] font-bold text-yuyen-dark" title="เปลี่ยนชนิดแอร์ของรุ่นนี้ได้ทันที">
+                            ${(appState.categories || defaultState.categories).map(c => `<option value="${escapeHtml(c.id)}" ${normalizeCategoryId(p.cat) === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+                        </select>
                         <label class="flex items-center gap-1 text-[11px] text-slate-600">ราคาเฉพาะเครื่อง:
                             <input id="edit-unit-${p.id}" type="number" value="${p.unitPrice}" class="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-xs font-bold text-yuyen-dark">
                         </label>
@@ -7255,18 +7488,23 @@ function doGet(e) {
             const grid = document.getElementById('existing-img-picker-grid');
             if (!grid) return;
             const q = ((document.getElementById('existing-img-picker-search') && document.getElementById('existing-img-picker-search').value) || '').trim().toLowerCase();
+            const sameCatOnly = document.getElementById('existing-img-picker-same-cat') ? document.getElementById('existing-img-picker-same-cat').checked : true;
+            const formCat = normalizeCategoryId(document.getElementById('new-prod-cat') ? document.getElementById('new-prod-cat').value : '');
             const seen = new Set();
             const items = [];
             (appState.products || []).forEach(p => {
                 const src = String(p.img || '').trim();
                 if (!src || seen.has(src)) return;
+                if (sameCatOnly && formCat && normalizeCategoryId(p.cat) !== formCat) return;
                 const hay = `${p.name || ''} ${p.brand || ''} ${getCategoryLabel(p.cat || '')}`.toLowerCase();
                 if (q && !hay.includes(q)) return;
                 seen.add(src);
                 items.push(p);
             });
             if (items.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-4 text-[11px] text-slate-400">ไม่พบรูปเดิมที่ตรงกับคำค้นหา</div>';
+                grid.innerHTML = sameCatOnly
+                    ? `<div class="col-span-full text-center py-4 text-[11px] text-slate-500 space-y-1.5"><div>ยังไม่มีรูปในหมวด "${escapeHtml(getCategoryLabel(formCat))}"</div><button type="button" onclick="document.getElementById('existing-img-picker-same-cat').checked=false;renderExistingProductImagePicker();" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-yuyen-dark font-bold hover:bg-emerald-50">แสดงรูปจากทุกหมวด</button></div>`
+                    : '<div class="col-span-full text-center py-4 text-[11px] text-slate-400">ไม่พบรูปเดิมที่ตรงกับคำค้นหา</div>';
                 return;
             }
             grid.innerHTML = items.map(p => `
@@ -7319,6 +7557,8 @@ function doGet(e) {
             setProdFormPreview(p.img || '', 'คัดลอกรูปภาพและคุณสมบัติมาจากรุ่นเดิมแล้ว ✓ (แก้ชื่อรุ่น/BTU/ราคา แล้วกดเพิ่มได้เลย)');
             document.getElementById('prod-submit-btn').textContent = '+ บันทึกเป็นสินค้าใหม่ (จากที่คัดลอก)';
             document.getElementById('prod-cancel-edit-btn').classList.remove('hidden');
+            prodCatManuallyChosen = false;
+            updateProdCatGuardHint();
             const form = document.getElementById('admin-product-form');
             if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(() => {
@@ -7522,13 +7762,29 @@ function doGet(e) {
             const fileInput = document.getElementById('new-prod-img-file');
             const nameVal = document.getElementById('new-prod-name').value.trim();
             const brandVal = document.getElementById('new-prod-brand').value;
-            const catVal = document.getElementById('new-prod-cat').value;
+            let catVal = normalizeCategoryId(document.getElementById('new-prod-cat').value);
             const btuVal = parseInt(document.getElementById('new-prod-btu').value) || 0;
             const unitVal = parseInt(document.getElementById('new-prod-unit').value) || 0;
             const installVal = unitVal;
             const badgeVal = (document.getElementById('new-prod-badge').value || '').trim();
             const specVal = (document.getElementById('new-prod-spec') ? document.getElementById('new-prod-spec').value : '').trim();
             const detailsVal = (document.getElementById('new-prod-details') ? document.getElementById('new-prod-details').value : '').trim();
+
+            const expectedCatOnSave = inferExpectedCategoryForProduct({ name: nameVal, brand: brandVal, spec: specVal });
+            if (expectedCatOnSave && expectedCatOnSave !== catVal) {
+                const useExpected = confirm(
+                    `ตรวจพบชนิดแอร์ไม่ตรงกับรหัสรุ่น!\n\n` +
+                    `• รุ่นที่กรอก: ${nameVal}\n` +
+                    `• ชนิดแอร์ที่เลือกไว้: ${getCategoryLabel(catVal)}\n` +
+                    `• ชนิดแอร์ที่ตรงตามรหัสรุ่น: ${getCategoryLabel(expectedCatOnSave)}\n\n` +
+                    `กด "ตกลง (OK)" เพื่อบันทึกเข้าหมวด "${getCategoryLabel(expectedCatOnSave)}" อัตโนมัติ (แนะนำ)\n` +
+                    `หรือกด "ยกเลิก (Cancel)" เพื่อบันทึกในหมวด "${getCategoryLabel(catVal)}" ตามที่เลือกไว้`
+                );
+                if (useExpected) {
+                    catVal = expectedCatOnSave;
+                    document.getElementById('new-prod-cat').value = catVal;
+                }
+            }
 
             const urlInputVal = (document.getElementById('new-prod-img-url') ? document.getElementById('new-prod-img-url').value : '').trim();
 
@@ -7684,6 +7940,8 @@ function doGet(e) {
             }
             pendingFormPastedImage = '';
             setProdFormPreview(p.img || '', 'รูปภาพสินค้าปัจจุบัน');
+            prodCatManuallyChosen = false;
+            updateProdCatGuardHint();
             document.getElementById('prod-submit-btn').textContent = 'บันทึกการแก้ไขสินค้า';
             document.getElementById('prod-cancel-edit-btn').classList.remove('hidden');
             const form = document.getElementById('admin-product-form');
@@ -7703,6 +7961,9 @@ function doGet(e) {
             const pz = document.getElementById('new-prod-paste-zone');
             if (pz) pz.textContent = 'คลิกแล้วกด Ctrl+V วางรูป';
             setProdFormPreview('', '');
+            prodCatManuallyChosen = false;
+            const guardEl = document.getElementById('prod-cat-guard-hint');
+            if (guardEl) guardEl.classList.add('hidden');
         }
 
         function deleteProduct(id) {
@@ -7871,7 +8132,7 @@ function doGet(e) {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v3_07.json';
+            a.download = 'yuyen_website_backup_v3_08.json';
             a.click();
         }
 
@@ -8204,6 +8465,9 @@ function doGet(e) {
                         renderPromoUI();
                         updateNotificationUI();
                     }
+                }
+                if (!appState.autoRepairedCategoriesV308) {
+                    autoFixAllProductCategories(true);
                 }
                 if (!appState.autoSmoothedProductsV305) {
                     await smoothAllExistingProductImages(true);
