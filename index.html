@@ -316,6 +316,44 @@
             background: radial-gradient(ellipse at 50% 46%, #FFFFFF 0%, #F4FBF6 68%, #E6F4EB 100%);
         }
 
+        /* V.3.09 PRODUCT DRAG & DROP REORDERING + FLOATING CONTACT WIDGET */
+        .prod-row-dragging {
+            opacity: 0.45;
+            transform: scale(0.99);
+            border-color: #167D42 !important;
+            background-color: #ECFDF5 !important;
+        }
+        .prod-row-drop-before {
+            box-shadow: 0 -4px 0 0 #167D42, 0 8px 20px -10px rgba(6, 59, 31, 0.25) !important;
+            border-top-color: #167D42 !important;
+        }
+        .prod-row-drop-after {
+            box-shadow: 0 4px 0 0 #167D42, 0 8px 20px -10px rgba(6, 59, 31, 0.25) !important;
+            border-bottom-color: #167D42 !important;
+        }
+        .drag-grip-handle {
+            cursor: grab;
+            touch-action: none;
+        }
+        .drag-grip-handle:active {
+            cursor: grabbing;
+        }
+        @keyframes contactMenuPop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .contact-fab-item {
+            animation: contactMenuPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fabPulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+        .contact-fab-pulse {
+            animation: fabPulseRing 2.2s infinite;
+        }
+
         /* FIXED A4 PRINT QUOTATION STYLES (100% CLEAN SINGLE-PAGE PRINT, NEVER BLANK) */
         #print-quotation-area {
             display: none;
@@ -426,7 +464,7 @@
 
                 <!-- Center: Crisp Single-Line Navigation (whitespace-nowrap) -->
                 <nav class="desktop-main-nav items-center gap-0.5 2xl:gap-1.5 text-[13px] 2xl:text-[14px] font-semibold text-slate-700 min-w-0">
-                    <a href="#home" data-nav="home" onclick="setActiveNav(this)" class="nav-item nav-pill-active px-3 2xl:px-4 py-2 rounded-full transition-all whitespace-nowrap shrink-0">หน้าแรก</a>
+                    <a href="#home" data-nav="home" onclick="handleHomeNavClick(this)" class="nav-item nav-pill-active px-3 2xl:px-4 py-2 rounded-full transition-all whitespace-nowrap shrink-0">หน้าแรก</a>
                     <a href="#services" data-nav="services" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">บริการ</a>
                     <a href="#products" data-nav="products" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">สินค้า & อะไหล่</a>
                     <a href="#rates" data-nav="rates" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">รายการบริการ</a>
@@ -454,7 +492,7 @@
             <!-- Mobile Dropdown Navigation -->
             <div id="mobile-menu" class="hidden bg-[#F3FAF5] border-t border-emerald-200 px-4 py-4 shadow-xl">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm font-semibold text-yuyen-dark">
-                    <a href="#home" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-emerald-100/80 truncate">หน้าแรก</a>
+                    <a href="#home" onclick="toggleMobileMenu(); handleHomeNavClick(null);" class="px-3.5 py-2.5 rounded-xl bg-emerald-100/80 truncate">หน้าแรก</a>
                     <a href="#services" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">บริการงานระบบ</a>
                     <a href="#products" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">สินค้า & อะไหล่</a>
                     <a href="#rates" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">รายการบริการ</a>
@@ -894,6 +932,40 @@
                             <span>แอด LINE สอบถาม</span>
                         </button>
                     </div>
+
+                    <!-- Official Company Payment Channel Card (Item 5 — V.3.09) -->
+                    <div id="payment-section-card" class="rounded-3xl bg-white/98 text-slate-800 border-2 border-[#138F2D]/70 shadow-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-[#0F7324] via-[#138F2D] to-[#1BA83A] px-5 py-3.5 text-white flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-9 h-9 rounded-xl bg-white text-[#138F2D] font-extrabold text-sm flex items-center justify-center shadow shrink-0">K</span>
+                                <div class="min-w-0">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-100">ช่องทางการชำระเงิน (บัญชีบริษัท)</div>
+                                    <div id="pay-bank-name" class="text-sm sm:text-base font-extrabold leading-tight truncate">ธนาคารกสิกรไทย</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-extrabold whitespace-nowrap shrink-0">โอนเข้าบัญชีนิติบุคคล</span>
+                        </div>
+                        <div class="p-5 space-y-3.5 text-xs sm:text-sm">
+                            <div class="space-y-1">
+                                <div id="pay-account-branch" class="text-xs font-semibold text-slate-600">บัญชีเงินฝากออมทรัพย์ สำนักงานสาขา โลตัสมีนบุรี 0856</div>
+                                <div class="text-xs text-slate-500">ชื่อบัญชี: <strong id="pay-account-name" class="text-yuyen-dark text-sm">บจก. อยู่เย็นเป็นสุข วิศกรรม</strong></div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-[#138F2D]/30 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[10px] font-bold text-[#0F7324]">เลขที่บัญชีธนาคาร</div>
+                                    <div id="pay-account-number" class="text-xl sm:text-2xl font-extrabold tracking-wider text-[#063B1F] select-all">227-3-47389-3</div>
+                                </div>
+                                <button type="button" onclick="copyBankAccountNumber(this)" class="px-3.5 py-2 rounded-xl bg-[#138F2D] hover:bg-[#0F7324] text-white text-xs font-extrabold shadow-xs transition-colors whitespace-nowrap">
+                                    คัดลอกเลขบัญชี
+                                </button>
+                            </div>
+                            <div id="pay-qr-display-wrap" class="hidden flex flex-col items-center justify-center p-3 rounded-2xl bg-white border border-emerald-200">
+                                <img id="pay-qr-display" src="" alt="QR Code ชำระเงิน" class="w-40 h-40 object-contain rounded-xl">
+                                <span class="text-[10px] font-bold text-slate-500 mt-1">สแกน QR Code เพื่อชำระเงินเข้าบัญชีบริษัท</span>
+                            </div>
+                            <p id="pay-note-text" class="text-[11px] text-slate-500 leading-relaxed">หลังโอนเงินกรุณาส่งหลักฐานการโอน (สลิป) ผ่านทาง LINE Official หรือโทรแจ้งฝ่ายขายเพื่อยืนยันคิวงานและออกใบกำกับภาษี</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="lg:col-span-7 bg-[#F8FDFA] text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-emerald-200/80">
@@ -970,7 +1042,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.08</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.09</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -987,8 +1059,72 @@
         </span>
     </button>
 
+    <!-- ==================== ALWAYS-VISIBLE FLOATING CONTACT WIDGET (ITEMS 3 & 4 — V.3.09) ==================== -->
+    <div id="floating-contact-widget" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
+        <!-- Expandable Channel Stack (Visible when clicked — like Image 4) -->
+        <div id="floating-contact-menu" class="hidden flex flex-col items-end gap-2.5 mb-1">
+            <!-- 1. Facebook / Messenger -->
+            <a id="fab-fb-link" href="https://www.facebook.com/profile.php?id=61597575093582" target="_blank" rel="noopener" class="contact-fab-item group flex items-center gap-2.5" title="ติดต่อผ่าน Facebook เพจบริษัท">
+                <span class="px-3 py-1.5 rounded-xl bg-[#042815]/92 text-white text-xs font-bold shadow-lg border border-white/15 whitespace-nowrap">Facebook / แชทเพจ</span>
+                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-[#0099FF] to-[#0066FF] hover:scale-110 text-white flex items-center justify-center shadow-xl ring-2 ring-white transition-transform shrink-0">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.454 5.507 3.727 7.205V22l3.405-1.869c.909.251 1.872.387 2.868.387 5.523 0 10-4.145 10-9.26C22 6.145 17.523 2 12 2zm1.007 12.463-2.546-2.716-4.968 2.716 5.465-5.802 2.61 2.716 4.904-2.716-5.465 5.802z"/></svg>
+                </span>
+            </a>
+
+            <!-- 2. LINE Official -->
+            <button type="button" onclick="toggleFloatingContactMenu(false); openLineModal();" class="contact-fab-item group flex items-center gap-2.5" title="แอด LINE สอบถาม / ขอใบเสนอราคา">
+                <span class="px-3 py-1.5 rounded-xl bg-[#042815]/92 text-white text-xs font-bold shadow-lg border border-white/15 whitespace-nowrap">แอด LINE สอบถาม</span>
+                <span class="w-12 h-12 rounded-full bg-[#06C755] hover:bg-[#05B04B] hover:scale-110 text-white flex items-center justify-center shadow-xl ring-2 ring-white transition-transform shrink-0">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                </span>
+            </button>
+
+            <!-- 3. Phone Call -->
+            <a id="fab-phone-link" href="tel:0974289224" class="contact-fab-item group flex items-center gap-2.5" title="โทรติดต่อฝ่ายขายและวิศวกรรม">
+                <span class="px-3 py-1.5 rounded-xl bg-[#042815]/92 text-white text-xs font-bold shadow-lg border border-white/15 whitespace-nowrap">โทร <span id="fab-phone-text">097-428-9224</span></span>
+                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-[#F05252] to-[#DC2626] hover:scale-110 text-white flex items-center justify-center shadow-xl ring-2 ring-white transition-transform shrink-0">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+            </a>
+
+            <!-- 4. Online Inquiry Form -->
+            <button type="button" onclick="toggleFloatingContactMenu(false); jumpToContactForm();" class="contact-fab-item group flex items-center gap-2.5" title="ส่งข้อความสอบถามออนไลน์">
+                <span class="px-3 py-1.5 rounded-xl bg-[#042815]/92 text-white text-xs font-bold shadow-lg border border-white/15 whitespace-nowrap">ส่งข้อความสอบถาม</span>
+                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-yuyen-emerald to-yuyen-dark hover:scale-110 text-yuyen-bright flex items-center justify-center shadow-xl ring-2 ring-white transition-transform shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+            </button>
+
+            <!-- 5. Payment Bank Account Info -->
+            <button type="button" onclick="toggleFloatingContactMenu(false); openPaymentModal();" class="contact-fab-item group flex items-center gap-2.5" title="ดูเลขบัญชีธนาคารกสิกรไทยสำหรับชำระเงิน">
+                <span class="px-3 py-1.5 rounded-xl bg-[#042815]/92 text-white text-xs font-bold shadow-lg border border-white/15 whitespace-nowrap">ช่องทางการชำระเงิน</span>
+                <span class="w-12 h-12 rounded-full bg-[#138F2D] hover:bg-[#0F7324] hover:scale-110 text-white flex items-center justify-center shadow-xl ring-2 ring-white transition-transform shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+            </button>
+        </div>
+
+        <!-- Always-Visible Bottom Row: Dark Branded LINE Pill + Circular Chat Toggle Button (like Images 3 & 4) -->
+        <div class="flex items-center gap-2.5">
+            <button type="button" onclick="toggleFloatingContactMenu()" class="hidden sm:inline-flex items-center gap-2.5 bg-[#1F2937]/95 hover:bg-[#111827] text-white pl-2.5 pr-4 py-2 rounded-2xl shadow-2xl border border-white/15 transition-all hover:scale-[1.02]" title="คลิกเพื่อดูช่องทางติดต่อบริษัททั้งหมด">
+                <span class="w-9 h-9 rounded-full bg-[#06C755] text-white flex items-center justify-center shrink-0 shadow">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                </span>
+                <span class="text-left leading-tight">
+                    <span id="fab-pill-title" class="block text-[11px] font-extrabold text-white whitespace-nowrap">อยู่เย็นเป็นสุข วิศวกรรม</span>
+                    <span id="fab-pill-sub" class="block text-[10px] font-semibold text-yuyen-bright whitespace-nowrap">ติดต่อสอบถาม • 097-428-9224</span>
+                </span>
+            </button>
+
+            <button id="floating-contact-toggle-btn" type="button" onclick="toggleFloatingContactMenu()" aria-expanded="false" class="contact-fab-pulse w-14 h-14 rounded-full bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0369A1] text-white flex items-center justify-center shadow-2xl ring-2 ring-white transition-all hover:scale-105 shrink-0" title="ติดต่อสอบถามบริษัท (Facebook / LINE / โทร / ชำระเงิน)">
+                <svg id="fab-icon-chat" class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>
+                <svg id="fab-icon-close" class="hidden w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+    </div>
+
     <!-- ==================== PRIVATE ADMIN FLOATING ALERT BANNER (V.2.09 — NEVER SHOWN TO CUSTOMERS) ==================== -->
-    <div id="admin-floating-alert" class="hidden fixed bottom-5 right-5 z-40 w-[calc(100vw-2.5rem)] sm:w-96 max-w-sm rounded-2xl bg-[#042815]/95 backdrop-blur-md text-white border-2 border-amber-300/90 shadow-2xl overflow-hidden">
+    <div id="admin-floating-alert" class="hidden fixed bottom-24 right-5 z-40 w-[calc(100vw-2.5rem)] sm:w-96 max-w-sm rounded-2xl bg-[#042815]/95 backdrop-blur-md text-white border-2 border-amber-300/90 shadow-2xl overflow-hidden">
         <div class="px-4 py-2.5 bg-gradient-to-r from-amber-400 to-amber-300 text-amber-950 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping shrink-0"></span>
@@ -1014,7 +1150,7 @@
     </div>
 
     <!-- ==================== MONTHLY PROMOTION POPUP MODAL (V.2.02) ==================== -->
-    <div id="promo-popup-modal" onclick="if(event.target===this) closePromoModal()" class="hidden fixed inset-0 z-50 bg-[#02170C]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div id="promo-popup-modal" class="hidden fixed inset-0 z-50 bg-[#02170C]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
         <div class="promo-modal-card relative bg-[#F8FDFA] rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-yuyen-lime/80">
             <!-- Close Button -->
             <button type="button" onclick="closePromoModal()" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-yuyen-dark/85 hover:bg-yuyen-dark text-white font-extrabold flex items-center justify-center shadow-lg border border-white/30 transition-transform hover:scale-105" title="ปิดหน้าต่างโปรโมชั่น">✕</button>
@@ -1148,6 +1284,9 @@
                         <button type="button" onclick="copyCartToLine()" class="py-2.5 px-3 rounded-xl bg-[#06C755] text-white text-xs font-bold hover:opacity-95">คัดลอกส่ง LINE</button>
                         <button type="button" onclick="printA4Quotation()" class="py-2.5 px-3 rounded-xl bg-yuyen-dark text-white text-xs font-bold hover:bg-yuyen-primary">พิมพ์ใบสรุป A4</button>
                     </div>
+                    <button type="button" onclick="openPaymentModal()" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-[#138F2D]/45 text-[#0F7324] text-xs font-extrabold transition-colors">
+                        ดูช่องทางการชำระเงิน (ธ.กสิกรไทย)
+                    </button>
                 </div>
             </div>
         </div>
@@ -1171,6 +1310,46 @@
     </div>
 
 
+
+    <!-- ==================== PAYMENT CHANNEL MODAL (ITEM 5 — V.3.09) ==================== -->
+    <div id="payment-modal" onclick="if(event.target===this) closePaymentModal()" class="hidden fixed inset-0 z-50 bg-[#02150B]/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#F8FDFA] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative border-2 border-[#138F2D]/70">
+            <div class="bg-gradient-to-r from-[#0F7324] via-[#138F2D] to-[#1BA83A] px-6 py-4 text-white flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-white text-[#138F2D] font-extrabold text-base flex items-center justify-center shadow shrink-0">K</span>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-100">ช่องทางการชำระเงิน</div>
+                        <h3 id="pay-modal-bank" class="text-base sm:text-lg font-extrabold leading-tight truncate">ธนาคารกสิกรไทย</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div id="pay-modal-branch" class="text-xs font-semibold text-slate-600">บัญชีเงินฝากออมทรัพย์ สำนักงานสาขา โลตัสมีนบุรี 0856</div>
+                    <div class="text-xs text-slate-500">ชื่อบัญชี: <strong id="pay-modal-name" class="text-yuyen-dark text-sm">บจก. อยู่เย็นเป็นสุข วิศกรรม</strong></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-[#138F2D]/35 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-bold text-[#0F7324]">เลขที่บัญชีธนาคาร</div>
+                        <div id="pay-modal-number" class="text-2xl font-extrabold tracking-wider text-yuyen-dark select-all">227-3-47389-3</div>
+                    </div>
+                    <button type="button" onclick="copyBankAccountNumber(this)" class="px-4 py-2 rounded-xl bg-[#138F2D] hover:bg-[#0F7324] text-white text-xs font-extrabold shadow-xs transition-colors">
+                        คัดลอกเลขบัญชี
+                    </button>
+                </div>
+                <div id="pay-modal-qr-wrap" class="hidden flex flex-col items-center p-3 rounded-2xl bg-white border border-emerald-200">
+                    <img id="pay-modal-qr" src="" alt="QR Code ชำระเงิน" class="w-44 h-44 object-contain rounded-xl">
+                    <span class="text-[11px] font-semibold text-slate-500 mt-1">สแกน QR Code เพื่อโอนเข้าบัญชีบริษัท</span>
+                </div>
+                <p id="pay-modal-note" class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-emerald-100">หลังโอนเงินกรุณาส่งหลักฐานการโอน (สลิป) ผ่านทาง LINE Official หรือโทรแจ้งฝ่ายขายเพื่อยืนยันคิวงานและออกใบกำกับภาษี</p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="closePaymentModal(); openLineModal();" class="py-2.5 px-3 rounded-xl bg-[#06C755] hover:bg-[#05B04B] text-white text-xs font-extrabold shadow-xs">ส่งสลิปผ่าน LINE</button>
+                    <button type="button" onclick="closePaymentModal()" class="py-2.5 px-3 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-yuyen-dark text-xs font-bold">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== PRODUCT FULL SPECIFICATION & DETAILS MODAL (V.3.06) ==================== -->
     <div id="product-detail-modal" onclick="if(event.target===this) closeProductDetailModal()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
@@ -1416,7 +1595,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.08</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.09</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1693,6 +1872,54 @@
                             <button type="button" onclick="saveAllSiteContent()" class="px-6 py-2.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-extrabold shadow">บันทึกข้อความทั้งหมดลงเว็บไซต์</button>
                         </div>
                     </div>
+
+                    <!-- Section D: Payment Channel / Bank Account Editor (Item 5 — V.3.09) -->
+                    <div class="p-5 rounded-2xl bg-white border-2 border-[#138F2D]/50 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h5 class="font-extrabold text-sm text-yuyen-dark flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-md bg-[#138F2D] text-white text-[11px] font-extrabold inline-flex items-center justify-center">K</span>
+                                    4. ช่องทางการชำระเงิน / บัญชีธนาคารบริษัท (แสดงหน้าติดต่อเรา + กล่องติดต่อ + ใบเสนอราคา A4)
+                                </h5>
+                                <p class="text-[11px] text-slate-500">แก้ไขข้อมูลบัญชีธนาคาร หรืออัปโหลดภาพ QR Code รับชำระเงินเพิ่มเติมได้ทันที</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">ชื่อธนาคาร</label>
+                                <input id="cfg-pay-bank" type="text" placeholder="ธนาคารกสิกรไทย" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">เลขที่บัญชี</label>
+                                <input id="cfg-pay-number" type="text" placeholder="227-3-47389-3" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs font-extrabold text-[#0F7324]">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">ประเภทบัญชี และสาขา</label>
+                                <input id="cfg-pay-branch" type="text" placeholder="บัญชีเงินฝากออมทรัพย์ สำนักงานสาขา โลตัสมีนบุรี 0856" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">ชื่อบัญชี</label>
+                                <input id="cfg-pay-name" type="text" placeholder="บจก. อยู่เย็นเป็นสุข วิศกรรม" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs font-bold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">หมายเหตุการโอนเงิน / ส่งสลิป</label>
+                                <input id="cfg-pay-note" type="text" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs">
+                            </div>
+                            <div class="sm:col-span-2 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img id="admin-pay-qr-preview" src="" alt="QR ชำระเงิน" class="hidden w-14 h-14 rounded-lg object-contain bg-white border border-emerald-200 p-1 shrink-0">
+                                    <div class="space-y-1 min-w-0">
+                                        <div class="text-[11px] font-bold text-yuyen-dark">ภาพ QR Code ชำระเงิน / PromptPay (ไม่บังคับ):</div>
+                                        <input type="file" accept="image/*" onchange="uploadPaymentQR(event)" class="text-xs block w-full file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-[#138F2D] file:text-white file:font-bold">
+                                    </div>
+                                </div>
+                                <button type="button" onclick="clearPaymentQR()" class="text-xs text-amber-800 font-bold hover:underline">ลบภาพ QR ชำระเงิน</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-1">
+                            <button type="button" onclick="saveAllSiteContent()" class="px-6 py-2.5 rounded-xl bg-[#138F2D] hover:bg-[#0F7324] text-white text-xs font-extrabold shadow">บันทึกข้อมูลช่องทางการชำระเงิน</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- TAB 3: BRAND, IMAGES & SECURITY -->
@@ -1926,20 +2153,32 @@
                         </div>
                     </form>
 
-                    <!-- Admin Quick Product Filter Bar (V.3.06) -->
-                    <div class="p-3 rounded-2xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
-                            <select id="admin-prod-filter-brand" onchange="renderAdminLists()" class="rounded-xl border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold bg-[#F7FCF9] text-yuyen-dark">
-                                <option value="all">กรองทุกแบรนด์</option>
-                            </select>
-                            <select id="admin-prod-filter-cat" onchange="renderAdminLists()" class="rounded-xl border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold bg-[#F7FCF9] text-yuyen-dark">
-                                <option value="all">กรองทุกหมวดหมู่</option>
-                            </select>
-                            <input id="admin-prod-filter-q" type="text" oninput="renderAdminLists()" placeholder="ค้นหาชื่อรุ่น / BTU / สเปก ในรายการหลังบ้าน..." class="flex-1 min-w-[160px] rounded-xl border border-emerald-200 px-3 py-1.5 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
+                    <!-- Admin Quick Product Filter & 1-Click Auto-Sort Bar (V.3.09) -->
+                    <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+                                <select id="admin-prod-filter-brand" onchange="renderAdminLists()" class="rounded-xl border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold bg-[#F7FCF9] text-yuyen-dark">
+                                    <option value="all">กรองทุกแบรนด์</option>
+                                </select>
+                                <select id="admin-prod-filter-cat" onchange="renderAdminLists()" class="rounded-xl border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold bg-[#F7FCF9] text-yuyen-dark">
+                                    <option value="all">กรองทุกหมวดหมู่</option>
+                                </select>
+                                <input id="admin-prod-filter-q" type="text" oninput="renderAdminLists()" placeholder="ค้นหาชื่อรุ่น / BTU / สเปก ในรายการหลังบ้าน..." class="flex-1 min-w-[160px] rounded-xl border border-emerald-200 px-3 py-1.5 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
+                            </div>
+                            <span id="admin-prod-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-yuyen-dark whitespace-nowrap">ทั้งหมด 0 รายการ</span>
                         </div>
-                        <span id="admin-prod-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-yuyen-dark whitespace-nowrap">ทั้งหมด 0 รายการ</span>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-emerald-100 text-[11px]">
+                            <span class="font-extrabold text-yuyen-dark mr-1">จัดเรียงด่วน 1 คลิก (ภายในแต่ละแบรนด์):</span>
+                            <button type="button" onclick="quickSortProductsInBrands('btu_asc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">BTU น้อย → มาก</button>
+                            <button type="button" onclick="quickSortProductsInBrands('btu_desc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">BTU มาก → น้อย</button>
+                            <button type="button" onclick="quickSortProductsInBrands('price_asc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">ราคา ถูก → แพง</button>
+                            <button type="button" onclick="quickSortProductsInBrands('price_desc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">ราคา แพง → ถูก</button>
+                            <button type="button" onclick="quickSortProductsInBrands('cat_btu')" class="px-2.5 py-1 rounded-lg bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright font-bold transition-colors">เรียงตามชนิดแอร์ + BTU</button>
+                        </div>
                     </div>
-                    <p class="text-[11px] text-slate-500">เคล็ดลับ: กดปุ่ม <strong>"คัดลอกรุ่นนี้"</strong> เพื่อก๊อปปี้รุ่นและรูปเดิมมาเพิ่มขนาด BTU อื่นได้ทันที หรือแก้ราคาด่วนแล้วกด "บันทึก"</p>
+                    <p class="text-[11px] text-slate-600 bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3 py-2">
+                        <strong class="text-yuyen-dark">วิธีจัดลำดับสินค้าแบบเร็ว (3 วิธี):</strong> ① <strong>ลากเมาส์ค้าง</strong> ที่ไอคอน <span class="font-extrabold text-yuyen-emerald">⋮⋮</span> (หรือการ์ดสินค้า) แล้วลากวางสลับตำแหน่งได้ทันที • ② <strong>พิมพ์เลขลำดับ</strong> ในช่อง <code>#ลำดับ</code> เพื่อย้ายข้ามหลายแถวในครั้งเดียว (หรือกด <code>⤒</code> ย้ายขึ้นบนสุด) • ③ กดปุ่ม <strong>จัดเรียงด่วน 1 คลิก</strong> ด้านบน
+                    </p>
                     <div id="admin-products-list" class="space-y-2.5"></div>
                 </div>
 
@@ -2294,7 +2533,14 @@
         <!-- Items Table & Totals -->
         <div id="print-table-wrap"></div>
 
-        <!-- Notes & Signature Block -->
+        <!-- Payment Bank Account Block on A4 Print (V.3.09) -->
+        <div style="margin-top: 16px; padding: 11px 14px; background: #F0FDF4; border: 1.5px solid #138F2D; border-radius: 8px; font-size: 11px; color: #1E293B; line-height: 1.6;">
+            <strong style="color: #0F7324;">ช่องทางการชำระเงิน (โอนเข้าบัญชีบริษัท):</strong><br>
+            <span id="print-pay-bank" style="font-weight: 700;">ธนาคารกสิกรไทย</span> — <span id="print-pay-branch">บัญชีเงินฝากออมทรัพย์ สำนักงานสาขา โลตัสมีนบุรี 0856</span><br>
+            ชื่อบัญชี: <strong id="print-pay-name">บจก. อยู่เย็นเป็นสุข วิศกรรม</strong> &nbsp;|&nbsp; เลขที่บัญชี: <strong id="print-pay-number" style="color: #063B1F; font-size: 12.5px;">227-3-47389-3</strong>
+        </div>
+
+                <!-- Notes & Signature Block -->
         <div style="margin-top: 22px; padding: 12px 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 11px; color: #475569; line-height: 1.6;">
             <strong style="color: #063B1F;">หมายเหตุ / เงื่อนไขเบื้องต้น:</strong><br>
             1. เอกสารนี้เป็นรายการสรุปประเมินราคาเบื้องต้นจากระบบเว็บไซต์ บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด<br>
@@ -3301,7 +3547,15 @@
             "cartLabel": "",
             "img": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80"
         }
-    ]
+    ],
+    "payment": {
+        "bankName": "ธนาคารกสิกรไทย",
+        "accountTypeBranch": "บัญชีเงินฝากออมทรัพย์ สำนักงานสาขา โลตัสมีนบุรี 0856",
+        "accountName": "บจก. อยู่เย็นเป็นสุข วิศกรรม",
+        "accountNumber": "227-3-47389-3",
+        "note": "หลังโอนเงินกรุณาส่งหลักฐานการโอน (สลิป) ผ่านทาง LINE Official หรือโทรแจ้งฝ่ายขายเพื่อยืนยันคิวงานและออกใบกำกับภาษี",
+        "qrImg": ""
+    }
 };
 
         function loadInitialState() {
@@ -3342,6 +3596,7 @@
             if (!merged.ratesCleanBadge) merged.ratesCleanBadge = defaultState.ratesCleanBadge;
             if (!merged.ratesInstallBadge) merged.ratesInstallBadge = defaultState.ratesInstallBadge;
             if (!merged.ratesNoteText) merged.ratesNoteText = defaultState.ratesNoteText;
+            merged.payment = Object.assign({}, JSON.parse(JSON.stringify(defaultState.payment)), (parsed && parsed.payment) || {});
             if (!Array.isArray(merged.news)) {
                 merged.news = JSON.parse(JSON.stringify(defaultState.news));
             } else {
@@ -3451,7 +3706,18 @@
 
         function setActiveNav(el) {
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('nav-pill-active'));
-            el.classList.add('nav-pill-active');
+            if (el) el.classList.add('nav-pill-active');
+        }
+
+        function handleHomeNavClick(el) {
+            if (el) {
+                setActiveNav(el);
+            } else {
+                const homeNav = document.querySelector('.nav-item[data-nav="home"]');
+                if (homeNav) setActiveNav(homeNav);
+            }
+            // Item 1 (V.3.09): Always show the Monthly AC Promotion Popup until user closes it manually
+            openPromoModal(true);
         }
 
         /* ==================== DUAL-LAYER HD STORAGE ENGINE (V.3.05: IndexedDB + LocalStorage) ==================== */
@@ -3628,6 +3894,7 @@
             setText('rates-install-badge', appState.ratesInstallBadge || defaultState.ratesInstallBadge);
             setText('rates-note-text', appState.ratesNoteText || defaultState.ratesNoteText);
             renderServicesGrid();
+            applyPaymentAndFabToDOM();
 
             setText('print-company-full', appState.companyFullName);
             setText('print-full-address', appState.fullAddress);
@@ -4271,6 +4538,7 @@
             document.getElementById('print-date').textContent = 'วันที่พิมพ์: ' + now.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
             document.getElementById('print-tax-id').textContent = appState.taxId;
             document.getElementById('print-phone').textContent = appState.phone;
+            applyPaymentAndFabToDOM();
 
             const custName = (document.getElementById('quote-cust-name').value || '').trim() || 'ลูกค้าทั่วไป';
             const custPhone = (document.getElementById('quote-cust-phone').value || '').trim() || '-';
@@ -4411,7 +4679,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V3_08',
+                            source: 'YuyenEngineeringWeb_V3_09',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -5303,8 +5571,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.08',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.08',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.09',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.09',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -5323,7 +5591,7 @@
             const targetEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
             const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || getAdminSecretKey()).trim();
             return `// =====================================================================
-// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.08)
+// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.09)
 // ส่งแจ้งเตือน Email + บันทึก Google Sheets + ส่ง LINE OA + ดึงกลับโชว์เฉพาะแอดมิน
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
@@ -5518,6 +5786,135 @@ function doGet(e) {
         function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
         function openLineModal() { document.getElementById('line-modal').classList.remove('hidden'); }
         function closeLineModal() { document.getElementById('line-modal').classList.add('hidden'); }
+
+        /* ==================== FLOATING CONTACT WIDGET & PAYMENT CHANNEL ENGINE (V.3.09) ==================== */
+        function toggleFloatingContactMenu(forceState) {
+            const menu = document.getElementById('floating-contact-menu');
+            const btn = document.getElementById('floating-contact-toggle-btn');
+            const iconChat = document.getElementById('fab-icon-chat');
+            const iconClose = document.getElementById('fab-icon-close');
+            if (!menu || !btn) return;
+            const willOpen = (typeof forceState === 'boolean') ? forceState : menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            btn.classList.toggle('contact-fab-pulse', !willOpen);
+            if (iconChat) iconChat.classList.toggle('hidden', willOpen);
+            if (iconClose) iconClose.classList.toggle('hidden', !willOpen);
+        }
+
+        function jumpToContactForm() {
+            const sec = document.getElementById('contact');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => {
+                const nameInp = document.getElementById('inq-name');
+                if (nameInp) nameInp.focus();
+            }, 550);
+        }
+
+        function getPaymentState() {
+            return Object.assign({}, defaultState.payment, appState.payment || {});
+        }
+
+        function applyPaymentAndFabToDOM() {
+            const pay = getPaymentState();
+            const phone = (appState.phone || '097-428-9224').trim();
+            const telHref = 'tel:' + phone.replace(/[^0-9+]/g, '');
+            const fbUrl = (appState.fbUrl || defaultState.fbUrl || 'https://www.facebook.com').trim();
+
+            // Sync Floating Contact Widget links & text
+            const fabFb = document.getElementById('fab-fb-link');
+            if (fabFb) fabFb.href = fbUrl;
+            const fabPhone = document.getElementById('fab-phone-link');
+            if (fabPhone) fabPhone.href = telHref;
+            setText('fab-phone-text', phone);
+            setText('fab-pill-title', (appState.companyName || 'อยู่เย็นเป็นสุข วิศวกรรม').replace(/\s*จำกัด\s*$/, ''));
+            setText('fab-pill-sub', `ติดต่อสอบถาม • ${phone}`);
+
+            // Sync Payment Card (#contact), Payment Modal, and Print A4 Block
+            setText('pay-bank-name', pay.bankName);
+            setText('pay-account-branch', pay.accountTypeBranch);
+            setText('pay-account-name', pay.accountName);
+            setText('pay-account-number', pay.accountNumber);
+            setText('pay-note-text', pay.note);
+
+            setText('pay-modal-bank', pay.bankName);
+            setText('pay-modal-branch', pay.accountTypeBranch);
+            setText('pay-modal-name', pay.accountName);
+            setText('pay-modal-number', pay.accountNumber);
+            setText('pay-modal-note', pay.note);
+
+            setText('print-pay-bank', pay.bankName);
+            setText('print-pay-branch', pay.accountTypeBranch);
+            setText('print-pay-name', pay.accountName);
+            setText('print-pay-number', pay.accountNumber);
+
+            const hasQr = !!(pay.qrImg && String(pay.qrImg).trim());
+            const qrWrap1 = document.getElementById('pay-qr-display-wrap');
+            const qrImg1 = document.getElementById('pay-qr-display');
+            if (qrWrap1 && qrImg1) {
+                qrImg1.src = hasQr ? pay.qrImg : '';
+                qrWrap1.classList.toggle('hidden', !hasQr);
+            }
+            const qrWrap2 = document.getElementById('pay-modal-qr-wrap');
+            const qrImg2 = document.getElementById('pay-modal-qr');
+            if (qrWrap2 && qrImg2) {
+                qrImg2.src = hasQr ? pay.qrImg : '';
+                qrWrap2.classList.toggle('hidden', !hasQr);
+            }
+            const qrAdm = document.getElementById('admin-pay-qr-preview');
+            if (qrAdm) {
+                qrAdm.src = hasQr ? pay.qrImg : '';
+                qrAdm.classList.toggle('hidden', !hasQr);
+            }
+        }
+
+        function openPaymentModal() {
+            applyPaymentAndFabToDOM();
+            const m = document.getElementById('payment-modal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            const m = document.getElementById('payment-modal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function copyBankAccountNumber(btnEl) {
+            const pay = getPaymentState();
+            const rawNum = String(pay.accountNumber || '227-3-47389-3').trim();
+            const digitsOnly = rawNum.replace(/[^0-9]/g, '') || rawNum;
+            const doSuccess = () => {
+                if (btnEl) {
+                    const orig = btnEl.textContent;
+                    btnEl.textContent = 'คัดลอกแล้ว ✓';
+                    setTimeout(() => { btnEl.textContent = orig; }, 1800);
+                } else {
+                    alert(`คัดลอกเลขที่บัญชี ${rawNum} เรียบร้อยแล้วครับ`);
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(digitsOnly).then(doSuccess).catch(() => {
+                    prompt('คัดลอกเลขที่บัญชีธนาคาร:', digitsOnly);
+                });
+            } else {
+                prompt('คัดลอกเลขที่บัญชีธนาคาร:', digitsOnly);
+            }
+        }
+
+        async function uploadPaymentQR(e) {
+            if (!e.target.files || !e.target.files[0]) return;
+            const imgData = await resizeImageFile(e.target.files[0], 900, { mode: 'qr', autoSmoothBg: false, quality: 0.98 });
+            appState.payment = Object.assign({}, getPaymentState(), { qrImg: imgData });
+            e.target.value = '';
+            saveState();
+            alert('อัปโหลดภาพ QR Code ชำระเงินเรียบร้อยแล้วครับ');
+        }
+
+        function clearPaymentQR() {
+            appState.payment = Object.assign({}, getPaymentState(), { qrImg: '' });
+            saveState();
+            alert('ลบภาพ QR Code ชำระเงินเรียบร้อยแล้วครับ');
+        }
 
         function openAdminGate() {
             if (isAdminLoggedIn) {
@@ -6229,43 +6626,80 @@ function doGet(e) {
                     : `แสดง ${sortedAdminProducts.length} / ${totalAll} รายการ`;
             }
 
+            const brandPositionCounters = {};
+            const brandTotalCounts = {};
+            (appState.products || []).forEach(prod => {
+                const bk = String(prod.brand || '').trim().toLowerCase();
+                brandTotalCounts[bk] = (brandTotalCounts[bk] || 0) + 1;
+            });
+
             document.getElementById('admin-products-list').innerHTML = sortedAdminProducts.map(({ p, rank }) => {
                 const rankLabel = rank < 9999 ? `#${rank + 1}` : '#-';
+                const bk = String(p.brand || '').trim().toLowerCase();
+                brandPositionCounters[bk] = (brandPositionCounters[bk] || 0) + 1;
+                const posInBrand = brandPositionCounters[bk];
+                const totalInBrand = brandTotalCounts[bk] || 1;
+                const sug = inferExpectedCategoryForProduct(p);
+                const mismatchHtml = (sug && sug !== normalizeCategoryId(p.cat))
+                    ? `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[10px] font-extrabold text-amber-950"><span>⚠ น่าจะเป็น "${escapeHtml(getCategoryLabel(sug))}"</span><button type="button" onclick="quickChangeProductCategory(${p.id}, '${escapeHtml(sug).replace(/'/g, "\\'")}')" class="underline text-yuyen-dark hover:text-yuyen-emerald">ย้ายทันที</button></div>`
+                    : '';
+
                 return `
-                <div class="p-3 rounded-xl bg-white border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img src="${p.img}" class="w-16 h-12 rounded-lg object-contain p-1 smooth-site-img-wrap border border-emerald-100 shrink-0">
-                        <div class="truncate">
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-yuyen-dark text-[10px] font-extrabold shrink-0" title="ลำดับแบรนด์ที่แสดงหน้าเว็บ">${rankLabel} ${escapeHtml(p.brand)}</span>
-                                <span class="font-bold text-yuyen-dark truncate">${escapeHtml(p.name)}</span>
+                <div draggable="true"
+                     data-prod-id="${p.id}"
+                     data-prod-brand="${escapeHtml(bk)}"
+                     ondragstart="onProductDragStart(event, ${p.id})"
+                     ondragover="onProductDragOver(event, ${p.id})"
+                     ondragleave="onProductDragLeave(event)"
+                     ondrop="onProductDrop(event, ${p.id})"
+                     ondragend="onProductDragEnd(event)"
+                     class="prod-admin-row p-3 rounded-2xl bg-white border border-emerald-200 hover:border-yuyen-emerald/70 transition-all space-y-2.5 text-xs shadow-2xs">
+                    <!-- Top Row: Drag Grip + Position Jump + Image + Full Readable Model Name & Spec -->
+                    <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                        <div class="drag-grip-handle flex flex-col items-center justify-center px-1.5 py-2 rounded-xl bg-emerald-50 hover:bg-yuyen-lime/40 border border-emerald-200 text-yuyen-emerald select-none shrink-0" title="ลากเมาส์ค้างตรงนี้แล้วปล่อยเพื่อจัดลำดับสินค้า">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg>
+                            <span class="text-[9px] font-extrabold leading-none mt-0.5">ลาก</span>
+                        </div>
+                        <div class="flex flex-col items-center shrink-0" title="พิมพ์เลขลำดับภายในแบรนด์นี้ (1 ถึง ${totalInBrand}) แล้วกด Enter เพื่อย้ายตำแหน่งทันที">
+                            <span class="text-[9px] font-bold text-slate-400">ลำดับ</span>
+                            <input type="number" min="1" max="${totalInBrand}" value="${posInBrand}"
+                                   draggable="false"
+                                   onmousedown="event.stopPropagation()"
+                                   onchange="jumpProductOrderInBrand(${p.id}, this.value)"
+                                   class="w-11 text-center rounded-lg border border-emerald-300 bg-[#F7FCF9] py-1 text-xs font-extrabold text-yuyen-dark focus:bg-white focus:border-yuyen-primary focus:outline-none">
+                        </div>
+                        <img src="${p.img}" draggable="false" class="w-16 h-12 rounded-xl object-contain p-1 smooth-site-img-wrap border border-emerald-100 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-yuyen-dark text-[10px] font-extrabold shrink-0" title="ลำดับแบรนด์ที่แสดงหน้าเว็บ">${rankLabel} ${escapeHtml(p.brand)}</span>
+                                <span class="font-extrabold text-yuyen-dark text-xs sm:text-[13px] break-words">${escapeHtml(p.name)}</span>
                             </div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(getCategoryLabel(p.cat))}${p.btu ? ' • ' + p.btu.toLocaleString() + ' BTU' : ''}${p.spec ? ' • ' + escapeHtml(p.spec) : ''}${p.badge ? ' • ' + escapeHtml(p.badge) : ''}</div>
-                            ${(() => {
-                                const sug = inferExpectedCategoryForProduct(p);
-                                if (sug && sug !== normalizeCategoryId(p.cat)) {
-                                    return `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[10px] font-extrabold text-amber-950"><span>⚠ น่าจะเป็น "${escapeHtml(getCategoryLabel(sug))}"</span><button type="button" onclick="quickChangeProductCategory(${p.id}, '${escapeHtml(sug).replace(/'/g, "\'")}')" class="underline text-yuyen-dark hover:text-yuyen-emerald">ย้ายทันที</button></div>`;
-                                }
-                                return '';
-                            })()}
+                            <div class="text-[11px] text-slate-500 mt-0.5 break-words">${escapeHtml(getCategoryLabel(p.cat))}${p.btu ? ' • ' + p.btu.toLocaleString() + ' BTU' : ''}${p.spec ? ' • ' + escapeHtml(p.spec) : ''}${p.badge ? ' • ' + escapeHtml(p.badge) : ''}</div>
+                            ${mismatchHtml}
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="moveProductInBrand(${p.id}, -1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนรุ่นนี้ขึ้นก่อนในแบรนด์เดียวกัน">↑</button>
-                        <button type="button" onclick="moveProductInBrand(${p.id}, 1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนรุ่นนี้ลงหลังในแบรนด์เดียวกัน">↓</button>
-                        <select onchange="quickChangeProductCategory(${p.id}, this.value)" class="rounded-lg border border-emerald-200 bg-[#F7FCF9] px-2 py-1 text-[11px] font-bold text-yuyen-dark" title="เปลี่ยนชนิดแอร์ของรุ่นนี้ได้ทันที">
-                            ${(appState.categories || defaultState.categories).map(c => `<option value="${escapeHtml(c.id)}" ${normalizeCategoryId(p.cat) === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
-                        </select>
-                        <label class="flex items-center gap-1 text-[11px] text-slate-600">ราคาเฉพาะเครื่อง:
-                            <input id="edit-unit-${p.id}" type="number" value="${p.unitPrice}" class="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-xs font-bold text-yuyen-dark">
-                        </label>
-                        <button type="button" onclick="updateProductPrices(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-yuyen-emerald hover:bg-yuyen-dark text-white font-bold">บันทึก</button>
-                        <button type="button" onclick="searchRealProductImage(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold" title="เปิดค้นหารูปสินค้าจริงรุ่นนี้ใน Google">ค้นหารูปจริง</button>
-                        <button type="button" onclick="armProductPasteTarget(${p.id})" class="px-2.5 py-1.5 rounded-lg ${activePasteTargetProductId === p.id ? 'bg-amber-300 text-amber-950 ring-2 ring-amber-500 animate-pulse' : 'bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200'} font-bold" title="คลิกปุ่มนี้แล้วกด Ctrl+V เพื่อวางรูปที่ก๊อปปี้มาจากเว็บ">${activePasteTargetProductId === p.id ? 'กด Ctrl+V เลย!' : 'วางรูป Ctrl+V'}</button>
-                        <button type="button" onclick="setProductImageUrlPrompt(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 border border-emerald-200 font-bold" title="วางลิงก์ URL ของรูปภาพจริง">ลิงก์รูป</button>
-                        <button type="button" onclick="cloneProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold" title="คัดลอกแบรนด์ สเปก และรูปจากรุ่นนี้ไปสร้างรุ่นใหม่">คัดลอกรุ่นนี้</button>
-                        <button type="button" onclick="editProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 font-bold">แก้ไข</button>
-                        <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">ลบ</button>
+                    <!-- Bottom Toolbar: Quick Reorder + Category + Price + Image Tools + Edit/Clone/Delete -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-100/80">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="jumpProductOrderInBrand(${p.id}, 1)" ${posInBrand === 1 ? 'disabled' : ''} class="px-2 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark text-[11px] font-extrabold" title="ย้ายขึ้นตำแหน่งแรกสุดของแบรนด์นี้">⤒ บนสุด</button>
+                            <button type="button" onclick="moveProductInBrand(${p.id}, -1)" ${posInBrand === 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนขึ้น 1 ขั้น">↑</button>
+                            <button type="button" onclick="moveProductInBrand(${p.id}, 1)" ${posInBrand === totalInBrand ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนลง 1 ขั้น">↓</button>
+                            <select onmousedown="event.stopPropagation()" onchange="quickChangeProductCategory(${p.id}, this.value)" class="rounded-lg border border-emerald-200 bg-[#F7FCF9] px-2 py-1 text-[11px] font-bold text-yuyen-dark" title="เปลี่ยนชนิดแอร์ของรุ่นนี้ได้ทันที">
+                                ${(appState.categories || defaultState.categories).map(c => `<option value="${escapeHtml(c.id)}" ${normalizeCategoryId(p.cat) === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+                            </select>
+                            <label class="flex items-center gap-1 text-[11px] text-slate-600 ml-1">ราคาเฉพาะเครื่อง:
+                                <input id="edit-unit-${p.id}" type="number" onmousedown="event.stopPropagation()" value="${p.unitPrice}" class="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-xs font-extrabold text-yuyen-dark">
+                            </label>
+                            <button type="button" onclick="updateProductPrices(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-yuyen-emerald hover:bg-yuyen-dark text-white font-bold">บันทึก</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="searchRealProductImage(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold" title="เปิดค้นหารูปสินค้าจริงรุ่นนี้ใน Google">ค้นหารูปจริง</button>
+                            <button type="button" onclick="armProductPasteTarget(${p.id})" class="px-2.5 py-1.5 rounded-lg ${activePasteTargetProductId === p.id ? 'bg-amber-300 text-amber-950 ring-2 ring-amber-500 animate-pulse' : 'bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200'} font-bold" title="คลิกปุ่มนี้แล้วกด Ctrl+V เพื่อวางรูปที่ก๊อปปี้มาจากเว็บ">${activePasteTargetProductId === p.id ? 'กด Ctrl+V เลย!' : 'วางรูป Ctrl+V'}</button>
+                            <button type="button" onclick="setProductImageUrlPrompt(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 border border-emerald-200 font-bold" title="วางลิงก์ URL ของรูปภาพจริง">ลิงก์รูป</button>
+                            <button type="button" onclick="cloneProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold" title="คัดลอกแบรนด์ สเปก และรูปจากรุ่นนี้ไปสร้างรุ่นใหม่">คัดลอกรุ่นนี้</button>
+                            <button type="button" onclick="editProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 font-bold">แก้ไข</button>
+                            <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">ลบ</button>
+                        </div>
                     </div>
                 </div>`;
             }).join('');
@@ -6416,6 +6850,159 @@ function doGet(e) {
             appState.products[swapIdx] = tmp;
             saveState();
             renderAdminLists();
+        }
+
+        /* ==================== PRODUCT DRAG & DROP + ORDER JUMP + QUICK AUTO-SORT (V.3.09) ==================== */
+        let draggedProductId = null;
+        let draggedProductDropPos = 'before';
+
+        function onProductDragStart(e, id) {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (['INPUT', 'SELECT', 'TEXTAREA', 'OPTION'].includes(tag)) {
+                e.preventDefault();
+                return;
+            }
+            draggedProductId = id;
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', String(id)); } catch (err) {}
+            if (e.currentTarget) e.currentTarget.classList.add('prod-row-dragging');
+        }
+
+        function onProductDragOver(e, targetId) {
+            if (draggedProductId === null || draggedProductId === targetId) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const row = e.currentTarget;
+            if (!row) return;
+            const rect = row.getBoundingClientRect();
+            const isAfter = (e.clientY - rect.top) > (rect.height / 2);
+            draggedProductDropPos = isAfter ? 'after' : 'before';
+            row.classList.toggle('prod-row-drop-after', isAfter);
+            row.classList.toggle('prod-row-drop-before', !isAfter);
+        }
+
+        function onProductDragLeave(e) {
+            if (e.currentTarget) {
+                e.currentTarget.classList.remove('prod-row-drop-before', 'prod-row-drop-after');
+            }
+        }
+
+        function onProductDrop(e, targetId) {
+            e.preventDefault();
+            if (e.currentTarget) {
+                e.currentTarget.classList.remove('prod-row-drop-before', 'prod-row-drop-after');
+            }
+            const srcId = draggedProductId !== null ? draggedProductId : Number(e.dataTransfer.getData('text/plain'));
+            draggedProductId = null;
+            if (!srcId || srcId === targetId) return;
+
+            const srcIdx = appState.products.findIndex(p => p.id === srcId);
+            const tgtIdx = appState.products.findIndex(p => p.id === targetId);
+            if (srcIdx === -1 || tgtIdx === -1) return;
+
+            const srcBrand = String(appState.products[srcIdx].brand || '').trim().toLowerCase();
+            const tgtBrand = String(appState.products[tgtIdx].brand || '').trim().toLowerCase();
+            if (srcBrand !== tgtBrand) {
+                alert('สินค้าหน้าเว็บจะจัดกลุ่มตามลำดับแบรนด์ (#1, #2...) ครับ\n\n• หากต้องการสลับลำดับรุ่น: ลากวางภายในแบรนด์เดียวกันได้ทันที\n• หากต้องการสลับลำดับแบรนด์ก่อน-หลัง: ลากชิปแบรนด์ที่หัวข้อ "1. จัดการแบรนด์" ด้านบนได้เลยครับ');
+                renderAdminLists();
+                return;
+            }
+
+            const [moved] = appState.products.splice(srcIdx, 1);
+            let newTgtIdx = appState.products.findIndex(p => p.id === targetId);
+            if (newTgtIdx === -1) {
+                appState.products.push(moved);
+            } else {
+                const insertAt = draggedProductDropPos === 'after' ? newTgtIdx + 1 : newTgtIdx;
+                appState.products.splice(insertAt, 0, moved);
+            }
+            saveState();
+            renderProducts();
+            renderAdminLists();
+        }
+
+        function onProductDragEnd(e) {
+            draggedProductId = null;
+            document.querySelectorAll('.prod-admin-row').forEach(el => {
+                el.classList.remove('prod-row-dragging', 'prod-row-drop-before', 'prod-row-drop-after');
+            });
+        }
+
+        function jumpProductOrderInBrand(id, desiredPosRaw) {
+            const curIdx = appState.products.findIndex(p => p.id === id);
+            if (curIdx === -1) return;
+            const curBrand = String(appState.products[curIdx].brand || '').trim().toLowerCase();
+            const sameBrandIndices = [];
+            appState.products.forEach((p, i) => {
+                if (String(p.brand || '').trim().toLowerCase() === curBrand) sameBrandIndices.push(i);
+            });
+            if (sameBrandIndices.length <= 1) return;
+
+            let desiredPos = parseInt(desiredPosRaw, 10);
+            if (isNaN(desiredPos)) { renderAdminLists(); return; }
+            desiredPos = Math.max(1, Math.min(sameBrandIndices.length, desiredPos));
+
+            const brandItems = sameBrandIndices.map(i => appState.products[i]);
+            const curLocalIdx = sameBrandIndices.indexOf(curIdx);
+            if (curLocalIdx === -1 || curLocalIdx === desiredPos - 1) {
+                renderAdminLists();
+                return;
+            }
+            const [picked] = brandItems.splice(curLocalIdx, 1);
+            brandItems.splice(desiredPos - 1, 0, picked);
+            sameBrandIndices.forEach((globalIdx, localI) => {
+                appState.products[globalIdx] = brandItems[localI];
+            });
+            saveState();
+            renderProducts();
+            renderAdminLists();
+        }
+
+        function quickSortProductsInBrands(mode) {
+            const filterBrand = (document.getElementById('admin-prod-filter-brand') && document.getElementById('admin-prod-filter-brand').value) || 'all';
+            const catOrderMap = {};
+            (appState.categories || defaultState.categories).forEach((c, i) => { catOrderMap[c.id] = i; });
+
+            const brandGroups = {};
+            appState.products.forEach((p, i) => {
+                const bk = String(p.brand || '').trim().toLowerCase();
+                if (filterBrand !== 'all' && bk !== filterBrand.trim().toLowerCase()) return;
+                if (!brandGroups[bk]) brandGroups[bk] = [];
+                brandGroups[bk].push(i);
+            });
+
+            Object.values(brandGroups).forEach(indices => {
+                const items = indices.map(i => appState.products[i]);
+                items.sort((a, b) => {
+                    const btuA = parseInt(a.btu) || 0, btuB = parseInt(b.btu) || 0;
+                    const prA = parseInt(a.unitPrice) || 0, prB = parseInt(b.unitPrice) || 0;
+                    if (mode === 'btu_asc') return btuA - btuB || prA - prB;
+                    if (mode === 'btu_desc') return btuB - btuA || prB - prA;
+                    if (mode === 'price_asc') return prA - prB || btuA - btuB;
+                    if (mode === 'price_desc') return prB - prA || btuB - btuA;
+                    if (mode === 'cat_btu') {
+                        const cA = catOrderMap[normalizeCategoryId(a.cat)] ?? 999;
+                        const cB = catOrderMap[normalizeCategoryId(b.cat)] ?? 999;
+                        return cA - cB || btuA - btuB || prA - prB;
+                    }
+                    return 0;
+                });
+                indices.forEach((globalIdx, localI) => {
+                    appState.products[globalIdx] = items[localI];
+                });
+            });
+
+            saveState();
+            renderProducts();
+            renderAdminLists();
+            const labelMap = {
+                btu_asc: 'เรียงตามขนาด BTU (น้อย → มาก)',
+                btu_desc: 'เรียงตามขนาด BTU (มาก → น้อย)',
+                price_asc: 'เรียงตามราคา (ถูก → แพง)',
+                price_desc: 'เรียงตามราคา (แพง → ถูก)',
+                cat_btu: 'เรียงตามชนิดแอร์ + ขนาด BTU'
+            };
+            alert(`จัดลำดับสินค้าเรียบร้อยแล้ว (${labelMap[mode] || mode}) ครับ`);
         }
 
         function getRateGroupList(grp) {
@@ -7096,6 +7683,12 @@ function doGet(e) {
             setVal('cfg-phone-main', appState.phone);
             setVal('cfg-phone-alt', appState.phoneAlt);
             setVal('cfg-email', appState.email);
+            const pay = getPaymentState();
+            setVal('cfg-pay-bank', pay.bankName);
+            setVal('cfg-pay-branch', pay.accountTypeBranch);
+            setVal('cfg-pay-name', pay.accountName);
+            setVal('cfg-pay-number', pay.accountNumber);
+            setVal('cfg-pay-note', pay.note);
 
             // Tab 3 & Tab 7 fields
             setVal('cfg-fb-url', appState.fbUrl);
@@ -7143,6 +7736,15 @@ function doGet(e) {
             appState.phone = getVal('cfg-phone-main', appState.phone) || appState.phone;
             appState.phoneAlt = getVal('cfg-phone-alt', appState.phoneAlt);
             appState.email = getVal('cfg-email', appState.email);
+            const curPay = getPaymentState();
+            appState.payment = {
+                ...curPay,
+                bankName: getVal('cfg-pay-bank', curPay.bankName) || curPay.bankName,
+                accountTypeBranch: getVal('cfg-pay-branch', curPay.accountTypeBranch) || curPay.accountTypeBranch,
+                accountName: getVal('cfg-pay-name', curPay.accountName) || curPay.accountName,
+                accountNumber: getVal('cfg-pay-number', curPay.accountNumber) || curPay.accountNumber,
+                note: getVal('cfg-pay-note', curPay.note)
+            };
 
             saveState();
             populateContentEditorForm();
@@ -8132,7 +8734,7 @@ function doGet(e) {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v3_08.json';
+            a.download = 'yuyen_website_backup_v3_09.json';
             a.click();
         }
 
@@ -8159,12 +8761,19 @@ function doGet(e) {
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeNewsModal();
-                closeGalleryModal(); closePromoModal(); closeProductDetailModal();
+                closeGalleryModal(); closePromoModal(); closeProductDetailModal(); closePaymentModal(); toggleFloatingContactMenu(false);
             }
             const galModal = document.getElementById('gallery-viewer-modal');
             if (galModal && !galModal.classList.contains('hidden')) {
                 if (e.key === 'ArrowLeft') stepGalleryPhoto(-1);
                 if (e.key === 'ArrowRight') stepGalleryPhoto(1);
+            }
+        });
+        document.addEventListener('click', (e) => {
+            const widget = document.getElementById('floating-contact-widget');
+            const menu = document.getElementById('floating-contact-menu');
+            if (widget && menu && !menu.classList.contains('hidden') && !widget.contains(e.target)) {
+                toggleFloatingContactMenu(false);
             }
         });
 
