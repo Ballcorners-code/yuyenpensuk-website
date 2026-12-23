@@ -1042,7 +1042,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.09</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.3.10</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1104,18 +1104,8 @@
             </button>
         </div>
 
-        <!-- Always-Visible Bottom Row: Dark Branded LINE Pill + Circular Chat Toggle Button (like Images 3 & 4) -->
-        <div class="flex items-center gap-2.5">
-            <button type="button" onclick="toggleFloatingContactMenu()" class="hidden sm:inline-flex items-center gap-2.5 bg-[#1F2937]/95 hover:bg-[#111827] text-white pl-2.5 pr-4 py-2 rounded-2xl shadow-2xl border border-white/15 transition-all hover:scale-[1.02]" title="คลิกเพื่อดูช่องทางติดต่อบริษัททั้งหมด">
-                <span class="w-9 h-9 rounded-full bg-[#06C755] text-white flex items-center justify-center shrink-0 shadow">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-                </span>
-                <span class="text-left leading-tight">
-                    <span id="fab-pill-title" class="block text-[11px] font-extrabold text-white whitespace-nowrap">อยู่เย็นเป็นสุข วิศวกรรม</span>
-                    <span id="fab-pill-sub" class="block text-[10px] font-semibold text-yuyen-bright whitespace-nowrap">ติดต่อสอบถาม • 097-428-9224</span>
-                </span>
-            </button>
-
+        <!-- Always-Visible Circular Chat Toggle Button (Clean V.3.10) -->
+        <div class="flex items-center">
             <button id="floating-contact-toggle-btn" type="button" onclick="toggleFloatingContactMenu()" aria-expanded="false" class="contact-fab-pulse w-14 h-14 rounded-full bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0369A1] text-white flex items-center justify-center shadow-2xl ring-2 ring-white transition-all hover:scale-105 shrink-0" title="ติดต่อสอบถามบริษัท (Facebook / LINE / โทร / ชำระเงิน)">
                 <svg id="fab-icon-chat" class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg>
                 <svg id="fab-icon-close" class="hidden w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1595,7 +1585,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.09</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.3.10</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -4679,7 +4669,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V3_09',
+                            source: 'YuyenEngineeringWeb_V3_10',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -5571,8 +5561,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.09',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.09',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.3.10',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.3.10',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -5591,7 +5581,7 @@
             const targetEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
             const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || getAdminSecretKey()).trim();
             return `// =====================================================================
-// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.09)
+// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.3.10)
 // ส่งแจ้งเตือน Email + บันทึก Google Sheets + ส่ง LINE OA + ดึงกลับโชว์เฉพาะแอดมิน
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
@@ -5827,8 +5817,6 @@ function doGet(e) {
             const fabPhone = document.getElementById('fab-phone-link');
             if (fabPhone) fabPhone.href = telHref;
             setText('fab-phone-text', phone);
-            setText('fab-pill-title', (appState.companyName || 'อยู่เย็นเป็นสุข วิศวกรรม').replace(/\s*จำกัด\s*$/, ''));
-            setText('fab-pill-sub', `ติดต่อสอบถาม • ${phone}`);
 
             // Sync Payment Card (#contact), Payment Modal, and Print A4 Block
             setText('pay-bank-name', pay.bankName);
@@ -6682,8 +6670,6 @@ function doGet(e) {
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-100/80">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" onclick="jumpProductOrderInBrand(${p.id}, 1)" ${posInBrand === 1 ? 'disabled' : ''} class="px-2 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark text-[11px] font-extrabold" title="ย้ายขึ้นตำแหน่งแรกสุดของแบรนด์นี้">⤒ บนสุด</button>
-                            <button type="button" onclick="moveProductInBrand(${p.id}, -1)" ${posInBrand === 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนขึ้น 1 ขั้น">↑</button>
-                            <button type="button" onclick="moveProductInBrand(${p.id}, 1)" ${posInBrand === totalInBrand ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark font-bold" title="เลื่อนลง 1 ขั้น">↓</button>
                             <select onmousedown="event.stopPropagation()" onchange="quickChangeProductCategory(${p.id}, this.value)" class="rounded-lg border border-emerald-200 bg-[#F7FCF9] px-2 py-1 text-[11px] font-bold text-yuyen-dark" title="เปลี่ยนชนิดแอร์ของรุ่นนี้ได้ทันที">
                                 ${(appState.categories || defaultState.categories).map(c => `<option value="${escapeHtml(c.id)}" ${normalizeCategoryId(p.cat) === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
                             </select>
@@ -8734,7 +8720,7 @@ function doGet(e) {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v3_09.json';
+            a.download = 'yuyen_website_backup_v3_10.json';
             a.click();
         }
 
