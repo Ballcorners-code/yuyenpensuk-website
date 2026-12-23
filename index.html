@@ -1042,7 +1042,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.02</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.03</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1547,12 +1547,159 @@
         </div>
     </div>
 
+    <!-- ==================== PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE MODAL (V.4.03) ==================== -->
+    <div id="cloud-drive-modal" onclick="if(event.target===this) closeCloudDriveModal()" class="hidden fixed inset-0 z-[58] bg-[#02150B]/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-[#F8FDFA] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border-2 border-yuyen-lime/80">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-yuyen-lime text-yuyen-dark text-[10px] font-extrabold shrink-0">Direct Google Drive</span>
+                        <h3 class="font-extrabold text-sm sm:text-base truncate">สำรอง &amp; กู้คืนข้อมูล Google Drive ส่วนตัว (ผ่าน Google Apps Script)</h3>
+                    </div>
+                    <p class="text-[11px] text-emerald-200 mt-0.5">เชื่อมต่อตรงเข้าบัญชี Google Drive ของบริษัท ไม่ผ่านเซิร์ฟเวอร์ภายนอก 100% — สำรองครบทั้งข้อมูลสินค้าและภาพ HD</p>
+                </div>
+                <button type="button" onclick="closeCloudDriveModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0" title="ปิดหน้าต่าง">✕</button>
+            </div>
+
+            <!-- Body -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                <!-- Live Status & Local Snapshot Summary -->
+                <div class="p-4 rounded-2xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                    <div class="space-y-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="drive-conn-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-950 border border-amber-300">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                <span>รอทดสอบการเชื่อมต่อ</span>
+                            </span>
+                            <span id="drive-local-size-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-yuyen-dark border border-emerald-200">ข้อมูลในเครื่อง: -</span>
+                        </div>
+                        <div id="drive-last-sync-text" class="text-[11px] text-slate-600">ยังไม่มีประวัติการสำรองขึ้น Google Drive ในเครื่องนี้</div>
+                    </div>
+                    <a id="drive-open-folder-link" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-yuyen-dark text-xs font-extrabold whitespace-nowrap">
+                        เปิดโฟลเดอร์ Google Drive ↗
+                    </a>
+                </div>
+
+                <!-- 3 Primary 1-Click Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" id="btn-drive-test" onclick="testGoogleDriveConnection(false)" class="p-4 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-300/80 text-left transition-all shadow-xs group">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-extrabold text-sky-950">1. ทดสอบการเชื่อมต่อ</div>
+                                <div class="text-[10px] text-slate-500">เช็กสิทธิ์โฟลเดอร์ &amp; ไฟล์ล่าสุด</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="btn-drive-backup" onclick="backupWebsiteToGoogleDrive(false)" class="p-4 rounded-2xl bg-gradient-to-br from-yuyen-dark to-yuyen-emerald hover:from-yuyen-primary hover:to-yuyen-emerald text-white text-left transition-all shadow-md group border-2 border-yuyen-lime/70">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-yuyen-lime text-yuyen-dark flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-extrabold text-white">2. สำรองขึ้นคลาวด์ทันที</div>
+                                <div class="text-[10px] text-emerald-100">บันทึกตรงเข้า Google Drive (1 คลิก)</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="btn-drive-restore-latest" onclick="restoreLatestFromGoogleDrive(null)" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100/90 border-2 border-amber-400/90 text-left transition-all shadow-xs group">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-amber-300 text-amber-950 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-extrabold text-amber-950">3. กู้คืนข้อมูลล่าสุด</div>
+                                <div class="text-[10px] text-amber-900/80">ดึงชุดล่าสุดกลับมาที่เครื่อง (1 คลิก)</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Live Progress / Log Box -->
+                <div id="drive-progress-box" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold text-yuyen-dark">
+                        <span id="drive-progress-label">กำลังดำเนินการ...</span>
+                        <span id="drive-progress-pct" class="text-yuyen-emerald">0%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-emerald-200 overflow-hidden">
+                        <div id="drive-progress-bar" class="h-full bg-gradient-to-r from-yuyen-emerald to-yuyen-lime transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Direct Google Apps Script Connection Settings -->
+                <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-extrabold text-xs sm:text-sm text-yuyen-dark">ตั้งค่าการเชื่อมต่อ Google Apps Script ส่วนตัว (ใช้ลิงก์ /exec เดิมของบริษัทได้ทันที)</h4>
+                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.4.03</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
+                        </div>
+                        <button type="button" onclick="openGasScriptModal()" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-xs whitespace-nowrap">
+                            ดู &amp; คัดลอกโค้ด Apps Script (V.4.03)
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                        <div class="md:col-span-6">
+                            <label class="block text-[11px] font-bold text-yuyen-dark mb-1">Google Apps Script Web App URL (/exec)</label>
+                            <input id="cfg-drive-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs focus:outline-none focus:border-yuyen-primary">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="block text-[11px] font-bold text-yuyen-dark mb-1">รหัสลับแอดมิน (Secret Key)</label>
+                            <input id="cfg-drive-secret-key" type="text" placeholder="YY-ADMIN-2026" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-bold text-yuyen-dark">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="block text-[11px] font-bold text-yuyen-dark mb-1">ชื่อโฟลเดอร์บน Google Drive</label>
+                            <input id="cfg-drive-folder-name" type="text" placeholder="Yuyen_Website_Backups" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-emerald-200/70">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-yuyen-dark cursor-pointer select-none">
+                            <input id="cfg-drive-auto-backup" type="checkbox" class="w-4 h-4 accent-yuyen-emerald rounded">
+                            <span>สำรองขึ้น Google Drive อัตโนมัติเมื่อบันทึกการแก้ไขข้อมูล (Auto Cloud Sync)</span>
+                        </label>
+                        <button type="button" onclick="saveDriveBackupConfig()" class="px-4 py-1.5 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-extrabold shadow-2xs">
+                            บันทึกการตั้งค่า Drive
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cloud Backup History List -->
+                <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-extrabold text-xs sm:text-sm text-yuyen-dark">ประวัติไฟล์สำรองบน Google Drive (แยกโฟลเดอร์ตามเวอร์ชัน)</h4>
+                            <p class="text-[11px] text-slate-500">เลือกกู้คืนชุดใดก็ได้ในคลิกเดียว หรือกดปุ่มด้านบนเพื่อกู้คืนชุดล่าสุดอัตโนมัติ</p>
+                        </div>
+                        <button type="button" onclick="refreshGoogleDriveBackupList(false)" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-yuyen-dark text-xs font-bold">
+                            รีเฟรชรายการไฟล์
+                        </button>
+                    </div>
+                    <div id="drive-backups-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <div class="text-center py-6 text-xs text-slate-400">กดปุ่ม "1. ทดสอบการเชื่อมต่อ" หรือ "รีเฟรชรายการไฟล์" เพื่อดึงรายการสำรองจาก Google Drive</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-5 sm:px-6 py-3 bg-emerald-50 border-t border-emerald-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-[11px] text-slate-600">
+                <span>ปลอดภัย 100% — ข้อมูลถูกส่งตรงจากเบราว์เซอร์ของคุณไปยัง Google Drive ส่วนตัวผ่าน <code>ADMIN_SECRET_KEY</code> เท่านั้น</span>
+                <button type="button" onclick="closeCloudDriveModal()" class="px-4 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-bold">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== GOOGLE APPS SCRIPT HELPER MODAL (EMAIL + SHEETS + LINE MESSAGING API V.2.06) ==================== -->
     <div id="gas-script-modal" onclick="if(event.target===this) closeGasScriptModal()" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
         <div class="bg-[#F8FDFA] rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base">โค้ด Google Apps Script 2 ทาง (V.2.09 — ส่งแจ้งเตือน + ดึงข้อความโชว์เฉพาะเครื่องแอดมิน)</h3>
+                    <h3 class="font-extrabold text-base">โค้ด Google Apps Script ส่วนตัว (V.4.03 — กล่องข้อความ 2 ทาง + สำรอง/กู้คืน Google Drive ตรง)</h3>
                     <p class="text-[11px] text-emerald-200">ติดตั้งฟรีบนบัญชี Google ของบริษัท ไม่ต้องเช่าเซิร์ฟเวอร์</p>
                 </div>
                 <button type="button" onclick="closeGasScriptModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
@@ -1563,7 +1710,7 @@
                     <ol class="list-decimal list-inside space-y-1 text-slate-700">
                         <li>เข้าเว็บไซต์ <strong>https://script.google.com</strong> ด้วยบัญชี Google ของบริษัท → กด <strong>โครงการใหม่ (New project)</strong></li>
                         <li>ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดด้านล่างนี้ลงไป (ระบบใส่ค่า <code>NOTIFY_EMAIL</code> และ <code>ADMIN_SECRET_KEY</code> ให้ตรงกับหน้าตั้งค่าแล้ว — หากต้องการแจ้งเตือนเข้า LINE OA ด้วย ให้ใส่ <code>LINE_CHANNEL_TOKEN</code> และ <code>LINE_TARGET_ID</code> เพิ่มได้)</li>
-                        <li>กดปุ่มสีน้ำเงิน <strong>การทำให้ใช้งานได้ (Deploy)</strong> → <strong>รายการใหม่ (New deployment)</strong> → เลือกประเภท <strong>เว็บแอป (Web app)</strong> → ช่องผู้มีสิทธิ์เข้าถึงเลือก <strong>ทุกคน (Anyone)</strong> → กดยืนยันและอนุญาตสิทธิ์</li>
+                        <li><strong>หากมีโปรเจกต์เดิมอยู่แล้ว (แนะนำ):</strong> กดปุ่ม <strong>การทำให้ใช้งานได้ (Deploy)</strong> → <strong>จัดการการทำให้ใช้งานได้ (Manage deployments)</strong> → กดไอคอนดินสอ → เปลี่ยนช่องเวอร์ชันเป็น <strong>เวอร์ชันใหม่ (New version)</strong> → กด <strong>ทำให้ใช้งานได้</strong> (จะได้ใช้ลิงก์ <code>/exec</code> เดิมทันที)<br><strong>หากสร้างโปรเจกต์ใหม่:</strong> กด <strong>Deploy → New deployment → Web app</strong> ตั้งผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วกดอนุญาตสิทธิ์ Google Drive &amp; Sheets</li>
                         <li>คัดลอก <strong>URL เว็บแอป (ลงท้ายด้วย /exec)</strong> มาวางในช่อง <em>Google Apps Script Web App URL</em> ในระบบหลังบ้านแล้วกดบันทึก</li>
                     </ol>
                 </div>
@@ -1619,7 +1766,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.02</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.03</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1631,7 +1778,12 @@
                         นำเข้าข้อมูล (.JSON)
                         <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
                     </label>
-                    <button onclick="exportBackupJSON()" class="text-xs bg-yuyen-lime hover:bg-yuyen-bright text-yuyen-dark px-3 py-1.5 rounded-lg font-bold">สำรองข้อมูล (.JSON)</button>
+                    <button type="button" onclick="openCloudDriveModal()" id="admin-header-drive-btn" class="inline-flex items-center gap-1.5 text-xs bg-sky-400/95 hover:bg-sky-300 text-slate-950 px-3 py-1.5 rounded-lg font-extrabold shadow-xs transition-colors" title="สำรองขึ้นคลาวด์ / ทดสอบการเชื่อมต่อ / กู้คืนจาก Google Drive ส่วนตัว">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        <span id="admin-header-drive-text">Google Drive คลาวด์</span>
+                    </button>
+                    <button type="button" onclick="backupWebsiteToGoogleDrive(false)" id="admin-header-quick-backup-btn" class="text-xs bg-emerald-400/95 hover:bg-emerald-300 text-emerald-950 px-3 py-1.5 rounded-lg font-extrabold shadow-xs transition-colors" title="คลิกเดียวเพื่อสำรองข้อมูลทั้งหมดขึ้น Google Drive ทันที">สำรองขึ้นคลาวด์</button>
+                    <button onclick="exportBackupJSON()" class="text-xs bg-yuyen-lime hover:bg-yuyen-bright text-yuyen-dark px-3 py-1.5 rounded-lg font-bold">ไฟล์ .JSON</button>
                     <button type="button" onclick="minimizeAdminPanel()" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg font-semibold" title="ซ่อนหน้าต่างหลังบ้านชั่วคราวโดยยังคงสถานะเข้าระบบไว้">ดูหน้าเว็บ</button>
                     <button onclick="logoutAdmin()" class="text-xs bg-amber-400/90 hover:bg-amber-300 text-amber-950 px-3 py-1.5 rounded-lg font-bold">ออกจากระบบ</button>
                     <button onclick="closeAdminPanel()" class="p-1.5 rounded-lg hover:bg-white/10 font-bold" title="ปิดและออกจากระบบ">✕</button>
@@ -3857,6 +4009,14 @@
         "accountNumber": "227-3-47389-3",
         "note": "หลังโอนเงินกรุณาส่งหลักฐานการโอน (สลิป) ผ่านทาง LINE Official หรือโทรแจ้งฝ่ายขายเพื่อยืนยันคิวงานและออกใบกำกับภาษี",
         "qrImg": ""
+    },
+    "driveBackupConfig": {
+        "gasUrl": "",
+        "folderName": "Yuyen_Website_Backups",
+        "autoBackupOnSave": false,
+        "lastBackupAt": "",
+        "lastBackupFile": "",
+        "lastFolderUrl": ""
     }
 };
 
@@ -3899,6 +4059,7 @@
             if (!merged.ratesInstallBadge) merged.ratesInstallBadge = defaultState.ratesInstallBadge;
             if (!merged.ratesNoteText) merged.ratesNoteText = defaultState.ratesNoteText;
             merged.payment = Object.assign({}, JSON.parse(JSON.stringify(defaultState.payment)), (parsed && parsed.payment) || {});
+            merged.driveBackupConfig = Object.assign({}, JSON.parse(JSON.stringify(defaultState.driveBackupConfig)), (parsed && parsed.driveBackupConfig) || {});
             if (!Array.isArray(merged.news)) {
                 merged.news = JSON.parse(JSON.stringify(defaultState.news));
             } else {
@@ -4070,10 +4231,13 @@
             } catch (e) { return null; }
         }
 
-        function saveState() {
+        function saveState(skipAutoCloud = false) {
             appState._lastSavedAt = Date.now();
             // 1. Always persist full HD data to IndexedDB (hundreds of MB capacity - never loses HD photos!)
             saveStateToIDB(appState);
+            if (!skipAutoCloud && typeof scheduleAutoDriveBackupIfEnabled === 'function') {
+                scheduleAutoDriveBackupIfEnabled();
+            }
             // 2. Also sync to localStorage for instant synchronous startup when under 5MB quota
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -4981,7 +5145,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V4_02',
+                            source: 'YuyenEngineeringWeb_V4_03',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -5873,8 +6037,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.02',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.02',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.03',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.03',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -5890,23 +6054,90 @@
 
         function getGeneratedGasScriptCode() {
             const cfg = appState.notificationConfig || defaultState.notificationConfig;
+            const dCfg = getDriveBackupConfig();
             const targetEmail = (cfg.notifyEmail || 'yuyenpensuk.th@gmail.com').trim();
-            const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || getAdminSecretKey()).trim();
+            const secretKey = ((document.getElementById('cfg-drive-secret-key') && document.getElementById('cfg-drive-secret-key').value)
+                || (document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value)
+                || getAdminSecretKey()).trim();
+            const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ระบบกล่องข้อความกลาง 2 ทาง (Web Portal V.4.02)
-// ส่งแจ้งเตือน Email + บันทึก Google Sheets + ส่ง LINE OA + ดึงกลับโชว์เฉพาะแอดมิน
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.03)
+// 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
+// 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
+//    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
 
+const SCRIPT_VERSION = "V.4.03";
 const NOTIFY_EMAIL = "${targetEmail}";
-const ADMIN_SECRET_KEY = "${secretKey}"; // รหัสลับเฉพาะแอดมิน (ต้องตรงกับในหน้าตั้งค่าเว็บ)
+const ADMIN_SECRET_KEY = "${secretKey}"; // รหัสลับเฉพาะแอดมิน (ต้องตรงกับหน้าเว็บ)
 const SHEET_FILE_NAME = "Yuyen_Website_Inquiries";
+const DRIVE_BACKUP_ROOT_FOLDER = "${backupFolderName}";
 const LINE_CHANNEL_TOKEN = ""; // (ไม่บังคับ) ใส่ Channel Access Token ของ LINE OA
 const LINE_TARGET_ID = "";     // (ไม่บังคับ) ใส่ User ID หรือ Group ID ปลายทางใน LINE
 
 function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function isAuthorizedKey(key) {
+  return !!key && String(key).trim() === String(ADMIN_SECRET_KEY).trim();
+}
+
+function getOrCreateFolderByName(parentFolder, name) {
+  const safeName = String(name || DRIVE_BACKUP_ROOT_FOLDER).trim() || DRIVE_BACKUP_ROOT_FOLDER;
+  const it = parentFolder ? parentFolder.getFoldersByName(safeName) : DriveApp.getFoldersByName(safeName);
+  if (it.hasNext()) return it.next();
+  return parentFolder ? parentFolder.createFolder(safeName) : DriveApp.createFolder(safeName);
+}
+
+function getBackupRootFolder(customName) {
+  return getOrCreateFolderByName(null, customName || DRIVE_BACKUP_ROOT_FOLDER);
+}
+
+function isFileInsideBackupRoot(file, rootFolder) {
+  const rootId = rootFolder.getId();
+  const parents = file.getParents();
+  while (parents.hasNext()) {
+    const p = parents.next();
+    if (p.getId() === rootId) return true;
+    const grand = p.getParents();
+    while (grand.hasNext()) {
+      if (grand.next().getId() === rootId) return true;
+    }
+  }
+  return false;
+}
+
+function collectDriveBackups(rootFolder) {
+  const list = [];
+  const collectFrom = function(folder, verLabel) {
+    const files = folder.getFiles();
+    while (files.hasNext()) {
+      const f = files.next();
+      const fname = f.getName();
+      if (!/\\.json$/i.test(fname) || fname.indexOf("_tmp_chunk_") === 0) continue;
+      const dt = f.getLastUpdated();
+      list.push({
+        fileId: f.getId(),
+        fileName: fname,
+        version: verLabel || "Root",
+        sizeBytes: f.getSize(),
+        updatedAtMs: dt.getTime(),
+        updatedAt: Utilities.formatDate(dt, "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss")
+      });
+    }
+  };
+  collectFrom(rootFolder, "Root");
+  const subFolders = rootFolder.getFolders();
+  while (subFolders.hasNext()) {
+    const sf = subFolders.next();
+    if (sf.getName().indexOf("_chunks_") === 0) continue;
+    collectFrom(sf, sf.getName());
+  }
+  list.sort(function(a, b) { return b.updatedAtMs - a.updatedAtMs; });
+  return list;
 }
 
 function getInquirySheet() {
@@ -5925,11 +6156,107 @@ function getInquirySheet() {
   return sheet;
 }
 
-// 1. รับข้อความติดต่อใหม่จากลูกค้าหน้าเว็บไซต์ (ลูกค้าไม่ต้องใช้รหัสลับ)
+// 1. POST: รองรับทั้งสำรองข้อมูลตรงเข้า Google Drive (ต้องใช้รหัสลับ) และรับฟอร์มติดต่อลูกค้า
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
     const data = JSON.parse(raw);
+    const action = String(data.action || "").trim();
+
+    // --- 1A. สำรองข้อมูลตรงขึ้น Google Drive (ไฟล์เดียว) ---
+    if (action === "drive_backup_save") {
+      if (!isAuthorizedKey(data.key)) {
+        return jsonResponse({ status: "unauthorized", message: "รหัสลับแอดมิน (ADMIN_SECRET_KEY) ไม่ถูกต้อง" });
+      }
+      const rootFolder = getBackupRootFolder(data.folderName);
+      const verFolderName = String(data.version || SCRIPT_VERSION).replace(/[^A-Za-z0-9._-]/g, "") || SCRIPT_VERSION;
+      const targetFolder = getOrCreateFolderByName(rootFolder, verFolderName);
+      const stamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd_HH-mm-ss");
+      const fileName = String(data.fileName || ("yuyen_website_backup_" + verFolderName + "_" + stamp + ".json"));
+      const jsonText = typeof data.backupJson === "string" ? data.backupJson : JSON.stringify(data.backupJson || {});
+      const file = targetFolder.createFile(fileName, jsonText, MimeType.PLAIN_TEXT);
+      const dt = file.getLastUpdated();
+      return jsonResponse({
+        status: "ok",
+        scriptVersion: SCRIPT_VERSION,
+        fileId: file.getId(),
+        fileName: file.getName(),
+        version: verFolderName,
+        folderName: rootFolder.getName() + "/" + targetFolder.getName(),
+        folderUrl: rootFolder.getUrl(),
+        sizeBytes: file.getSize(),
+        updatedAt: Utilities.formatDate(dt, "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss")
+      });
+    }
+
+    // --- 1B. สำรองข้อมูลขนาดใหญ่แบบแบ่งชิ้น (Chunked Upload สำหรับภาพ HD จำนวนมาก) ---
+    if (action === "drive_backup_chunk") {
+      if (!isAuthorizedKey(data.key)) {
+        return jsonResponse({ status: "unauthorized", message: "รหัสลับแอดมินไม่ถูกต้อง" });
+      }
+      const rootFolder = getBackupRootFolder(data.folderName);
+      const uploadId = String(data.uploadId || "").replace(/[^A-Za-z0-9_-]/g, "");
+      const idx = Number(data.chunkIndex);
+      if (!uploadId || isNaN(idx)) return jsonResponse({ status: "error", message: "Invalid chunk metadata" });
+      const tmpFolder = getOrCreateFolderByName(rootFolder, "_chunks_" + uploadId);
+      const chunkName = "_tmp_chunk_" + ("0000" + idx).slice(-4) + ".txt";
+      tmpFolder.createFile(chunkName, String(data.chunkData || ""), MimeType.PLAIN_TEXT);
+      return jsonResponse({ status: "ok", chunkIndex: idx });
+    }
+
+    if (action === "drive_backup_finalize") {
+      if (!isAuthorizedKey(data.key)) {
+        return jsonResponse({ status: "unauthorized", message: "รหัสลับแอดมินไม่ถูกต้อง" });
+      }
+      const rootFolder = getBackupRootFolder(data.folderName);
+      const uploadId = String(data.uploadId || "").replace(/[^A-Za-z0-9_-]/g, "");
+      const totalChunks = Number(data.totalChunks) || 0;
+      const tmpIt = rootFolder.getFoldersByName("_chunks_" + uploadId);
+      if (!tmpIt.hasNext()) return jsonResponse({ status: "error", message: "ไม่พบโฟลเดอร์ชิ้นส่วนชั่วคราว" });
+      const tmpFolder = tmpIt.next();
+      const parts = [];
+      for (let i = 0; i < totalChunks; i++) {
+        const chunkName = "_tmp_chunk_" + ("0000" + i).slice(-4) + ".txt";
+        const fIt = tmpFolder.getFilesByName(chunkName);
+        if (!fIt.hasNext()) return jsonResponse({ status: "error", message: "ชิ้นส่วนที่ " + (i + 1) + " หายไป" });
+        parts.push(fIt.next().getBlob().getDataAsString("UTF-8"));
+      }
+      const fullJson = parts.join("");
+      const verFolderName = String(data.version || SCRIPT_VERSION).replace(/[^A-Za-z0-9._-]/g, "") || SCRIPT_VERSION;
+      const targetFolder = getOrCreateFolderByName(rootFolder, verFolderName);
+      const stamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd_HH-mm-ss");
+      const fileName = String(data.fileName || ("yuyen_website_backup_" + verFolderName + "_" + stamp + ".json"));
+      const file = targetFolder.createFile(fileName, fullJson, MimeType.PLAIN_TEXT);
+      tmpFolder.setTrashed(true);
+      const dt = file.getLastUpdated();
+      return jsonResponse({
+        status: "ok",
+        scriptVersion: SCRIPT_VERSION,
+        fileId: file.getId(),
+        fileName: file.getName(),
+        version: verFolderName,
+        folderName: rootFolder.getName() + "/" + targetFolder.getName(),
+        folderUrl: rootFolder.getUrl(),
+        sizeBytes: file.getSize(),
+        updatedAt: Utilities.formatDate(dt, "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss")
+      });
+    }
+
+    // --- 1C. ลบไฟล์สำรองเก่า (ย้ายลงถังขยะ Google Drive) ---
+    if (action === "drive_backup_delete") {
+      if (!isAuthorizedKey(data.key)) {
+        return jsonResponse({ status: "unauthorized", message: "รหัสลับแอดมินไม่ถูกต้อง" });
+      }
+      const rootFolder = getBackupRootFolder(data.folderName);
+      const file = DriveApp.getFileById(String(data.fileId || ""));
+      if (!isFileInsideBackupRoot(file, rootFolder)) {
+        return jsonResponse({ status: "forbidden", message: "ไม่อนุญาตให้ลบไฟล์นอกโฟลเดอร์สำรอง" });
+      }
+      file.setTrashed(true);
+      return jsonResponse({ status: "ok", deleted: data.fileId });
+    }
+
+    // --- 1D. รับข้อความติดต่อใหม่จากลูกค้าหน้าเว็บไซต์ (ลูกค้าไม่ต้องใช้รหัสลับ) ---
     const inq = data.inquiry || {};
     const emailTo = data.notifyEmail || NOTIFY_EMAIL;
     const recId = String(inq.id || Date.now());
@@ -5949,16 +6276,13 @@ function doPost(e) {
       "เวลาส่งข้อมูล: " + timeStr
     ].join("\\n");
 
-    // 1.1 ส่งอีเมลแจ้งเตือนทันที
     if (emailTo) {
       MailApp.sendEmail({ to: emailTo, subject: subject, body: bodyText });
     }
 
-    // 1.2 บันทึกลง Google Sheets (พร้อมรหัสอ้างอิงและสถานะ unread/read)
     const sheet = getInquirySheet();
     sheet.appendRow([timeStr, inq.name || "-", inq.phone || "-", inq.line || "-", inq.topic || "-", inq.detail || "-", recId, statusStr]);
 
-    // 1.3 ส่งแจ้งเตือนเข้า LINE Messaging API (หากใส่ Token ไว้)
     if (LINE_CHANNEL_TOKEN && LINE_TARGET_ID) {
       UrlFetchApp.fetch("https://api.line.me/v2/bot/message/push", {
         method: "post",
@@ -5977,16 +6301,98 @@ function doPost(e) {
   }
 }
 
-// 2. ดึงข้อความ & อัปเดตสถานะอ่านแล้ว/ลบ (ตรวจ ADMIN_SECRET_KEY เฉพาะเครื่องแอดมินเท่านั้น!)
+// 2. GET: ตรวจรหัสลับแอดมินทุกคำสั่ง — รองรับทั้งกล่องข้อความ 2 ทาง และ ทดสอบ/ดูรายการ/กู้คืนจาก Google Drive
 function doGet(e) {
   try {
     const p = (e && e.parameter) ? e.parameter : {};
     const key = String(p.key || "").trim();
-    if (!key || key !== ADMIN_SECRET_KEY) {
+    if (!isAuthorizedKey(key)) {
       return jsonResponse({ status: "unauthorized", message: "Invalid admin secret key" });
     }
 
     const action = String(p.action || "list").trim();
+
+    // --- 2A. ทดสอบการเชื่อมต่อ Google Drive + ดึงรายการไฟล์สำรอง ---
+    if (action === "drive_test" || action === "drive_list") {
+      const rootFolder = getBackupRootFolder(p.folderName);
+      const backups = collectDriveBackups(rootFolder);
+      return jsonResponse({
+        status: "ok",
+        driveConnected: true,
+        scriptVersion: SCRIPT_VERSION,
+        folderName: rootFolder.getName(),
+        folderUrl: rootFolder.getUrl(),
+        totalBackups: backups.length,
+        latestBackup: backups.length > 0 ? backups[0] : null,
+        backups: backups.slice(0, 25)
+      });
+    }
+
+    // --- 2B. กู้คืนข้อมูลล่าสุด (หรือไฟล์ที่เลือก) จาก Google Drive กลับมาที่เครื่อง ---
+    if (action === "drive_restore") {
+      const rootFolder = getBackupRootFolder(p.folderName);
+      let targetFile = null;
+      let targetMeta = null;
+      const reqFileId = String(p.fileId || "").trim();
+      if (reqFileId) {
+        const f = DriveApp.getFileById(reqFileId);
+        if (!isFileInsideBackupRoot(f, rootFolder)) {
+          return jsonResponse({ status: "forbidden", message: "ไฟล์อยู่นอกโฟลเดอร์สำรอง" });
+        }
+        targetFile = f;
+      } else {
+        const backups = collectDriveBackups(rootFolder);
+        if (backups.length === 0) {
+          return jsonResponse({ status: "empty", message: "ยังไม่มีไฟล์สำรองในโฟลเดอร์ " + rootFolder.getName() });
+        }
+        targetMeta = backups[0];
+        targetFile = DriveApp.getFileById(targetMeta.fileId);
+      }
+
+      const content = targetFile.getBlob().getDataAsString("UTF-8");
+      const totalLen = content.length;
+      const dt = targetFile.getLastUpdated();
+      const updatedStr = Utilities.formatDate(dt, "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
+      const offset = p.offset !== undefined ? Number(p.offset) : -1;
+      const length = p.length !== undefined ? Number(p.length) : 3500000;
+
+      if (offset >= 0) {
+        return jsonResponse({
+          status: "ok",
+          chunked: true,
+          fileId: targetFile.getId(),
+          fileName: targetFile.getName(),
+          totalLength: totalLen,
+          offset: offset,
+          chunk: content.slice(offset, offset + length)
+        });
+      }
+
+      // ถ้าไฟล์ใหญ่กว่า 8 MB ให้ส่งสัญญาณเพื่อให้ฝั่งเว็บดึงแบบแบ่งชิ้นอัตโนมัติ (กันตอบกลับเกินลิมิต)
+      if (totalLen > 8000000) {
+        return jsonResponse({
+          status: "chunked_required",
+          fileId: targetFile.getId(),
+          fileName: targetFile.getName(),
+          version: targetMeta ? targetMeta.version : "",
+          sizeBytes: targetFile.getSize(),
+          totalLength: totalLen,
+          updatedAt: updatedStr
+        });
+      }
+
+      return jsonResponse({
+        status: "ok",
+        fileId: targetFile.getId(),
+        fileName: targetFile.getName(),
+        version: targetMeta ? targetMeta.version : "",
+        sizeBytes: targetFile.getSize(),
+        updatedAt: updatedStr,
+        backupJson: content
+      });
+    }
+
+    // --- 2C. กล่องข้อความลูกค้า 2 ทาง (Google Sheets) ---
     const sheet = getInquirySheet();
     const lastRow = sheet.getLastRow();
 
@@ -6016,6 +6422,7 @@ function doGet(e) {
       }
       return jsonResponse({
         status: "ok",
+        scriptVersion: SCRIPT_VERSION,
         total: inquiries.length,
         unreadCount: inquiries.filter(x => x.unread).length,
         inquiries: inquiries
@@ -6058,7 +6465,7 @@ function doGet(e) {
       return jsonResponse({ status: "not_found" });
     }
 
-    return jsonResponse({ status: "ok" });
+    return jsonResponse({ status: "ok", scriptVersion: SCRIPT_VERSION });
   } catch (err) {
     return jsonResponse({ status: "error", message: String(err) });
   }
@@ -6082,7 +6489,7 @@ function doGet(e) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(code);
             }
-            alert('คัดลอกโค้ด Google Apps Script (V.2.09 แบบ 2 ทาง) เรียบร้อยแล้ว สามารถนำไปวางใน https://script.google.com ได้ทันทีครับ');
+            alert('คัดลอกโค้ด Google Apps Script (V.4.03 — กล่องข้อความ 2 ทาง + สำรอง/กู้คืน Google Drive ตรง) เรียบร้อยแล้ว สามารถนำไปวางใน https://script.google.com ได้ทันทีครับ');
         }
 
         function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
@@ -9349,11 +9756,537 @@ function doGet(e) {
             renderAdminLists();
         }
 
-        function exportBackupJSON() {
+        /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
+        const WEB_PORTAL_VERSION = 'V.4.03';
+        let isDriveBusy = false;
+        let driveAutoBackupTimer = null;
+
+        function getDriveBackupConfig() {
+            const dCfg = Object.assign({}, defaultState.driveBackupConfig, appState.driveBackupConfig || {});
+            const nCfg = Object.assign({}, defaultState.notificationConfig, appState.notificationConfig || {});
+            const effectiveUrl = (dCfg.gasUrl || nCfg.gasWebhookUrl || defaultState.notificationConfig.gasWebhookUrl || '').trim();
+            return {
+                ...dCfg,
+                effectiveUrl,
+                folderName: (dCfg.folderName || 'Yuyen_Website_Backups').trim() || 'Yuyen_Website_Backups'
+            };
+        }
+
+        function formatBytesThai(bytes) {
+            const b = Number(bytes) || 0;
+            if (b < 1024) return b + ' B';
+            if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+            return (b / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function setDriveProgress(visible, label = '', pct = 0) {
+            const box = document.getElementById('drive-progress-box');
+            const lbl = document.getElementById('drive-progress-label');
+            const pctEl = document.getElementById('drive-progress-pct');
+            const bar = document.getElementById('drive-progress-bar');
+            if (!box) return;
+            box.classList.toggle('hidden', !visible);
+            if (lbl && label) lbl.textContent = label;
+            if (pctEl) pctEl.textContent = Math.round(pct) + '%';
+            if (bar) bar.style.width = Math.max(5, Math.min(100, Math.round(pct))) + '%';
+        }
+
+        function setDriveStatusBadge(state, text) {
+            const pill = document.getElementById('drive-conn-status-pill');
+            if (!pill) return;
+            if (state === 'ok') {
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-yuyen-emerald border border-emerald-300';
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-yuyen-emerald"></span><span>${escapeHtml(text)}</span>`;
+            } else if (state === 'error') {
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-red-100 text-red-800 border border-red-300';
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-600"></span><span>${escapeHtml(text)}</span>`;
+            } else {
+                pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-950 border border-amber-300';
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${escapeHtml(text)}</span>`;
+            }
+        }
+
+        function updateDriveModalSummary() {
+            const cfg = getDriveBackupConfig();
+            setVal('cfg-drive-gas-url', cfg.effectiveUrl);
+            setVal('cfg-drive-secret-key', getAdminSecretKey());
+            setVal('cfg-drive-folder-name', cfg.folderName);
+            const autoCb = document.getElementById('cfg-drive-auto-backup');
+            if (autoCb) autoCb.checked = !!cfg.autoBackupOnSave;
+
+            const jsonStr = JSON.stringify(appState);
+            const prodCnt = (appState.products || []).length;
+            const cliCnt = (appState.clients || []).length;
+            setText('drive-local-size-pill', `ข้อมูลในเครื่อง: ${prodCnt} สินค้า • ${cliCnt} ลูกค้า (${formatBytesThai(jsonStr.length)})`);
+
+            const syncEl = document.getElementById('drive-last-sync-text');
+            if (syncEl) {
+                if (cfg.lastBackupAt) {
+                    syncEl.textContent = `สำรองขึ้นคลาวด์ล่าสุด: ${cfg.lastBackupAt}${cfg.lastBackupFile ? ' (' + cfg.lastBackupFile + ')' : ''}`;
+                } else {
+                    syncEl.textContent = `พร้อมเชื่อมต่อเข้าโฟลเดอร์ "${cfg.folderName}/${WEB_PORTAL_VERSION}" บน Google Drive ส่วนตัว`;
+                }
+            }
+            const linkEl = document.getElementById('drive-open-folder-link');
+            if (linkEl) {
+                if (cfg.lastFolderUrl) {
+                    linkEl.href = cfg.lastFolderUrl;
+                    linkEl.classList.remove('hidden');
+                } else {
+                    linkEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function openCloudDriveModal() {
+            updateDriveModalSummary();
+            const m = document.getElementById('cloud-drive-modal');
+            if (m) m.classList.remove('hidden');
+            // Silently check & load existing backups list when modal opens if URL is set
+            const cfg = getDriveBackupConfig();
+            if (cfg.effectiveUrl) {
+                refreshGoogleDriveBackupList(true);
+            }
+        }
+
+        function closeCloudDriveModal() {
+            const m = document.getElementById('cloud-drive-modal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function saveDriveBackupConfig(silent = false) {
+            const urlVal = (getVal('cfg-drive-gas-url', '') || '').trim();
+            const keyVal = (getVal('cfg-drive-secret-key', '') || '').trim() || DEFAULT_ADMIN_SECRET_KEY;
+            const folderVal = (getVal('cfg-drive-folder-name', '') || '').trim() || 'Yuyen_Website_Backups';
+            const autoVal = !!(document.getElementById('cfg-drive-auto-backup') && document.getElementById('cfg-drive-auto-backup').checked);
+
+            setAdminSecretKey(keyVal);
+            if (!appState.notificationConfig) appState.notificationConfig = JSON.parse(JSON.stringify(defaultState.notificationConfig));
+            if (urlVal && !appState.notificationConfig.gasWebhookUrl) {
+                appState.notificationConfig.gasWebhookUrl = urlVal;
+            }
+            appState.driveBackupConfig = {
+                ...getDriveBackupConfig(),
+                gasUrl: urlVal,
+                folderName: folderVal,
+                autoBackupOnSave: autoVal
+            };
+            saveState(true);
+            updateDriveModalSummary();
+            populateNotificationConfigForm();
+            if (!silent) {
+                alert('บันทึกการตั้งค่า Google Drive ส่วนตัวเรียบร้อยแล้วครับ\nแนะนำให้กด "1. ทดสอบการเชื่อมต่อ" เพื่อยืนยันสิทธิ์เข้าถึงโฟลเดอร์');
+            }
+        }
+
+        function renderDriveBackupsList(backups) {
+            const wrap = document.getElementById('drive-backups-list');
+            if (!wrap) return;
+            if (!Array.isArray(backups) || backups.length === 0) {
+                wrap.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">ยังไม่มีไฟล์สำรองในโฟลเดอร์ Google Drive นี้ — กดปุ่ม "2. สำรองขึ้นคลาวด์ทันที" เพื่อสร้างไฟล์แรกครับ</div>';
+                return;
+            }
+            wrap.innerHTML = backups.map((b, idx) => {
+                const safeId = String(b.fileId || '').replace(/'/g, "\\'");
+                const safeName = escapeHtml(b.fileName || 'backup.json');
+                return `
+                <div class="p-3 rounded-xl ${idx === 0 ? 'bg-emerald-50/90 border-2 border-yuyen-lime/80' : 'bg-[#F7FCF9] border border-emerald-200'} flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-yuyen-dark text-yuyen-bright text-[10px] font-extrabold shrink-0">ล่าสุด</span>' : ''}
+                            <span class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-yuyen-emerald text-[10px] font-bold shrink-0">${escapeHtml(b.version || 'Drive')}</span>
+                            <span class="font-extrabold text-yuyen-dark truncate">${safeName}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">บันทึกเมื่อ: ${escapeHtml(b.updatedAt || '-')} • ขนาด ${formatBytesThai(b.sizeBytes)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="restoreLatestFromGoogleDrive('${safeId}')" class="px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-amber-950 font-extrabold text-[11px] shadow-2xs">กู้คืนไฟล์นี้</button>
+                        <button type="button" onclick="deleteGoogleDriveBackup('${safeId}', '${safeName.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-emerald-200 text-slate-600 hover:text-red-700 font-bold text-[11px]">ลบ</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        async function testGoogleDriveConnection(silent = false) {
+            if (!silent) saveDriveBackupConfig(true);
+            const cfg = getDriveBackupConfig();
+            const secretKey = getAdminSecretKey();
+            if (!cfg.effectiveUrl) {
+                setDriveStatusBadge('warn', 'ยังไม่ได้ใส่ Web App URL');
+                if (!silent) alert('กรุณากรอก Google Apps Script Web App URL (ลงท้ายด้วย /exec) ก่อนครับ');
+                return false;
+            }
+            const btn = document.getElementById('btn-drive-test');
+            if (btn && !silent) btn.disabled = true;
+            setDriveProgress(true, 'กำลังทดสอบการเชื่อมต่อตรงเข้า Google Drive ส่วนตัว...', 45);
+            try {
+                const qs = new URLSearchParams({
+                    action: 'drive_test',
+                    key: secretKey,
+                    folderName: cfg.folderName,
+                    _t: String(Date.now())
+                }).toString();
+                const res = await fetch(`${cfg.effectiveUrl}${cfg.effectiveUrl.includes('?') ? '&' : '?'}${qs}`, { method: 'GET', redirect: 'follow' });
+                const data = await res.json();
+
+                if (data && data.status === 'unauthorized') {
+                    setDriveStatusBadge('error', 'รหัสลับแอดมินไม่ตรงกัน');
+                    if (!silent) alert('เชื่อมต่อไม่ผ่าน: รหัสลับแอดมิน (ADMIN_SECRET_KEY) ไม่ตรงกับใน Google Apps Script กรุณาตั้งให้ตรงกันทั้ง 2 ฝั่งครับ');
+                    return false;
+                }
+                if (data && data.status === 'ok' && data.driveConnected) {
+                    setDriveStatusBadge('ok', `เชื่อมต่อ Google Drive สำเร็จ (${data.scriptVersion || WEB_PORTAL_VERSION})`);
+                    if (data.folderUrl) {
+                        appState.driveBackupConfig = Object.assign({}, getDriveBackupConfig(), { lastFolderUrl: data.folderUrl });
+                        saveState(true);
+                    }
+                    if (data.latestBackup) {
+                        appState.driveBackupConfig.lastBackupAt = data.latestBackup.updatedAt || appState.driveBackupConfig.lastBackupAt;
+                        appState.driveBackupConfig.lastBackupFile = data.latestBackup.fileName || appState.driveBackupConfig.lastBackupFile;
+                    }
+                    updateDriveModalSummary();
+                    renderDriveBackupsList(data.backups || []);
+                    setDriveProgress(true, 'ทดสอบการเชื่อมต่อสำเร็จ!', 100);
+                    setTimeout(() => setDriveProgress(false), 1200);
+                    if (!silent) {
+                        const latestMsg = data.latestBackup
+                            ? `\nไฟล์สำรองล่าสุด: ${data.latestBackup.fileName}\nบันทึกเมื่อ: ${data.latestBackup.updatedAt} (${formatBytesThai(data.latestBackup.sizeBytes)})`
+                            : '\n(ยังไม่มีไฟล์สำรอง — พร้อมกดสำรองขึ้นคลาวด์ทันที)';
+                        alert(`เชื่อมต่อตรงกับ Google Drive ส่วนตัวสำเร็จ! ✓\n\n• โฟลเดอร์ปลายทาง: ${data.folderName}\n• เวอร์ชันสคริปต์: ${data.scriptVersion || 'V.4.03'}\n• จำนวนไฟล์สำรองทั้งหมด: ${data.totalBackups} ไฟล์${latestMsg}`);
+                    }
+                    return true;
+                } else {
+                    setDriveStatusBadge('warn', 'สคริปต์ยังเป็นเวอร์ชันเก่า (ยังไม่มีระบบ Drive)');
+                    if (!silent) {
+                        alert('เชื่อมต่อ Web App ได้ แต่โค้ดใน Google Apps Script ยังเป็นเวอร์ชันเก่าที่ยังไม่รองรับสำรองเข้า Google Drive ครับ\n\nวิธีอัปเดต (30 วินาที):\n1. กดปุ่ม "ดู & คัดลอกโค้ด Apps Script (V.4.03)"\n2. นำไปวางทับใน script.google.com\n3. กด Deploy → Manage deployments → ไอคอนดินสอ → เปลี่ยนเป็น New version → กด Deploy (ลิงก์เดิมไม่ต้องแก้ครับ)');
+                    }
+                    return false;
+                }
+            } catch (err) {
+                console.warn('Drive test error:', err);
+                setDriveStatusBadge('error', 'เชื่อมต่อไม่สำเร็จ');
+                if (!silent) {
+                    alert('เชื่อมต่อ Google Apps Script ไม่สำเร็จครับ\nกรุณาตรวจสอบว่า:\n1. URL ลงท้ายด้วย /exec ถูกต้อง\n2. ตั้งสิทธิ์ Web App เป็น "ทุกคน (Anyone)"\n3. กดอนุญาตสิทธิ์ Google Drive ตอน Deploy เรียบร้อยแล้ว');
+                }
+                return false;
+            } finally {
+                if (btn) btn.disabled = false;
+                if (silent) setDriveProgress(false);
+            }
+        }
+
+        async function refreshGoogleDriveBackupList(silent = false) {
+            return await testGoogleDriveConnection(silent);
+        }
+
+        async function backupWebsiteToGoogleDrive(silent = false) {
+            if (isDriveBusy) {
+                if (!silent) alert('ระบบกำลังสำรอง/กู้คืนข้อมูลอยู่ กรุณารอสักครู่ครับ');
+                return false;
+            }
+            const modalEl = document.getElementById('cloud-drive-modal');
+            if (!silent && modalEl && !modalEl.classList.contains('hidden')) {
+                saveDriveBackupConfig(true);
+            }
+            const cfg = getDriveBackupConfig();
+            const secretKey = getAdminSecretKey();
+            if (!cfg.effectiveUrl) {
+                if (!silent) {
+                    openCloudDriveModal();
+                    alert('กรุณาระบุ Google Apps Script Web App URL ก่อนสำรองขึ้นคลาวด์ครับ');
+                }
+                return false;
+            }
+
+            isDriveBusy = true;
+            const hdrQuickBtn = document.getElementById('admin-header-quick-backup-btn');
+            const modalBtn = document.getElementById('btn-drive-backup');
+            if (hdrQuickBtn) hdrQuickBtn.textContent = 'กำลังสำรอง...';
+            if (modalBtn) modalBtn.disabled = true;
+            setDriveProgress(true, 'กำลังเตรียมชุดข้อมูลและภาพ HD ทั้งหมด...', 15);
+
+            try {
+                // Build clean backup snapshot with version tag
+                const snapshot = Object.assign({}, appState, {
+                    _backupPortalVersion: WEB_PORTAL_VERSION,
+                    _backedUpAt: new Date().toISOString()
+                });
+                const jsonText = JSON.stringify(snapshot);
+                const stamp = (() => {
+                    const d = new Date();
+                    const pad = n => String(n).padStart(2, '0');
+                    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
+                })();
+                const fileName = `yuyen_website_backup_${WEB_PORTAL_VERSION}_${stamp}.json`;
+
+                let data = null;
+                const SINGLE_POST_LIMIT = 2800000; // ~2.8 MB safe threshold for single GAS POST
+
+                if (jsonText.length <= SINGLE_POST_LIMIT) {
+                    setDriveProgress(true, `กำลังอัปโหลดตรงเข้า Google Drive (${formatBytesThai(jsonText.length)})...`, 55);
+                    const res = await fetch(cfg.effectiveUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'drive_backup_save',
+                            key: secretKey,
+                            folderName: cfg.folderName,
+                            version: WEB_PORTAL_VERSION,
+                            fileName: fileName,
+                            backupJson: jsonText
+                        })
+                    });
+                    data = await res.json();
+                } else {
+                    // Chunked direct upload to Google Drive for huge HD photo catalogs!
+                    const CHUNK_SIZE = 2200000;
+                    const totalChunks = Math.ceil(jsonText.length / CHUNK_SIZE);
+                    const uploadId = 'up_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                    for (let i = 0; i < totalChunks; i++) {
+                        const pct = 15 + Math.round(((i + 0.5) / totalChunks) * 70);
+                        setDriveProgress(true, `กำลังส่งข้อมูลภาพ HD ส่วนที่ ${i + 1} / ${totalChunks} เข้า Google Drive...`, pct);
+                        const chunkRes = await fetch(cfg.effectiveUrl, {
+                            method: 'POST',
+                            redirect: 'follow',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: 'drive_backup_chunk',
+                                key: secretKey,
+                                folderName: cfg.folderName,
+                                uploadId: uploadId,
+                                chunkIndex: i,
+                                chunkData: jsonText.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE)
+                            })
+                        });
+                        const chunkData = await chunkRes.json();
+                        if (!chunkData || chunkData.status !== 'ok') {
+                            throw new Error((chunkData && chunkData.message) || `ส่งส่วนที่ ${i + 1} ไม่สำเร็จ`);
+                        }
+                    }
+                    setDriveProgress(true, 'กำลังรวมไฟล์สำรองบน Google Drive...', 92);
+                    const finRes = await fetch(cfg.effectiveUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'drive_backup_finalize',
+                            key: secretKey,
+                            folderName: cfg.folderName,
+                            version: WEB_PORTAL_VERSION,
+                            fileName: fileName,
+                            uploadId: uploadId,
+                            totalChunks: totalChunks
+                        })
+                    });
+                    data = await finRes.json();
+                }
+
+                if (data && data.status === 'unauthorized') {
+                    setDriveStatusBadge('error', 'รหัสลับแอดมินไม่ตรงกัน');
+                    if (!silent) alert('สำรองไม่สำเร็จ: รหัสลับแอดมิน (ADMIN_SECRET_KEY) ไม่ตรงกับใน Google Apps Script ครับ');
+                    return false;
+                }
+                if (data && data.status === 'ok' && data.fileId) {
+                    appState.driveBackupConfig = Object.assign({}, getDriveBackupConfig(), {
+                        lastBackupAt: data.updatedAt || new Date().toLocaleString('th-TH'),
+                        lastBackupFile: data.fileName || fileName,
+                        lastFolderUrl: data.folderUrl || cfg.lastFolderUrl || ''
+                    });
+                    saveState(true);
+                    updateDriveModalSummary();
+                    setDriveStatusBadge('ok', `สำรองขึ้น Drive สำเร็จ (${data.updatedAt || 'ล่าสุด'})`);
+                    setDriveProgress(true, 'สำรองข้อมูลขึ้น Google Drive เรียบร้อยแล้ว ✓', 100);
+                    setTimeout(() => setDriveProgress(false), 1800);
+                    // Refresh backup list quietly if modal is visible
+                    if (modalEl && !modalEl.classList.contains('hidden')) {
+                        refreshGoogleDriveBackupList(true);
+                    }
+                    if (!silent) {
+                        alert(`สำรองข้อมูลเว็บไซต์ทั้งหมดขึ้น Google Drive สำเร็จแล้ว! ✓\n\n• ไฟล์: ${data.fileName}\n• โฟลเดอร์: ${data.folderName}\n• ขนาดไฟล์: ${formatBytesThai(data.sizeBytes)}\n• เวลาบันทึก: ${data.updatedAt}`);
+                    }
+                    return true;
+                } else {
+                    setDriveStatusBadge('warn', 'ต้องอัปเดตโค้ด Apps Script เป็น V.4.03');
+                    if (!silent) {
+                        alert('สำรองข้อมูลไม่สำเร็จ: ' + ((data && data.message) || 'กรุณาตรวจสอบว่าอัปเดตโค้ด Google Apps Script เป็นเวอร์ชัน V.4.03 และกด Deploy New version แล้วหรือยังครับ'));
+                    }
+                    return false;
+                }
+            } catch (err) {
+                console.warn('Drive backup error:', err);
+                setDriveStatusBadge('error', 'สำรองขึ้นคลาวด์ไม่สำเร็จ');
+                setDriveProgress(false);
+                if (!silent) {
+                    alert('เกิดข้อผิดพลาดขณะสำรองขึ้น Google Drive:\n' + String(err && err.message ? err.message : err) + '\n\nกรุณากด "1. ทดสอบการเชื่อมต่อ" เพื่อตรวจสอบโค้ด Apps Script V.4.03 และสิทธิ์ Google Drive ครับ');
+                }
+                return false;
+            } finally {
+                isDriveBusy = false;
+                if (hdrQuickBtn) hdrQuickBtn.textContent = 'สำรองขึ้นคลาวด์';
+                if (modalBtn) modalBtn.disabled = false;
+            }
+        }
+
+        async function restoreLatestFromGoogleDrive(specificFileId = null) {
+            if (isDriveBusy) return alert('ระบบกำลังทำงานอยู่ กรุณารอสักครู่ครับ');
+            const cfg = getDriveBackupConfig();
+            const secretKey = getAdminSecretKey();
+            if (!cfg.effectiveUrl) {
+                openCloudDriveModal();
+                return alert('กรุณาระบุ Google Apps Script Web App URL ก่อนกู้คืนข้อมูลครับ');
+            }
+            const confirmMsg = specificFileId
+                ? 'ต้องการกู้คืนข้อมูลเว็บไซต์จากไฟล์สำรองชุดนี้กลับมาที่เครื่องใช่หรือไม่?\n(ข้อมูลและรูปภาพปัจจุบันในเครื่องจะถูกแทนที่ด้วยชุดสำรองจาก Google Drive)'
+                : 'ต้องการกู้คืนข้อมูลล่าสุดจาก Google Drive กลับมาที่เครื่องใช่หรือไม่?\n(ระบบจะดึงไฟล์สำรองใหม่สุดพร้อมรูปภาพ HD กลับมาอัปเดตหน้าเว็บทันที)';
+            if (!confirm(confirmMsg)) return;
+
+            isDriveBusy = true;
+            const restoreBtn = document.getElementById('btn-drive-restore-latest');
+            if (restoreBtn) restoreBtn.disabled = true;
+            setDriveProgress(true, 'กำลังดึงไฟล์สำรองล่าสุดจาก Google Drive ส่วนตัว...', 35);
+
+            try {
+                const params = {
+                    action: 'drive_restore',
+                    key: secretKey,
+                    folderName: cfg.folderName,
+                    _t: String(Date.now())
+                };
+                if (specificFileId) params.fileId = specificFileId;
+                const qs = new URLSearchParams(params).toString();
+                const res = await fetch(`${cfg.effectiveUrl}${cfg.effectiveUrl.includes('?') ? '&' : '?'}${qs}`, { method: 'GET', redirect: 'follow' });
+                const data = await res.json();
+
+                if (data && data.status === 'unauthorized') {
+                    setDriveStatusBadge('error', 'รหัสลับแอดมินไม่ตรงกัน');
+                    return alert('กู้คืนไม่สำเร็จ: รหัสลับแอดมิน (ADMIN_SECRET_KEY) ไม่ตรงกับใน Google Apps Script ครับ');
+                }
+                if (data && data.status === 'empty') {
+                    setDriveProgress(false);
+                    return alert(data.message || 'ยังไม่มีไฟล์สำรองอยู่ใน Google Drive ครับ');
+                }
+
+                let rawJsonText = '';
+                if (data && data.status === 'chunked_required' && data.fileId) {
+                    const totalLen = Number(data.totalLength) || 0;
+                    const SLICE = 3000000;
+                    const parts = [];
+                    let offset = 0;
+                    while (offset < totalLen) {
+                        const pct = 35 + Math.round((offset / Math.max(1, totalLen)) * 55);
+                        setDriveProgress(true, `กำลังดาวน์โหลดไฟล์สำรองภาพ HD (${formatBytesThai(offset)} / ${formatBytesThai(totalLen)})...`, pct);
+                        const cqs = new URLSearchParams({
+                            action: 'drive_restore',
+                            key: secretKey,
+                            folderName: cfg.folderName,
+                            fileId: data.fileId,
+                            offset: String(offset),
+                            length: String(SLICE),
+                            _t: String(Date.now())
+                        }).toString();
+                        const cres = await fetch(`${cfg.effectiveUrl}${cfg.effectiveUrl.includes('?') ? '&' : '?'}${cqs}`, { method: 'GET', redirect: 'follow' });
+                        const cdata = await cres.json();
+                        if (!cdata || cdata.status !== 'ok') throw new Error('ดาวน์โหลดส่วนของไฟล์ไม่สำเร็จ');
+                        parts.push(String(cdata.chunk || ''));
+                        offset += SLICE;
+                    }
+                    rawJsonText = parts.join('');
+                } else if (data && data.status === 'ok' && data.backupJson) {
+                    rawJsonText = data.backupJson;
+                } else {
+                    throw new Error((data && data.message) || 'ไม่พบข้อมูลสำรอง หรือสคริปต์ยังไม่ได้อัปเดตเป็น V.4.03');
+                }
+
+                setDriveProgress(true, 'กำลังนำเข้าข้อมูลและรูปภาพ HD ลงเครื่อง...', 92);
+                const parsed = JSON.parse(rawJsonText);
+                if (!parsed || !Array.isArray(parsed.products)) {
+                    throw new Error('โครงสร้างไฟล์สำรองไม่ถูกต้อง');
+                }
+
+                // Preserve current active Drive URL/folder config if restored file had older blank values
+                const curDriveCfg = getDriveBackupConfig();
+                appState = mergeWithDefaults(parsed);
+                if (!appState.driveBackupConfig.gasUrl && curDriveCfg.gasUrl) {
+                    appState.driveBackupConfig.gasUrl = curDriveCfg.gasUrl;
+                }
+                if (!appState.driveBackupConfig.folderName) {
+                    appState.driveBackupConfig.folderName = curDriveCfg.folderName;
+                }
+                appState.driveBackupConfig.lastBackupAt = data.updatedAt || appState.driveBackupConfig.lastBackupAt;
+                appState.driveBackupConfig.lastBackupFile = data.fileName || appState.driveBackupConfig.lastBackupFile;
+
+                saveState(true);
+                renderProducts();
+                renderServiceRates();
+                renderGalleries();
+                renderClientsMarquee();
+                renderNews();
+                renderPromoUI();
+                populateContentEditorForm();
+                populatePromoEditorForm();
+                populateNotificationConfigForm();
+                renderAdminLists();
+                updateDriveModalSummary();
+
+                setDriveStatusBadge('ok', 'กู้คืนข้อมูลล่าสุดสำเร็จ ✓');
+                setDriveProgress(true, 'กู้คืนข้อมูลกลับมาที่เครื่องเรียบร้อยแล้ว ✓', 100);
+                setTimeout(() => setDriveProgress(false), 1800);
+
+                alert(`กู้คืนข้อมูลจาก Google Drive กลับมาที่เครื่องเรียบร้อยแล้ว! ✓\n\n• ไฟล์ที่กู้คืน: ${data.fileName}\n• บันทึกเมื่อ: ${data.updatedAt}\n• สินค้าทั้งหมด: ${(appState.products || []).length} รายการ\n• โลโก้ลูกค้า: ${(appState.clients || []).length} แห่ง`);
+            } catch (err) {
+                console.warn('Drive restore error:', err);
+                setDriveProgress(false);
+                setDriveStatusBadge('error', 'กู้คืนข้อมูลไม่สำเร็จ');
+                alert('กู้คืนข้อมูลจาก Google Drive ไม่สำเร็จ:\n' + String(err && err.message ? err.message : err));
+            } finally {
+                isDriveBusy = false;
+                if (restoreBtn) restoreBtn.disabled = false;
+            }
+        }
+
+        async function deleteGoogleDriveBackup(fileId, fileName) {
+            if (!confirm(`ต้องการย้ายไฟล์สำรอง "${fileName}" ลงถังขยะใน Google Drive หรือไม่?`)) return;
+            const cfg = getDriveBackupConfig();
+            const secretKey = getAdminSecretKey();
+            try {
+                const res = await fetch(cfg.effectiveUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'drive_backup_delete',
+                        key: secretKey,
+                        folderName: cfg.folderName,
+                        fileId: fileId
+                    })
+                });
+                const data = await res.json();
+                if (data && data.status === 'ok') {
+                    await refreshGoogleDriveBackupList(true);
+                } else {
+                    alert('ลบไฟล์ไม่สำเร็จ: ' + ((data && data.message) || ''));
+                }
+            } catch (err) {
+                alert('ไม่สามารถลบไฟล์บน Google Drive ได้: ' + String(err));
+            }
+        }
+
+        function scheduleAutoDriveBackupIfEnabled() {
+            if (!isAdminLoggedIn) return;
+            const cfg = getDriveBackupConfig();
+            if (!cfg.autoBackupOnSave || !cfg.effectiveUrl) return;
+            if (driveAutoBackupTimer) clearTimeout(driveAutoBackupTimer);
+            driveAutoBackupTimer = setTimeout(() => {
+                backupWebsiteToGoogleDrive(true);
+            }, 4500);
+        }
+
+                function exportBackupJSON() {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_02.json';
+            a.download = 'yuyen_website_backup_v4_03.json';
             a.click();
         }
 
@@ -9380,7 +10313,7 @@ function doGet(e) {
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeNewsModal();
-                closeGalleryModal(); closePromoModal(); closeProductDetailModal(); closePaymentModal(); closeProductEditorModal(); closeCmsEditorModal(); toggleFloatingContactMenu(false);
+                closeGalleryModal(); closePromoModal(); closeProductDetailModal(); closePaymentModal(); closeProductEditorModal(); closeCmsEditorModal(); closeCloudDriveModal(); toggleFloatingContactMenu(false);
             }
             const galModal = document.getElementById('gallery-viewer-modal');
             if (galModal && !galModal.classList.contains('hidden')) {
