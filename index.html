@@ -354,6 +354,26 @@
             animation: fabPulseRing 2.2s infinite;
         }
 
+        /* V.4.04 HEADER PRODUCTS DROPDOWN (OPTION 2: เครื่องปรับอากาศ / อะไหล่แอร์ / สินค้าอื่นๆ) */
+        .nav-dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px) scale(0.98);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .nav-dropdown-wrap:hover .nav-dropdown-menu,
+        .nav-dropdown-wrap.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .nav-dropdown-wrap:hover .nav-dd-chevron,
+        .nav-dropdown-wrap.open .nav-dd-chevron {
+            transform: rotate(180deg);
+        }
+
         /* FIXED A4 PRINT QUOTATION STYLES (100% CLEAN SINGLE-PAGE PRINT, NEVER BLANK) */
         #print-quotation-area {
             display: none;
@@ -466,7 +486,52 @@
                 <nav class="desktop-main-nav items-center gap-0.5 2xl:gap-1.5 text-[13px] 2xl:text-[14px] font-semibold text-slate-700 min-w-0">
                     <a href="#home" data-nav="home" onclick="handleHomeNavClick(this)" class="nav-item nav-pill-active px-3 2xl:px-4 py-2 rounded-full transition-all whitespace-nowrap shrink-0">หน้าแรก</a>
                     <a href="#services" data-nav="services" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">บริการ</a>
-                    <a href="#products" data-nav="products" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">สินค้า & อะไหล่</a>
+                    <div id="nav-products-dropdown-wrap" class="nav-dropdown-wrap relative shrink-0">
+                        <button id="nav-products-btn" type="button" data-nav="products" onclick="toggleHeaderProductsDropdown(event)" class="nav-item px-3 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap inline-flex items-center gap-1 cursor-pointer">
+                            <span>สินค้า</span>
+                            <svg class="nav-dd-chevron w-3.5 h-3.5 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-72 z-50">
+                            <div class="rounded-2xl bg-white/98 backdrop-blur-md border border-emerald-200 shadow-2xl p-2 space-y-1">
+                                <button type="button" onclick="navigateToCatalogGroup('ac')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 flex items-center justify-between gap-2.5 transition-colors group">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-8 h-8 rounded-xl bg-yuyen-dark text-yuyen-bright flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/></svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <div class="text-xs font-extrabold text-yuyen-dark group-hover:text-yuyen-emerald">เครื่องปรับอากาศ</div>
+                                            <div class="text-[10px] text-slate-500 truncate">แอร์ทุกยี่ห้อ &amp; เครื่องฟอกอากาศ</div>
+                                        </div>
+                                    </div>
+                                    <span id="nav-dd-cnt-ac" class="px-2 py-0.5 rounded-full bg-emerald-100 text-yuyen-dark text-[10px] font-extrabold shrink-0">0</span>
+                                </button>
+                                <button type="button" onclick="navigateToCatalogGroup('parts')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 flex items-center justify-between gap-2.5 transition-colors group">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-8 h-8 rounded-xl bg-yuyen-emerald text-white flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <div class="text-xs font-extrabold text-yuyen-dark group-hover:text-yuyen-emerald">อะไหล่แอร์</div>
+                                            <div class="text-[10px] text-slate-500 truncate">อะไหล่แท้ศูนย์ &amp; อุปกรณ์ติดตั้ง</div>
+                                        </div>
+                                    </div>
+                                    <span id="nav-dd-cnt-parts" class="px-2 py-0.5 rounded-full bg-emerald-100 text-yuyen-dark text-[10px] font-extrabold shrink-0">0</span>
+                                </button>
+                                <button type="button" onclick="navigateToCatalogGroup('other')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 flex items-center justify-between gap-2.5 transition-colors group">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <div class="text-xs font-extrabold text-yuyen-dark group-hover:text-yuyen-emerald">สินค้าอื่นๆ</div>
+                                            <div class="text-[10px] text-slate-500 truncate">สินค้าทั่วไป &amp; รายการเพิ่มเติม</div>
+                                        </div>
+                                    </div>
+                                    <span id="nav-dd-cnt-other" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold shrink-0">0</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                     <a href="#rates" data-nav="rates" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">รายการบริการ</a>
                     <a href="#projects" data-nav="projects" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">ผลงาน</a>
                     <a href="#clients" data-nav="clients" onclick="setActiveNav(this)" class="nav-item px-2.5 2xl:px-3.5 py-2 rounded-full hover:text-yuyen-dark hover:bg-emerald-100/80 transition-all whitespace-nowrap shrink-0">ลูกค้าของเรา</a>
@@ -494,7 +559,9 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm font-semibold text-yuyen-dark">
                     <a href="#home" onclick="toggleMobileMenu(); handleHomeNavClick(null);" class="px-3.5 py-2.5 rounded-xl bg-emerald-100/80 truncate">หน้าแรก</a>
                     <a href="#services" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">บริการงานระบบ</a>
-                    <a href="#products" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">สินค้า & อะไหล่</a>
+                    <button type="button" onclick="toggleMobileMenu(); navigateToCatalogGroup('ac');" class="text-left px-3.5 py-2.5 rounded-xl hover:bg-white truncate">เครื่องปรับอากาศ</button>
+                    <button type="button" onclick="toggleMobileMenu(); navigateToCatalogGroup('parts');" class="text-left px-3.5 py-2.5 rounded-xl hover:bg-white truncate">อะไหล่แอร์</button>
+                    <button type="button" onclick="toggleMobileMenu(); navigateToCatalogGroup('other');" class="text-left px-3.5 py-2.5 rounded-xl hover:bg-white truncate">สินค้าอื่นๆ</button>
                     <a href="#rates" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">รายการบริการ</a>
                     <a href="#projects" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">ผลงาน (Reference)</a>
                     <a href="#clients" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-white truncate">ลูกค้าของเรา</a>
@@ -738,32 +805,45 @@
     <!-- ==================== PRODUCTS & SPARE PARTS CATALOG ==================== -->
     <section id="products" class="py-16 sm:py-20 section-sage border-y border-emerald-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <!-- Top-Level 3-Group Catalog Switcher (เครื่องปรับอากาศ / อะไหล่แอร์ / สินค้าอื่นๆ) -->
+            <div class="mb-7 flex flex-wrap items-center gap-2.5">
+                <button type="button" id="front-group-btn-ac" onclick="switchCatalogGroup('ac')" class="px-5 py-2.5 rounded-2xl bg-yuyen-dark text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-md transition-all">
+                    <svg class="w-4 h-4 text-yuyen-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/></svg>
+                    <span>เครื่องปรับอากาศ</span>
+                    <span id="front-group-cnt-ac" class="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold">0</span>
+                </button>
+                <button type="button" id="front-group-btn-parts" onclick="switchCatalogGroup('parts')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-emerald-50 text-yuyen-dark border border-emerald-200 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-xs transition-all">
+                    <svg class="w-4 h-4 text-yuyen-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <span>อะไหล่แอร์</span>
+                    <span id="front-group-cnt-parts" class="px-2 py-0.5 rounded-full bg-emerald-100 text-yuyen-dark text-[11px] font-extrabold">0</span>
+                </button>
+                <button type="button" id="front-group-btn-other" onclick="switchCatalogGroup('other')" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-emerald-50 text-yuyen-dark border border-emerald-200 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-xs transition-all">
+                    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span>สินค้าอื่นๆ</span>
+                    <span id="front-group-cnt-other" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">0</span>
+                </button>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                 <div>
-                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-yuyen-emerald bg-white/90 border border-emerald-200 px-3.5 py-1 rounded-full mb-2">จำหน่ายแอร์ทุกยี่ห้อ & อะไหล่แท้</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-yuyen-dark">แคตตาล็อกเครื่องปรับอากาศและอะไหล่</h2>
-                    <p class="text-sm text-slate-600 mt-1">แสดง <strong class="text-yuyen-dark">ราคาเฉพาะเครื่องและอะไหล่แท้</strong> (ส่วนค่าบริการติดตั้ง ประเมินราคาตามสภาพหน้างานจริง — รับประกันงานติดตั้ง <span id="catalog-warranty-text" class="font-bold text-yuyen-dark">1 ปี</span>)</p>
+                    <span id="catalog-section-badge" class="inline-block text-xs font-bold uppercase tracking-widest text-yuyen-emerald bg-white/90 border border-emerald-200 px-3.5 py-1 rounded-full mb-2">จำหน่ายเครื่องปรับอากาศทุกยี่ห้อ</span>
+                    <h2 id="catalog-section-title" class="text-2xl sm:text-4xl font-extrabold text-yuyen-dark">แคตตาล็อกเครื่องปรับอากาศ</h2>
+                    <p id="catalog-section-subtitle" class="text-sm text-slate-600 mt-1">แสดง <strong class="text-yuyen-dark">ราคาเฉพาะเครื่อง</strong> (ส่วนค่าบริการติดตั้ง ประเมินราคาตามสภาพหน้างานจริง — รับประกันงานติดตั้ง <span id="catalog-warranty-text" class="font-bold text-yuyen-dark">1 ปี</span>)</p>
                 </div>
 
                 <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 border border-emerald-200 shadow-sm self-start text-xs sm:text-sm font-bold text-yuyen-dark">
                     <span class="w-2.5 h-2.5 rounded-full bg-yuyen-lime shrink-0"></span>
-                    <span>ราคาเฉพาะเครื่อง / อะไหล่ • งานติดตั้งประเมินหน้างานจริง</span>
+                    <span id="catalog-section-pill">ราคาเฉพาะเครื่อง • งานติดตั้งประเมินหน้างานจริง</span>
                 </div>
             </div>
 
-            <!-- Filter Bar -->
+            <!-- Context-Aware Filter Bar -->
             <div class="card-luxury p-4 rounded-2xl mb-8 flex flex-col md:flex-row gap-3 items-center justify-between">
                 <div id="cat-filter-wrap" class="flex flex-wrap items-center gap-2 w-full md:w-auto"></div>
 
                 <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                     <select id="filter-brand" onchange="renderProducts()" class="rounded-xl border border-emerald-200 px-3 py-2 text-xs font-semibold text-yuyen-dark bg-[#F7FCF9]">
                         <option value="all">ทุกยี่ห้อ (All Brands)</option>
-                        <option value="Mitsubishi Electric">Mitsubishi Electric</option>
-                        <option value="Daikin">Daikin</option>
-                        <option value="Carrier">Carrier</option>
-                        <option value="Haier">Haier</option>
-                        <option value="Gree">Gree</option>
-                        <option value="อะไหล่แท้">อะไหล่แท้ & อุปกรณ์ติดตั้ง</option>
                     </select>
                     <select id="filter-btu" onchange="renderProducts()" class="rounded-xl border border-emerald-200 px-3 py-2 text-xs font-semibold text-yuyen-dark bg-[#F7FCF9]">
                         <option value="all">ทุกขนาด BTU</option>
@@ -775,7 +855,7 @@
                         <option value="30000">30,000 BTU</option>
                         <option value="36000">36,000 BTU ขึ้นไป</option>
                     </select>
-                    <input id="filter-search" type="text" oninput="renderProducts()" placeholder="ค้นหารุ่น / อะไหล่..." class="rounded-xl border border-emerald-200 bg-[#F7FCF9] px-3.5 py-2 text-xs w-full sm:w-48 focus:outline-none focus:border-yuyen-primary focus:bg-white">
+                    <input id="filter-search" type="text" oninput="renderProducts()" placeholder="ค้นหารุ่นแอร์..." class="rounded-xl border border-emerald-200 bg-[#F7FCF9] px-3.5 py-2 text-xs w-full sm:w-48 focus:outline-none focus:border-yuyen-primary focus:bg-white">
                 </div>
             </div>
 
@@ -1042,7 +1122,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.03</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.04</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1636,7 +1716,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h4 class="font-extrabold text-xs sm:text-sm text-yuyen-dark">ตั้งค่าการเชื่อมต่อ Google Apps Script ส่วนตัว (ใช้ลิงก์ /exec เดิมของบริษัทได้ทันที)</h4>
-                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.4.03</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
+                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.4.04</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
                         </div>
                         <button type="button" onclick="openGasScriptModal()" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-xs whitespace-nowrap">
                             ดู &amp; คัดลอกโค้ด Apps Script (V.4.03)
@@ -1766,7 +1846,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.03</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.04</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1797,7 +1877,7 @@
                 </button>
                 <button onclick="switchAdminTab('content')" id="tab-btn-content" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">ข้อความหน้าแรก & สถิติ</button>
                 <button onclick="switchAdminTab('brand')" id="tab-btn-brand" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">โลโก้ ภาพ Hero & รหัสผ่าน</button>
-                <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">สินค้า & ราคาแอร์</button>
+                <button onclick="switchAdminTab('products')" id="tab-btn-products" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">สินค้า / อะไหล่ / สินค้าอื่นๆ</button>
                 <button onclick="switchAdminTab('rates_news')" id="tab-btn-rates_news" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">บริการ & ข่าวสาร</button>
                 <button onclick="switchAdminTab('promo')" id="tab-btn-promo" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">โปรโมชั่น Popup</button>
                 <button onclick="switchAdminTab('projects')" id="tab-btn-projects" class="admin-tab-btn px-3 py-2 rounded-xl bg-white text-slate-700 border border-emerald-200">ผลงาน & ภาพเบื้องหลัง</button>
@@ -2161,32 +2241,47 @@
                     </div>
                 </div>
 
-                <!-- TAB 4: PRODUCTS — CLEAN 3-WORKSPACE SEPARATION (V.4.01) -->
+                <!-- TAB 4: PRODUCTS / AC PARTS / OTHER PRODUCTS — CLEAN 3-GROUP + 3-WORKSPACE (V.4.04) -->
                 <div id="admin-tab-products" class="hidden space-y-4">
-                    <!-- Clean Sub-Navigation Bar: Separates Old Products vs Add New vs Brands/Categories -->
-                    <div class="p-2.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+                    <!-- Top 3-Group Selector: เครื่องปรับอากาศ | อะไหล่แอร์ | สินค้าอื่นๆ -->
+                    <div class="p-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-emerald-50/70 border border-emerald-200 shadow-2xs flex flex-wrap items-center justify-between gap-2.5">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" id="prod-subtab-btn-manage" onclick="switchProductSubTab('manage')" class="px-3.5 py-2 rounded-xl bg-yuyen-dark text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition-all">
+                            <span class="text-[11px] font-extrabold text-slate-500 mr-1">กลุ่มสินค้า:</span>
+                            <button type="button" id="adm-group-btn-ac" onclick="switchAdminProductGroup('ac')" class="px-3.5 py-1.5 rounded-xl bg-yuyen-dark text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition-all">
+                                <span>เครื่องปรับอากาศ</span>
+                                <span id="adm-group-cnt-ac" class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-extrabold">0</span>
+                            </button>
+                            <button type="button" id="adm-group-btn-parts" onclick="switchAdminProductGroup('parts')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all">
+                                <span>อะไหล่แอร์</span>
+                                <span id="adm-group-cnt-parts" class="px-1.5 py-0.2 rounded-full bg-emerald-100 text-yuyen-dark text-[10px] font-extrabold">0</span>
+                            </button>
+                            <button type="button" id="adm-group-btn-other" onclick="switchAdminProductGroup('other')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all">
+                                <span>สินค้าอื่นๆ</span>
+                                <span id="adm-group-cnt-other" class="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">0</span>
+                            </button>
+                        </div>
+
+                        <!-- Clean 3-Workspace Sub-Navigation Bar -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="prod-subtab-btn-manage" onclick="switchProductSubTab('manage')" class="px-3.5 py-1.5 rounded-xl bg-yuyen-dark text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition-all">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                                 <span>รายการ &amp; แก้ไขสินค้าเก่า</span>
                                 <span id="subtab-prod-total-badge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-extrabold">0</span>
                             </button>
-                            <button type="button" id="prod-subtab-btn-add" onclick="switchProductSubTab('add', true)" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all">
+                            <button type="button" id="prod-subtab-btn-add" onclick="switchProductSubTab('add', true)" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                                <span>เพิ่มสินค้า / รุ่นใหม่</span>
+                                <span id="prod-subtab-add-label">เพิ่มแอร์รุ่นใหม่</span>
                             </button>
-                            <button type="button" id="prod-subtab-btn-taxonomy" onclick="switchProductSubTab('taxonomy')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all">
+                            <button type="button" id="prod-subtab-btn-taxonomy" onclick="switchProductSubTab('taxonomy')" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                                <span>จัดการยี่ห้อ &amp; ชนิดแอร์</span>
+                                <span>ยี่ห้อ &amp; หมวดหมู่</span>
                                 <span id="subtab-taxo-badge" class="px-1.5 py-0.2 rounded-full bg-emerald-200/80 text-yuyen-dark text-[10px] font-extrabold">0</span>
                             </button>
                         </div>
-                        <span class="text-[11px] text-slate-500 hidden xl:inline pr-1">แยกหน้าจัดการสินค้าเก่า ออกจากหน้าเพิ่มรุ่นใหม่และยี่ห้อใหม่เพื่อความสะอาดตา</span>
                     </div>
 
-                    <!-- ==================== SUB-PANEL 1: MANAGE & EDIT EXISTING PRODUCTS (DEFAULT) ==================== -->
+                    <!-- ==================== SUB-PANEL 1: MANAGE & EDIT EXISTING PRODUCTS (SCOPED BY GROUP) ==================== -->
                     <div id="prod-subpanel-manage" class="space-y-3.5">
-                        <!-- Admin Quick Product Filter & 1-Click Auto-Sort Bar -->
                         <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
@@ -2196,18 +2291,18 @@
                                     <select id="admin-prod-filter-cat" onchange="renderAdminLists()" class="rounded-xl border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold bg-[#F7FCF9] text-yuyen-dark">
                                         <option value="all">กรองทุกหมวดหมู่</option>
                                     </select>
-                                    <input id="admin-prod-filter-q" type="text" oninput="renderAdminLists()" placeholder="ค้นหาชื่อรุ่น / BTU / สเปก ในรายการสินค้า..." class="flex-1 min-w-[160px] rounded-xl border border-emerald-200 px-3 py-1.5 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
+                                    <input id="admin-prod-filter-q" type="text" oninput="renderAdminLists()" placeholder="ค้นหาชื่อรุ่น / สเปก ในกลุ่มที่เลือก..." class="flex-1 min-w-[160px] rounded-xl border border-emerald-200 px-3 py-1.5 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
                                 </div>
                                 <span id="admin-prod-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-yuyen-dark whitespace-nowrap">ทั้งหมด 0 รายการ</span>
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-100 text-[11px]">
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span class="font-extrabold text-yuyen-dark mr-1">จัดเรียงด่วน 1 คลิก:</span>
-                                    <button type="button" onclick="quickSortProductsInBrands('btu_asc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">BTU น้อย → มาก</button>
-                                    <button type="button" onclick="quickSortProductsInBrands('btu_desc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">BTU มาก → น้อย</button>
+                                    <button type="button" id="sort-btn-btu-asc" onclick="quickSortProductsInBrands('btu_asc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">BTU น้อย → มาก</button>
+                                    <button type="button" id="sort-btn-btu-desc" onclick="quickSortProductsInBrands('btu_desc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">BTU มาก → น้อย</button>
                                     <button type="button" onclick="quickSortProductsInBrands('price_asc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">ราคา ถูก → แพง</button>
                                     <button type="button" onclick="quickSortProductsInBrands('price_desc')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-200 font-bold text-yuyen-dark transition-colors">ราคา แพง → ถูก</button>
-                                    <button type="button" onclick="quickSortProductsInBrands('cat_btu')" class="px-2.5 py-1 rounded-lg bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright font-bold transition-colors">เรียงตามชนิดแอร์ + BTU</button>
+                                    <button type="button" id="sort-btn-cat-btu" onclick="quickSortProductsInBrands('cat_btu')" class="px-2.5 py-1 rounded-lg bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright font-bold transition-colors">เรียงตามชนิดแอร์ + BTU</button>
                                 </div>
                                 <span class="text-[10px] text-slate-500">ลากไอคอน <strong>⋮⋮ ลาก</strong> หรือพิมพ์เลข <strong>ลำดับ</strong> เพื่อจัดเรียง • กด <strong>แก้ไข</strong> เพื่อเปิดหน้าต่างแก้ไขเฉพาะรุ่น</span>
                             </div>
@@ -2216,16 +2311,16 @@
                         <div id="admin-products-list" class="space-y-2.5"></div>
                     </div>
 
-                    <!-- ==================== SUB-PANEL 2: ADD NEW PRODUCT / MODEL (DEDICATED CLEAN WORKSPACE) ==================== -->
+                    <!-- ==================== SUB-PANEL 2: ADD NEW PRODUCT / PART / OTHER (DEDICATED CLEAN WORKSPACE) ==================== -->
                     <div id="prod-subpanel-add" class="hidden space-y-3.5">
                         <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h4 class="font-extrabold text-sm text-yuyen-dark">เพิ่มสินค้า / รุ่นแอร์ใหม่เข้าแคตตาล็อก</h4>
-                                <p class="text-[11px] text-slate-500">กรอกข้อมูลรุ่นใหม่ด้วย Dropdown เลือกค่าซ้ำ + ปุ่มเติมสเปกเร็ว + อัปโหลดหรือเลือกรูปเดิมจากในระบบได้ทันที</p>
+                                <h4 id="prod-add-banner-title" class="font-extrabold text-sm text-yuyen-dark">เพิ่มรายการใหม่เข้าแคตตาล็อก</h4>
+                                <p class="text-[11px] text-slate-500">เลือกกลุ่มสินค้า (เครื่องปรับอากาศ / อะไหล่แอร์ / สินค้าอื่นๆ) ช่องกรอกและตัวเลือกจะปรับให้ตรงประเภทอัตโนมัติ</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <button type="button" onclick="switchProductSubTab('taxonomy')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-yuyen-dark text-[11px] font-bold">
-                                    + เพิ่มยี่ห้อ / ชนิดแอร์ใหม่
+                                    + เพิ่มยี่ห้อ / หมวดหมู่ใหม่
                                 </button>
                                 <button type="button" onclick="switchProductSubTab('manage')" class="px-3 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-[11px] font-bold">
                                     ← กลับไปรายการสินค้าเก่า
@@ -2233,35 +2328,46 @@
                             </div>
                         </div>
 
-                        <!-- Host Slot for #admin-product-form (reparented to Modal when editing existing product) -->
                         <div id="prod-subtab-add-slot">
                             <form id="admin-product-form" onsubmit="adminAddProduct(event)" class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
                                         <h4 id="prod-form-heading" class="font-extrabold text-sm text-yuyen-dark">กรอกข้อมูลสินค้า / รุ่นใหม่</h4>
-                                        <p id="prod-form-subheading" class="text-[11px] text-slate-600">มี Dropdown เลือกค่าเดิมซ้ำได้ทันที (ขนาด BTU, ป้ายจุดเด่น/หมายเหตุ, สเปก, รายละเอียด) + อัปโหลดภาพความชัดสูงสุด (HD) พร้อมพื้นหลังเนียนกลืนธีมเว็บ</p>
+                                        <p id="prod-form-subheading" class="text-[11px] text-slate-600">รองรับทั้ง เครื่องปรับอากาศ, อะไหล่แอร์ และ สินค้าอื่นๆ — อัปโหลดภาพความชัดสูงสุด (HD) พร้อมพื้นหลังเนียนกลืนธีมเว็บอัตโนมัติ</p>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-emerald-200 shadow-2xs">
+                                        <span class="text-[10px] font-extrabold text-slate-500 pl-2">ประเภท:</span>
+                                        <select id="new-prod-group" onchange="onProductFormGroupChange()" class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-xs font-extrabold text-yuyen-dark focus:outline-none">
+                                            <option value="ac">เครื่องปรับอากาศ</option>
+                                            <option value="parts">อะไหล่แอร์</option>
+                                            <option value="other">สินค้าอื่นๆ (ทั่วไป)</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <input id="edit-prod-id" type="hidden" value="">
 
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <!-- Row 1: Model Name, Brand, Category -->
                                     <div>
-                                        <label for="new-prod-name" class="block text-[11px] font-bold text-yuyen-dark mb-1">ชื่อรุ่นแอร์ / ชื่ออะไหล่ *</label>
+                                        <label id="lbl-prod-name" for="new-prod-name" class="block text-[11px] font-bold text-yuyen-dark mb-1">ชื่อรุ่นแอร์ / ชื่อสินค้า *</label>
                                         <input id="new-prod-name" type="text" required oninput="onProductFormMetaChange('name')" placeholder="เช่น Mitsubishi Heavy Duty DXK13YYM-W1" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white focus:outline-none focus:border-yuyen-primary">
                                     </div>
                                     <div>
-                                        <label for="new-prod-brand" class="block text-[11px] font-bold text-yuyen-dark mb-1">แบรนด์ / ยี่ห้อ *</label>
+                                        <label id="lbl-prod-brand" for="new-prod-brand" class="block text-[11px] font-bold text-yuyen-dark mb-1">แบรนด์ / ยี่ห้อ *</label>
                                         <select id="new-prod-brand" onchange="onProductFormMetaChange('brand')" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold"></select>
+                                        <div id="new-prod-brand-custom-wrap" class="hidden flex gap-1.5">
+                                            <select id="new-prod-brand-custom-preset" onchange="applyPresetToInput(this, 'new-prod-brand-custom')" class="w-[44%] rounded-xl border border-emerald-200 px-2 py-2 text-[11px] bg-[#F7FCF9] font-semibold text-yuyen-dark">
+                                                <option value="">เลือก...</option>
+                                            </select>
+                                            <input id="new-prod-brand-custom" type="text" placeholder="พิมพ์ยี่ห้อ / แบรนด์" class="w-[56%] rounded-xl border border-emerald-200 px-2.5 py-2 text-xs bg-white font-semibold">
+                                        </div>
                                     </div>
                                     <div>
-                                        <label for="new-prod-cat" class="block text-[11px] font-bold text-yuyen-dark mb-1">ชนิดแอร์ / หมวดหมู่ *</label>
+                                        <label id="lbl-prod-cat" for="new-prod-cat" class="block text-[11px] font-bold text-yuyen-dark mb-1">ชนิดแอร์ / หมวดหมู่ *</label>
                                         <select id="new-prod-cat" onchange="onProductFormMetaChange('cat')" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold"></select>
                                         <div id="prod-cat-guard-hint" class="hidden mt-1 text-[10px] font-bold rounded-lg px-2 py-1 leading-snug"></div>
                                     </div>
 
-                                    <!-- Row 2: BTU (Smart Dropdown + Custom Number), Price, Badge/Note -->
-                                    <div>
+                                    <div id="prod-form-btu-wrap">
                                         <label for="new-prod-btu" class="block text-[11px] font-bold text-yuyen-dark mb-1">ขนาด BTU (เลือกจาก Dropdown หรือพิมพ์เลขจริง)</label>
                                         <div class="flex gap-1.5">
                                             <select id="new-prod-btu-preset" onchange="applyPresetToInput(this, 'new-prod-btu')" class="w-[52%] rounded-xl border border-emerald-200 px-2 py-2 text-xs bg-[#F7FCF9] font-semibold text-yuyen-dark" title="เลือกขนาด BTU มาตรฐานหรือค่าที่เคยใช้">
@@ -2270,8 +2376,25 @@
                                             <input id="new-prod-btu" type="number" min="0" value="12000" placeholder="เช่น 12292" class="w-[48%] rounded-xl border border-emerald-200 px-2.5 py-2 text-xs bg-white font-bold text-yuyen-dark">
                                         </div>
                                     </div>
+                                    <div id="prod-form-unit-wrap" class="hidden">
+                                        <label for="new-prod-unit-label" class="block text-[11px] font-bold text-yuyen-dark mb-1">หน่วยขาย (เช่น ชิ้น, ชุด, กล่อง, ถัง)</label>
+                                        <div class="flex gap-1.5">
+                                            <select id="new-prod-unit-label-preset" onchange="applyPresetToInput(this, 'new-prod-unit-label')" class="w-[48%] rounded-xl border border-emerald-200 px-2 py-2 text-xs bg-[#F7FCF9] font-semibold text-yuyen-dark">
+                                                <option value="">เลือกหน่วย...</option>
+                                                <option value="ชิ้น">ชิ้น</option>
+                                                <option value="ชุด">ชุด</option>
+                                                <option value="กล่อง">กล่อง</option>
+                                                <option value="ถัง">ถัง</option>
+                                                <option value="ม้วน">ม้วน</option>
+                                                <option value="แพ็ก">แพ็ก</option>
+                                                <option value="เครื่อง">เครื่อง</option>
+                                                <option value="เส้น">เส้น</option>
+                                            </select>
+                                            <input id="new-prod-unit-label" type="text" value="ชิ้น" placeholder="ชิ้น / ชุด" class="w-[52%] rounded-xl border border-emerald-200 px-2.5 py-2 text-xs bg-white font-bold text-yuyen-dark">
+                                        </div>
+                                    </div>
                                     <div>
-                                        <label for="new-prod-unit" class="block text-[11px] font-bold text-yuyen-dark mb-1">ราคาเฉพาะเครื่อง / ชิ้น (บาท) *</label>
+                                        <label id="lbl-prod-price" for="new-prod-unit" class="block text-[11px] font-bold text-yuyen-dark mb-1">ราคาเฉพาะเครื่อง (บาท) *</label>
                                         <input id="new-prod-unit" type="number" min="0" required placeholder="เช่น 16900" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-extrabold text-yuyen-emerald">
                                     </div>
                                     <div>
@@ -2280,14 +2403,13 @@
                                             <select id="new-prod-badge-preset" onchange="applyPresetToInput(this, 'new-prod-badge')" class="w-full rounded-xl border border-emerald-200 px-2.5 py-1.5 text-[11px] bg-[#F7FCF9] font-semibold text-yuyen-dark" title="เลือกป้ายจุดเด่นที่เคยใช้หรือป้ายมาตรฐาน">
                                                 <option value="">เลือกจากป้ายที่เคยใช้ / ป้ายมาตรฐาน...</option>
                                             </select>
-                                            <input id="new-prod-badge" type="text" placeholder="เช่น ประหยัดไฟเบอร์ 5 ★★, Jet Flow ส่งลมไกล" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white">
+                                            <input id="new-prod-badge" type="text" placeholder="เช่น ประหยัดไฟเบอร์ 5 ★★, สินค้าขายดี" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white">
                                         </div>
                                     </div>
 
-                                    <!-- Row 3: Short Spec Line + Dropdown + Clickable Feature Chips -->
                                     <div class="sm:col-span-3 p-3 rounded-xl bg-white border border-emerald-200 space-y-2">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <label for="new-prod-spec" class="text-[11px] font-bold text-yuyen-dark">รายละเอียดย่อย / สเปกหลัก (แสดงใต้ชื่อรุ่นบนการ์ดหน้าเว็บ)</label>
+                                            <label for="new-prod-spec" class="text-[11px] font-bold text-yuyen-dark">รายละเอียดย่อย / สเปกหลัก (แสดงใต้ชื่อสินค้าบนการ์ดหน้าเว็บ)</label>
                                             <div class="flex items-center gap-1.5 w-full sm:w-auto">
                                                 <select id="new-prod-spec-preset" onchange="applyPresetToInput(this, 'new-prod-spec')" class="flex-1 sm:w-72 rounded-lg border border-emerald-200 px-2.5 py-1 text-[11px] bg-[#F7FCF9] font-semibold text-yuyen-dark">
                                                     <option value="">เลือกสเปกที่เคยใช้ / เทมเพลตสำเร็จรูป...</option>
@@ -2295,14 +2417,13 @@
                                                 <button type="button" onclick="document.getElementById('new-prod-spec').value='';" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-[10px] font-bold whitespace-nowrap">ล้าง</button>
                                             </div>
                                         </div>
-                                        <input id="new-prod-spec" type="text" placeholder="เช่น SEER 20.80 • Inverter • น้ำยา R32 • ประกันตัวเครื่อง+คอมฯ 5 ปี" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
+                                        <input id="new-prod-spec" type="text" placeholder="ระบุคุณสมบัติสั้นๆ เช่น SEER 20.80 • Inverter หรือ ขนาด/วัสดุ/การรับประกัน" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
                                         <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                                             <span class="text-[10px] font-bold text-slate-500 mr-0.5">คลิกเติมคุณสมบัติเร็ว:</span>
                                             <div id="prod-spec-quick-chips" class="flex flex-wrap gap-1"></div>
                                         </div>
                                     </div>
 
-                                    <!-- Row 4: Full Details / Warranty / Notes -->
                                     <div class="sm:col-span-3 p-3 rounded-xl bg-white border border-emerald-200 space-y-2">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
                                             <label for="new-prod-details" class="text-[11px] font-bold text-yuyen-dark">คุณสมบัติครบ / หมายเหตุเพิ่มเติม (แสดงเมื่อลูกค้าคลิกดูรายละเอียดสินค้า — ไม่บังคับ)</label>
@@ -2310,10 +2431,9 @@
                                                 <option value="">เลือกเทมเพลตคุณสมบัติ/หมายเหตุสำเร็จรูป...</option>
                                             </select>
                                         </div>
-                                        <textarea id="new-prod-details" rows="2" placeholder="ระบุจุดเด่น ฟังก์ชัน เงื่อนไขการรับประกัน หรือหมายเหตุเพิ่มเติมสำหรับลูกค้า (เช่น รับประกันคอมเพรสเซอร์ 5 ปี / ออกใบกำกับภาษีได้)..." class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white leading-relaxed focus:outline-none focus:border-yuyen-primary"></textarea>
+                                        <textarea id="new-prod-details" rows="2" placeholder="ระบุจุดเด่น วิธีใช้งาน เงื่อนไขการรับประกัน หรือหมายเหตุเพิ่มเติมสำหรับลูกค้า..." class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white leading-relaxed focus:outline-none focus:border-yuyen-primary"></textarea>
                                     </div>
 
-                                    <!-- Row 5: Image Upload + URL + Ctrl+V Paste + Existing Image Picker -->
                                     <div class="sm:col-span-3 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center bg-white p-2.5 rounded-xl border border-emerald-200">
                                         <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-2 pb-2 mb-1 border-b border-emerald-100">
                                             <div id="prod-form-img-preview-wrap" class="hidden flex items-center gap-3 min-w-0">
@@ -2329,11 +2449,11 @@
                                         </div>
                                         <div id="existing-img-picker-panel" class="hidden md:col-span-12 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
                                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                                <span class="text-[11px] font-extrabold text-yuyen-dark">คลังรูปภาพที่มีอยู่แล้วในระบบ (กรองตามชนิดแอร์ที่เลือกเพื่อกันสับสน)</span>
+                                                <span class="text-[11px] font-extrabold text-yuyen-dark">คลังรูปภาพที่มีอยู่แล้วในระบบ (กรองตามหมวดหมู่ที่เลือกเพื่อกันสับสน)</span>
                                                 <div class="flex flex-wrap items-center gap-2">
                                                     <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-yuyen-dark cursor-pointer select-none">
                                                         <input id="existing-img-picker-same-cat" type="checkbox" checked onchange="renderExistingProductImagePicker()" class="w-3.5 h-3.5 accent-yuyen-emerald rounded">
-                                                        <span>เฉพาะชนิดแอร์ที่เลือก</span>
+                                                        <span>เฉพาะหมวดหมู่ที่เลือก</span>
                                                     </label>
                                                     <input id="existing-img-picker-search" type="text" oninput="renderExistingProductImagePicker()" placeholder="ค้นหารุ่น / แบรนด์ / หมวด..." class="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] w-44 focus:outline-none focus:border-yuyen-primary">
                                                 </div>
@@ -2360,20 +2480,20 @@
                                     </div>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <button id="prod-submit-btn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-yuyen-emerald text-white text-xs font-bold hover:bg-yuyen-dark">+ เพิ่มสินค้า/อะไหล่ใหม่</button>
+                                    <button id="prod-submit-btn" type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-yuyen-emerald text-white text-xs font-extrabold hover:bg-yuyen-dark">+ เพิ่มสินค้าใหม่</button>
                                     <button id="prod-cancel-edit-btn" type="button" onclick="cancelEditProduct()" class="hidden py-2.5 px-4 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-yuyen-dark text-xs font-bold">ยกเลิกการแก้ไข</button>
                                 </div>
                             </form>
                         </div>
                     </div>
 
-                    <!-- ==================== SUB-PANEL 3: BRANDS, AC CATEGORIES & MAINTENANCE TOOLS ==================== -->
+                    <!-- ==================== SUB-PANEL 3: BRANDS, AC TYPES, PARTS CATEGORIES & OTHER CATEGORIES ==================== -->
                     <div id="prod-subpanel-taxonomy" class="hidden space-y-4">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-3">
                                 <div>
-                                    <h4 class="font-extrabold text-sm text-yuyen-dark">1. จัดการแบรนด์ / ยี่ห้อสินค้า (เพิ่ม &amp; เรียงลำดับก่อน-หลังได้)</h4>
-                                    <p class="text-[11px] text-slate-500">กดปุ่ม ◀ ▶ หรือลากวางเพื่อจัดลำดับ — ใช้เรียงลำดับสินค้าหน้าแคตตาล็อกและเมนูตัวกรองอัตโนมัติ</p>
+                                    <h4 class="font-extrabold text-sm text-yuyen-dark">1. แบรนด์ / ยี่ห้อเครื่องปรับอากาศ (เพิ่ม &amp; เรียงลำดับได้)</h4>
+                                    <p class="text-[11px] text-slate-500">กดปุ่ม ◀ ▶ หรือลากวางเพื่อจัดลำดับการแสดงผลในหมวดเครื่องปรับอากาศ</p>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <input id="new-brand-input" type="text" placeholder="เช่น LG, Toshiba, Trane, York..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomBrand();}" class="flex-1 min-w-0 rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:outline-none focus:border-yuyen-primary focus:bg-white">
@@ -2384,8 +2504,8 @@
 
                             <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-3">
                                 <div>
-                                    <h4 class="font-extrabold text-sm text-yuyen-dark">2. จัดการชนิดแอร์ / หมวดหมู่สินค้า (เพิ่ม &amp; เรียงลำดับได้)</h4>
-                                    <p class="text-[11px] text-slate-500">กดปุ่ม ◀ ▶ เพื่อเรียงลำดับปุ่มหมวดหมู่หน้าแคตตาล็อก (เช่น แอร์ติดผนัง, แอร์สี่ทิศทาง, แอร์แขวนใต้ฝ้า)</p>
+                                    <h4 class="font-extrabold text-sm text-yuyen-dark">2. ชนิดเครื่องปรับอากาศ (เพิ่ม &amp; เรียงลำดับได้)</h4>
+                                    <p class="text-[11px] text-slate-500">ปุ่มตัวกรองชนิดแอร์ในหัวข้อ "เครื่องปรับอากาศ" (แยกออกจากอะไหล่แอร์แล้ว)</p>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <input id="new-cat-input" type="text" placeholder="พิมพ์ชนิดแอร์ใหม่ เช่น แอร์ตู้ตั้ง, แอร์เคลื่อนที่..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCategory();}" class="flex-1 min-w-0 rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:outline-none focus:border-yuyen-primary focus:bg-white">
@@ -2393,17 +2513,40 @@
                                 </div>
                                 <div id="admin-cats-list" class="flex flex-wrap gap-1.5 pt-0.5"></div>
                             </div>
+
+                            <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-3">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-yuyen-dark">3. หมวดหมู่อะไหล่แอร์ (หัวข้อ "อะไหล่แอร์")</h4>
+                                    <p class="text-[11px] text-slate-500">จัดการปุ่มหมวดหมู่ย่อยสำหรับหัวข้ออะไหล่แอร์ เช่น คอมเพรสเซอร์ แผงบอร์ด ท่อทองแดง น้ำยาแอร์</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input id="new-parts-cat-input" type="text" placeholder="พิมพ์หมวดอะไหล่ใหม่ เช่น แคปรัน, เซนเซอร์, รีโมท..." onkeydown="if(event.key==='Enter'){event.preventDefault();addGroupCategory('parts');}" class="flex-1 min-w-0 rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:outline-none focus:border-yuyen-primary focus:bg-white">
+                                    <button type="button" onclick="addGroupCategory('parts')" class="px-3.5 py-2 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-bold whitespace-nowrap shrink-0">+ เพิ่มหมวดอะไหล่</button>
+                                </div>
+                                <div id="admin-parts-cats-list" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white border border-amber-300/80 space-y-3">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-yuyen-dark">4. หมวดหมู่สินค้าอื่นๆ (หัวข้อ "สินค้าอื่นๆ")</h4>
+                                    <p class="text-[11px] text-slate-500">สร้างหมวดหมู่สินค้าที่ไม่เกี่ยวข้องกับแอร์ได้อิสระ เช่น อุปกรณ์ไฟฟ้า ปั๊มน้ำ เครื่องมือช่าง ของใช้ทั่วไป</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input id="new-other-cat-input" type="text" placeholder="พิมพ์หมวดสินค้าอื่นใหม่ เช่น โซลาร์เซลล์, ของใช้ในบ้าน..." onkeydown="if(event.key==='Enter'){event.preventDefault();addGroupCategory('other');}" class="flex-1 min-w-0 rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:outline-none focus:border-yuyen-primary focus:bg-white">
+                                    <button type="button" onclick="addGroupCategory('other')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-extrabold whitespace-nowrap shrink-0">+ เพิ่มหมวดสินค้าอื่น</button>
+                                </div>
+                                <div id="admin-other-cats-list" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+                            </div>
                         </div>
 
-                        <!-- Dedicated Maintenance Tools Card (moved out of product form so editing stays spotless) -->
                         <div class="p-4 rounded-2xl bg-emerald-50/85 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <h4 class="font-extrabold text-sm text-yuyen-dark">3. เครื่องมือตรวจสอบความเรียบร้อยของแคตตาล็อก (อัตโนมัติ)</h4>
-                                <p class="text-[11px] text-slate-600">สแกนจัดหมวดหมู่แอร์ให้ตรงรหัสรุ่นทั้งหมด และปรับความคมชัด/พื้นหลังรูปสินค้าที่อัปโหลดไว้ในครั้งเดียว</p>
+                                <h4 class="font-extrabold text-sm text-yuyen-dark">5. เครื่องมือตรวจสอบความเรียบร้อยของแคตตาล็อก (อัตโนมัติ)</h4>
+                                <p class="text-[11px] text-slate-600">ตรวจจัดหมวดหมู่เฉพาะกลุ่ม <strong>เครื่องปรับอากาศ</strong> (ไม่แตะอะไหล่หรือสินค้าอื่นๆ) และปรับความคมชัด/พื้นหลังรูปสินค้าทุกรูป</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="autoFixAllProductCategories(false)" id="btn-autofix-prod-cats" class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-extrabold shadow-2xs whitespace-nowrap" title="ตรวจสอบรหัสรุ่นสินค้าทั้งหมดและย้ายรายการที่อยู่ผิดหมวดให้ถูกต้องอัตโนมัติ">
-                                    ตรวจ &amp; จัดหมวดแอร์ให้ตรงรุ่น (ทุกรายการ)
+                                <button type="button" onclick="autoFixAllProductCategories(false)" id="btn-autofix-prod-cats" class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-extrabold shadow-2xs whitespace-nowrap" title="ตรวจสอบรหัสรุ่นเครื่องปรับอากาศทั้งหมดและย้ายรายการที่อยู่ผิดหมวดให้ถูกต้องอัตโนมัติ">
+                                    ตรวจ &amp; จัดหมวดแอร์ให้ตรงรุ่น (เฉพาะแอร์)
                                 </button>
                                 <button type="button" onclick="smoothAllExistingProductImages(false)" id="btn-smooth-all-prod-imgs" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-2xs whitespace-nowrap" title="ล้างพื้นหลังดำ/ขาวแข็งของรูปที่อัปโหลดไว้แล้วให้เนียนกลืนกับธีมเว็บ">
                                     ปรับภาพคมชัด + พื้นหลังเนียน (ทุกรูป)
@@ -3089,8 +3232,7 @@
         "Carrier",
         "Haier",
         "Midea",
-        "Gree",
-        "อะไหล่แท้"
+        "Gree"
     ],
     "categories": [
         {
@@ -3120,10 +3262,6 @@
         {
             "id": "cat_1797430717869",
             "label": "เครื่องฟอกอากาศ"
-        },
-        {
-            "id": "parts",
-            "label": "อะไหล่แอร์ & อุปกรณ์"
         }
     ],
     "heroSlideInterval": 4000,
@@ -3261,7 +3399,9 @@
             "installPrice": 15400,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "Inverter เบอร์ 5 ★",
-            "spec": "SEER 19.22 • น้ำยา R32 • มอก."
+            "spec": "SEER 19.22 • น้ำยา R32 • มอก.",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1002,
@@ -3273,7 +3413,9 @@
             "installPrice": 23500,
             "img": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
             "badge": "รุ่นเดิม • ยอดนิยม",
-            "spec": "Inverter เบอร์ 5 • น้ำยา R32"
+            "spec": "Inverter เบอร์ 5 • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1003,
@@ -3285,7 +3427,9 @@
             "installPrice": 26700,
             "img": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=700&q=80",
             "badge": "กรองฝุ่น PM2.5 • เบอร์ 5",
-            "spec": "Super PCB Pro 450V • CAZ Coil"
+            "spec": "Super PCB Pro 450V • CAZ Coil",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1004,
@@ -3297,7 +3441,9 @@
             "installPrice": 16900,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "Jet Flow ส่งลมไกล",
-            "spec": "เบอร์ 5 • ประกันตัวเครื่อง+คอมฯ 5 ปี"
+            "spec": "เบอร์ 5 • ประกันตัวเครื่อง+คอมฯ 5 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1005,
@@ -3309,7 +3455,9 @@
             "installPrice": 24900,
             "img": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
             "badge": "ประหยัดไฟเบอร์ 5 ★★",
-            "spec": "SEER 20.80 • Jet Flow • R32"
+            "spec": "SEER 20.80 • Jet Flow • R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1006,
@@ -3321,7 +3469,9 @@
             "installPrice": 32500,
             "img": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=700&q=80",
             "badge": "คอยล์ทองแดงแท้ทนทาน",
-            "spec": "Inverter • น้ำยา R32"
+            "spec": "Inverter • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1007,
@@ -3333,7 +3483,9 @@
             "installPrice": 17900,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "รุ่นเดิม • PM2.5",
-            "spec": "SEER 18.15 • Dual Barrier • MAX PCB"
+            "spec": "SEER 18.15 • Dual Barrier • MAX PCB",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1008,
@@ -3345,7 +3497,9 @@
             "installPrice": 16400,
             "img": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
             "badge": "รุ่นใหม่ • เบอร์ 5",
-            "spec": "Inverter • น้ำยา R32 • เงียบสนิท"
+            "spec": "Inverter • น้ำยา R32 • เงียบสนิท",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1009,
@@ -3357,7 +3511,9 @@
             "installPrice": 24800,
             "img": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=700&q=80",
             "badge": "เงียบสนิท • ทนทานสูง",
-            "spec": "Inverter • น้ำยา R32 • ประกันคอมฯ 5 ปี"
+            "spec": "Inverter • น้ำยา R32 • ประกันคอมฯ 5 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1010,
@@ -3369,7 +3525,9 @@
             "installPrice": 19700,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "เบอร์ 5 • Wi-Fi Built-in",
-            "spec": "X-Ionizer ฟอก PM2.5 • ประกันคอมฯ 10 ปี"
+            "spec": "X-Ionizer ฟอก PM2.5 • ประกันคอมฯ 10 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1011,
@@ -3381,7 +3539,9 @@
             "installPrice": 25300,
             "img": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
             "badge": "X-Ionizer ฟอก PM2.5",
-            "spec": "ส่งลมไกล 15 ม. • ประกันอะไหล่ 5 ปี"
+            "spec": "ส่งลมไกล 15 ม. • ประกันอะไหล่ 5 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1012,
@@ -3393,7 +3553,9 @@
             "installPrice": 33110,
             "img": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=700&q=80",
             "badge": "ห้องใหญ่ 30,000 BTU",
-            "spec": "Wi-Fi • Anti-Shock • ประกันคอมฯ 10 ปี"
+            "spec": "Wi-Fi • Anti-Shock • ประกันคอมฯ 10 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1013,
@@ -3405,7 +3567,9 @@
             "installPrice": 13500,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "คอยล์ทองแดง • เบอร์ 5",
-            "spec": "Blue Fin • Fast Cooling • น้ำยา R32"
+            "spec": "Blue Fin • Fast Cooling • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1014,
@@ -3417,7 +3581,9 @@
             "installPrice": 22900,
             "img": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
             "badge": "รับประกันคอมฯ 10 ปี",
-            "spec": "Inverter • น้ำยา R32 • ประหยัดไฟเบอร์ 5"
+            "spec": "Inverter • น้ำยา R32 • ประหยัดไฟเบอร์ 5",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1015,
@@ -3429,7 +3595,9 @@
             "installPrice": 11950,
             "img": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=700&q=80",
             "badge": "คุ้มค่า • เบอร์ 5",
-            "spec": "Inverter • น้ำยา R32"
+            "spec": "Inverter • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1016,
@@ -3441,7 +3609,9 @@
             "installPrice": 14500,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "คอยล์ทองแดง PrimeGuard",
-            "spec": "Inverter • น้ำยา R32"
+            "spec": "Inverter • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1017,
@@ -3453,7 +3623,9 @@
             "installPrice": 19600,
             "img": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80",
             "badge": "Bio HEPA กรอง 0.3µm",
-            "spec": "Golden Fin • Self-Cleaning • R32"
+            "spec": "Golden Fin • Self-Cleaning • R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1018,
@@ -3465,7 +3637,9 @@
             "installPrice": 12700,
             "img": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=700&q=80",
             "badge": "ประกันคอมฯ 10 ปี อะไหล่ 5 ปี",
-            "spec": "SEER 16.62 • คอยล์ทองแดง"
+            "spec": "SEER 16.62 • คอยล์ทองแดง",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 1019,
@@ -3477,7 +3651,9 @@
             "installPrice": 18500,
             "img": "https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80",
             "badge": "Blue Fin คอยล์ทองแดง",
-            "spec": "G10 Inverter • น้ำยา R32"
+            "spec": "G10 Inverter • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2001,
@@ -3489,7 +3665,9 @@
             "installPrice": 48500,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "รุ่นเดิม • 4 ทิศทาง",
-            "spec": "Cassette Type • สำหรับออฟฟิศ/ร้านค้า"
+            "spec": "Cassette Type • สำหรับออฟฟิศ/ร้านค้า",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2002,
@@ -3501,7 +3679,9 @@
             "installPrice": 51900,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "กระจายลมรอบทิศ 360°",
-            "spec": "SkyAir Inverter • น้ำยา R32"
+            "spec": "SkyAir Inverter • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2003,
@@ -3513,7 +3693,9 @@
             "installPrice": 82900,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "Individual Flap 4 ด้าน",
-            "spec": "Draft Prevention Panel • Blue Fin"
+            "spec": "Draft Prevention Panel • Blue Fin",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2004,
@@ -3525,7 +3707,9 @@
             "installPrice": 72500,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "ประหยัดไฟเบอร์ 5",
-            "spec": "Mr.Slim • 4 ทิศทาง Inverter"
+            "spec": "Mr.Slim • 4 ทิศทาง Inverter",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2005,
@@ -3537,7 +3721,9 @@
             "installPrice": 54900,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "Inverter เบอร์ 5 • 220V",
-            "spec": "ประกันคอมฯ 7 ปี อะไหล่ 2 ปี • ท่อ 5/8\"+3/8\""
+            "spec": "ประกันคอมฯ 7 ปี อะไหล่ 2 ปี • ท่อ 5/8\"+3/8\"",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2006,
@@ -3549,7 +3735,9 @@
             "installPrice": 40900,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "360° Airflow • PID Inverter",
-            "spec": "Self-Cleaning • หน้ากาก ABS ไม่เหลือง"
+            "spec": "Self-Cleaning • หน้ากาก ABS ไม่เหลือง",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 2007,
@@ -3561,7 +3749,9 @@
             "installPrice": 39900,
             "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
             "badge": "Full DC Inverter เบอร์ 5 ★",
-            "spec": "Hyper Grafins • Drain Pump ในตัว • 380V"
+            "spec": "Hyper Grafins • Drain Pump ในตัว • 380V",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 3001,
@@ -3573,7 +3763,9 @@
             "installPrice": 42900,
             "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
             "badge": "สำหรับออฟฟิศ/โรงงาน",
-            "spec": "Inverter • น้ำยา R32"
+            "spec": "Inverter • น้ำยา R32",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 3002,
@@ -3585,7 +3777,9 @@
             "installPrice": 47500,
             "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
             "badge": "Inverter เบอร์ 5 • 220V",
-            "spec": "ประกันคอมฯ 7 ปี อะไหล่ 2 ปี • ไฟ 220V"
+            "spec": "ประกันคอมฯ 7 ปี อะไหล่ 2 ปี • ไฟ 220V",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 3003,
@@ -3597,7 +3791,9 @@
             "installPrice": 47900,
             "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
             "badge": "สวิง 4 ทิศ • คอยล์ทองแดง",
-            "spec": "ไฟ 220V • เบอร์ 5 • ประกันคอมฯ 10 ปี"
+            "spec": "ไฟ 220V • เบอร์ 5 • ประกันคอมฯ 10 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 3004,
@@ -3609,7 +3805,9 @@
             "installPrice": 60500,
             "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
             "badge": "Mr.Slim Inverter 380V",
-            "spec": "เบอร์ 5 • รีโมทไร้สาย • ประกันคอมฯ 5 ปี"
+            "spec": "เบอร์ 5 • รีโมทไร้สาย • ประกันคอมฯ 5 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 4001,
@@ -3621,7 +3819,9 @@
             "installPrice": 21070,
             "img": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80",
             "badge": "High Static • สูง 275 มม.",
-            "spec": "ไฟ 220V • ปั๊มน้ำทิ้งในตัว • คอยล์กันสนิม"
+            "spec": "ไฟ 220V • ปั๊มน้ำทิ้งในตัว • คอยล์กันสนิม",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 4002,
@@ -3633,7 +3833,9 @@
             "installPrice": 31950,
             "img": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80",
             "badge": "Twin Rotary Inverter เบอร์ 5",
-            "spec": "สูง 275 มม. • ปั๊มน้ำทิ้ง 850 มม. • 220V"
+            "spec": "สูง 275 มม. • ปั๊มน้ำทิ้ง 850 มม. • 220V",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 4003,
@@ -3645,7 +3847,9 @@
             "installPrice": 47300,
             "img": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80",
             "badge": "งานอาคารสำนักงาน • เบอร์ 5",
-            "spec": "ESP 0.12-0.48 in.wg • ดูดกลับ 2 ทาง"
+            "spec": "ESP 0.12-0.48 in.wg • ดูดกลับ 2 ทาง",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 4004,
@@ -3657,7 +3861,9 @@
             "installPrice": 46100,
             "img": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80",
             "badge": "Mr.Slim ซ่อนฝ้าสูง 250 มม.",
-            "spec": "Fixed Speed • ESP 70 Pa • PCB กันไฟกระชาก 450V"
+            "spec": "Fixed Speed • ESP 70 Pa • PCB กันไฟกระชาก 450V",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 5001,
@@ -3669,7 +3875,9 @@
             "installPrice": 22900,
             "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
             "badge": "ติดตั้งได้ 2 แบบ • 3D Flow",
-            "spec": "PrimeGuard คอยล์ทองแดง • ไฟ 150-260V"
+            "spec": "PrimeGuard คอยล์ทองแดง • ไฟ 150-260V",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 5002,
@@ -3681,7 +3889,9 @@
             "installPrice": 23818,
             "img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
             "badge": "เบอร์ 5 • รีโมทไร้สาย",
-            "spec": "ซีรีส์ 13,000-48,000 BTU • ประกันคอมฯ 5 ปี"
+            "spec": "ซีรีส์ 13,000-48,000 BTU • ประกันคอมฯ 5 ปี",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 6001,
@@ -3693,7 +3903,9 @@
             "installPrice": 3999,
             "img": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
             "badge": "23 ตร.ม. • เงียบ 19 dB",
-            "spec": "ห้องไม่เกิน 23 ตร.ม. • HEPA กรอง 99.97%"
+            "spec": "ห้องไม่เกิน 23 ตร.ม. • HEPA กรอง 99.97%",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 6002,
@@ -3705,7 +3917,9 @@
             "installPrice": 8990,
             "img": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
             "badge": "41 ตร.ม. • เซนเซอร์ PM2.5",
-            "spec": "ห้องไม่เกิน 41 ตร.ม. • Active Plasma Ion"
+            "spec": "ห้องไม่เกิน 41 ตร.ม. • Active Plasma Ion",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 6003,
@@ -3717,7 +3931,9 @@
             "installPrice": 11290,
             "img": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
             "badge": "41 ตร.ม. • Streamer",
-            "spec": "ห้องไม่เกิน 41 ตร.ม. • TAFU-HEPA + Carbon"
+            "spec": "ห้องไม่เกิน 41 ตร.ม. • TAFU-HEPA + Carbon",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 6004,
@@ -3729,43 +3945,51 @@
             "installPrice": 19500,
             "img": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
             "badge": "60 ตร.ม. • CADR 508 CFM",
-            "spec": "ห้องไม่เกิน 60 ตร.ม. • Smart Search 5 ทิศทาง"
+            "spec": "ห้องไม่เกิน 60 ตร.ม. • Smart Search 5 ทิศทาง",
+            "group": "ac",
+            "unit": "เครื่อง"
         },
         {
             "id": 7001,
             "name": "คอมเพรสเซอร์โรตารี่ R32 แท้ (12,000-24,000 BTU)",
             "brand": "อะไหล่แท้",
-            "cat": "parts",
+            "cat": "parts_comp",
             "btu": 0,
             "unitPrice": 4800,
             "installPrice": 4800,
             "img": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80",
             "badge": "อะไหล่แท้ศูนย์",
-            "spec": "อะไหล่แท้สำหรับเครื่องปรับอากาศ R32"
+            "spec": "อะไหล่แท้สำหรับเครื่องปรับอากาศ R32",
+            "group": "parts",
+            "unit": "ชุด"
         },
         {
             "id": 7002,
             "name": "แผงบอร์ดคอยล์เย็น / คอยล์ร้อน Inverter แท้ทุกยี่ห้อ",
             "brand": "อะไหล่แท้",
-            "cat": "parts",
+            "cat": "parts_pcb",
             "btu": 0,
             "unitPrice": 2900,
             "installPrice": 2900,
             "img": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80",
             "badge": "พร้อมเปลี่ยนหน้างาน",
-            "spec": "อะไหล่แผงวงจร PCB Inverter แท้"
+            "spec": "อะไหล่แผงวงจร PCB Inverter แท้",
+            "group": "parts",
+            "unit": "ชุด"
         },
         {
             "id": 7003,
             "name": "ท่อทองแดงหนา + ฉนวน + น้ำยา R32 ยกถัง",
             "brand": "อะไหล่แท้",
-            "cat": "parts",
+            "cat": "parts_pipe",
             "btu": 0,
             "unitPrice": 2450,
             "installPrice": 2450,
             "img": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80",
             "badge": "เกรดงานโครงการ",
-            "spec": "ชุดอุปกรณ์ติดตั้งมาตรฐานงานโครงการ"
+            "spec": "ชุดอุปกรณ์ติดตั้งมาตรฐานงานโครงการ",
+            "group": "parts",
+            "unit": "ชุด"
         }
     ],
     "projects": [
@@ -4017,7 +4241,51 @@
         "lastBackupAt": "",
         "lastBackupFile": "",
         "lastFolderUrl": ""
-    }
+    },
+    "partsCategories": [
+        {
+            "id": "parts_comp",
+            "label": "คอมเพรสเซอร์"
+        },
+        {
+            "id": "parts_pcb",
+            "label": "แผงบอร์ด & อิเล็กทรอนิกส์"
+        },
+        {
+            "id": "parts_pipe",
+            "label": "ท่อทองแดง ฉนวน & น้ำยาแอร์"
+        },
+        {
+            "id": "parts_motor",
+            "label": "มอเตอร์ พัดลม & แคปรัน"
+        },
+        {
+            "id": "parts_acc",
+            "label": "รีโมท & อุปกรณ์ติดตั้ง"
+        }
+    ],
+    "otherCategories": [
+        {
+            "id": "other_gen",
+            "label": "สินค้าทั่วไป"
+        },
+        {
+            "id": "other_elec",
+            "label": "อุปกรณ์ไฟฟ้า & โซลาร์"
+        },
+        {
+            "id": "other_pump",
+            "label": "ปั๊มน้ำ & ประปา"
+        },
+        {
+            "id": "other_tool",
+            "label": "เครื่องมือช่าง"
+        },
+        {
+            "id": "other_home",
+            "label": "ของใช้ภายในบ้าน"
+        }
+    ]
 };
 
         function loadInitialState() {
@@ -4060,6 +4328,41 @@
             if (!merged.ratesNoteText) merged.ratesNoteText = defaultState.ratesNoteText;
             merged.payment = Object.assign({}, JSON.parse(JSON.stringify(defaultState.payment)), (parsed && parsed.payment) || {});
             merged.driveBackupConfig = Object.assign({}, JSON.parse(JSON.stringify(defaultState.driveBackupConfig)), (parsed && parsed.driveBackupConfig) || {});
+            // V.4.04 Non-destructive 3-group separation: เครื่องปรับอากาศ (ac) / อะไหล่แอร์ (parts) / สินค้าอื่นๆ (other)
+            if (!Array.isArray(merged.partsCategories) || merged.partsCategories.length === 0) {
+                merged.partsCategories = JSON.parse(JSON.stringify(defaultState.partsCategories));
+            }
+            if (!Array.isArray(merged.otherCategories) || merged.otherCategories.length === 0) {
+                merged.otherCategories = JSON.parse(JSON.stringify(defaultState.otherCategories));
+            }
+            if (!parsed || !parsed.migratedCatalogGroupsV404) {
+                merged.brands = (merged.brands || []).filter(b => String(b || '').trim() !== 'อะไหล่แท้');
+                if (merged.brands.length === 0) merged.brands = [...defaultState.brands];
+                merged.categories = (merged.categories || []).filter(c => c && c.id !== 'parts');
+                if (merged.categories.length === 0) merged.categories = JSON.parse(JSON.stringify(defaultState.categories));
+                merged.migratedCatalogGroupsV404 = true;
+            }
+            merged.products = (merged.products || []).map(p => {
+                const grp = (p.group === 'ac' || p.group === 'parts' || p.group === 'other')
+                    ? p.group
+                    : ((p.cat === 'parts' || p.brand === 'อะไหล่แท้') ? 'parts' : 'ac');
+                let catId = p.cat || '';
+                if (grp === 'parts' && (!catId || catId === 'parts')) {
+                    const nm = String(p.name || '');
+                    if (/คอมเพรสเซอร์/i.test(nm)) catId = 'parts_comp';
+                    else if (/แผงบอร์ด|บอร์ด|pcb/i.test(nm)) catId = 'parts_pcb';
+                    else if (/ท่อทองแดง|ฉนวน|น้ำยา/i.test(nm)) catId = 'parts_pipe';
+                    else if (/มอเตอร์|พัดลม|แคปรัน/i.test(nm)) catId = 'parts_motor';
+                    else catId = 'parts_acc';
+                } else if (grp === 'other' && !catId) {
+                    catId = (merged.otherCategories[0] && merged.otherCategories[0].id) || 'other_gen';
+                } else if (grp === 'ac') {
+                    catId = normalizeCategoryId(catId, merged.categories);
+                }
+                const unitLbl = (p.unit || '').trim() || (grp === 'ac' ? 'เครื่อง' : (grp === 'parts' ? 'ชุด' : 'ชิ้น'));
+                return { ...p, group: grp, cat: catId, unit: unitLbl };
+            });
+            merged.categories = (merged.categories || []).filter(c => c && c.id !== 'parts');
             if (!Array.isArray(merged.news)) {
                 merged.news = JSON.parse(JSON.stringify(defaultState.news));
             } else {
@@ -4090,7 +4393,8 @@
                 merged.brands = [...defaultState.brands];
             }
             (merged.products || []).forEach(p => {
-                if (p.brand && !merged.brands.includes(p.brand)) merged.brands.push(p.brand);
+                const isAc = (!p.group && p.cat !== 'parts' && p.brand !== 'อะไหล่แท้') || p.group === 'ac';
+                if (isAc && p.brand && p.brand !== 'อะไหล่แท้' && !merged.brands.includes(p.brand)) merged.brands.push(p.brand);
             });
             // V.1.10 Normalize gallery multi-photo arrays & descriptions
             const defaultGalMap = {};
@@ -4112,7 +4416,8 @@
                 merged.categories = JSON.parse(JSON.stringify(defaultState.categories));
             }
             (merged.products || []).forEach(p => {
-                if (p.cat) {
+                const isAc = (!p.group && p.cat !== 'parts' && p.brand !== 'อะไหล่แท้') || p.group === 'ac';
+                if (isAc && p.cat && p.cat !== 'parts') {
                     p.cat = normalizeCategoryId(p.cat, merged.categories);
                     if (!merged.categories.some(c => c.id === p.cat)) {
                         merged.categories.push({ id: p.cat, label: p.cat });
@@ -4161,6 +4466,8 @@
 
         let appState = loadInitialState();
         let priceMode = 'unit';
+        let activeCatalogGroup = 'ac';   // Frontend active group: 'ac' | 'parts' | 'other'
+        let activeAdminProdGroup = 'ac'; // Admin Tab 4 active group: 'ac' | 'parts' | 'other'
         let selectedCategory = 'all';
         let cart = [];
         let isAdminLoggedIn = false;
@@ -4523,7 +4830,7 @@
             else if (recNum <= 27000) sel.value = '24000';
             else if (recNum <= 33000) sel.value = '30000';
             else sel.value = '36000';
-            filterCategory('all');
+            switchCatalogGroup('ac', true);
             document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
         }
 
@@ -4686,17 +4993,21 @@
         }
 
         function renderProducts() {
-            const brand = document.getElementById('filter-brand').value;
-            const btu = document.getElementById('filter-btu').value;
-            const q = document.getElementById('filter-search').value.toLowerCase();
+            const brandEl = document.getElementById('filter-brand');
+            const btuEl = document.getElementById('filter-btu');
+            const searchEl = document.getElementById('filter-search');
+            const brand = (brandEl && !brandEl.classList.contains('hidden')) ? brandEl.value : 'all';
+            const btu = (activeCatalogGroup === 'ac' && btuEl) ? btuEl.value : 'all';
+            const q = ((searchEl && searchEl.value) || '').toLowerCase();
 
             const brandRankMap = getBrandRankMap();
-            const list = appState.products
+            const list = (appState.products || [])
                 .map((p, origIdx) => ({ p, origIdx }))
                 .filter(({ p }) => {
+                    if (getProductGroup(p) !== activeCatalogGroup) return false;
                     if (selectedCategory !== 'all' && normalizeCategoryId(p.cat) !== normalizeCategoryId(selectedCategory)) return false;
                     if (brand !== 'all' && p.brand !== brand) return false;
-                    if (btu !== 'all') {
+                    if (activeCatalogGroup === 'ac' && btu !== 'all') {
                         const b = parseInt(btu);
                         const pb = parseInt(p.btu) || 0;
                         if (b === 9000 && (pb < 7000 || pb > 11000)) return false;
@@ -4707,38 +5018,53 @@
                         else if (b === 30000 && (pb < 27501 || pb > 33500)) return false;
                         else if (b === 36000 && pb < 33501) return false;
                     }
-                    if (q && !p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q) && !(p.spec || '').toLowerCase().includes(q) && !(p.details || '').toLowerCase().includes(q)) return false;
+                    if (q && !(p.name || '').toLowerCase().includes(q) && !(p.brand || '').toLowerCase().includes(q) && !(p.spec || '').toLowerCase().includes(q) && !(p.details || '').toLowerCase().includes(q)) return false;
                     return true;
                 })
                 .sort((a, b) => {
-                    const ra = getBrandRank(a.p.brand, brandRankMap);
-                    const rb = getBrandRank(b.p.brand, brandRankMap);
-                    if (ra !== rb) return ra - rb;
+                    if (activeCatalogGroup === 'ac') {
+                        const ra = getBrandRank(a.p.brand, brandRankMap);
+                        const rb = getBrandRank(b.p.brand, brandRankMap);
+                        if (ra !== rb) return ra - rb;
+                    }
                     return a.origIdx - b.origIdx;
                 })
                 .map(x => x.p);
 
             const grid = document.getElementById('products-grid');
-            if (selectedCategory === 'vrv' && list.length === 0) {
+            if (!grid) return;
+
+            if (activeCatalogGroup === 'ac' && selectedCategory === 'vrv' && list.length === 0) {
                 grid.innerHTML = buildVrvShowcaseCardHtml(brand);
                 return;
             }
 
             const cardsHtml = list.map(p => {
-                const price = p.unitPrice;
-                const modeLabel = p.cat === 'parts' ? 'ราคาต่อชุด/ชิ้น' : 'ราคาเฉพาะเครื่อง';
+                const grp = getProductGroup(p);
+                const price = Number(p.unitPrice) || 0;
+                const unitLbl = (p.unit || '').trim() || (grp === 'ac' ? 'เครื่อง' : (grp === 'parts' ? 'ชุด' : 'ชิ้น'));
+                const modeLabel = grp === 'ac' ? 'ราคาเฉพาะเครื่อง' : `ราคาต่อ${unitLbl}`;
+                const ctaLabel = grp === 'other' ? '+ สั่งซื้อ / สอบถาม' : '+ ใส่ใบเสนอราคา';
+                const catLabel = getCategoryLabel(p.cat, grp);
+                const topMeta = (grp === 'ac' && p.btu > 0)
+                    ? `${p.btu.toLocaleString()} BTU • ${escapeHtml(catLabel)}`
+                    : escapeHtml(catLabel);
+                const brandTagHtml = (p.brand && String(p.brand).trim())
+                    ? `<span class="absolute top-3 left-3 z-10 text-[10px] font-bold ${grp === 'other' ? 'bg-amber-900/90 text-amber-100' : 'bg-yuyen-dark/90 text-white'} px-2.5 py-1 rounded-full shadow-xs">${escapeHtml(p.brand)}</span>`
+                    : '';
+
                 return `
                 <div class="card-luxury rounded-3xl overflow-hidden transition-all flex flex-col justify-between group">
                     <div onclick="openProductDetailModal(${p.id})" class="cursor-pointer">
                         <div class="product-img-stage h-52 border-b border-emerald-100/60 flex items-center justify-center">
                             <img src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614631446501-abcf76949eca?auto=format&fit=crop&w=700&q=80';" class="w-full h-full ${isProductCutoutImg(p.img) ? 'img-smooth-cutout' : 'img-smooth-scene'} group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 left-3 z-10 text-[10px] font-bold bg-yuyen-dark/90 text-white px-2.5 py-1 rounded-full shadow-xs">${escapeHtml(p.brand)}</span>
+                            ${brandTagHtml}
                             ${p.badge ? `<span class="absolute bottom-2.5 right-2.5 z-10 text-[10px] font-bold bg-yuyen-lime text-yuyen-dark px-2.5 py-0.5 rounded-full shadow-xs">${escapeHtml(p.badge)}</span>` : ''}
                         </div>
                         <div class="p-4 space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
-                                <div class="text-[11px] font-semibold text-yuyen-emerald truncate">${p.btu > 0 ? p.btu.toLocaleString() + ' BTU • ' + escapeHtml(getCategoryLabel(p.cat)) : escapeHtml(getCategoryLabel(p.cat))}</div>
-                                <span class="text-[10px] font-bold text-slate-400 group-hover:text-yuyen-emerald transition-colors shrink-0">ดูสเปก ›</span>
+                                <div class="text-[11px] font-semibold text-yuyen-emerald truncate">${topMeta}</div>
+                                <span class="text-[10px] font-bold text-slate-400 group-hover:text-yuyen-emerald transition-colors shrink-0">ดูรายละเอียด ›</span>
                             </div>
                             <h3 class="font-bold text-sm text-yuyen-dark group-hover:text-yuyen-emerald transition-colors line-clamp-2 min-h-[40px]">${escapeHtml(p.name)}</h3>
                             ${p.spec ? `<p class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(p.spec)}</p>` : ''}
@@ -4746,23 +5072,41 @@
                     </div>
                     <div class="px-4 pb-4 pt-2 border-t border-emerald-100 flex items-end justify-between gap-2">
                         <div>
-                            <div class="text-[10px] text-slate-500">${modeLabel}</div>
-                            <div class="text-lg font-extrabold text-yuyen-emerald">${price.toLocaleString()} ฿</div>
+                            <div class="text-[10px] text-slate-500">${escapeHtml(modeLabel)}</div>
+                            <div class="text-lg font-extrabold text-yuyen-emerald">${price > 0 ? price.toLocaleString() + ' ฿' : 'สอบถามราคา'}</div>
                         </div>
                         <button onclick="addProductToCart(${p.id})" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-bold transition-colors whitespace-nowrap">
-                            + ใส่ใบเสนอราคา
+                            ${ctaLabel}
                         </button>
                     </div>
                 </div>`;
             }).join('');
 
-            const showCompactVrv = (selectedCategory === 'all' && brand === 'all' && btu === 'all' && !q)
-                || (selectedCategory === 'vrv' && list.length > 0);
+            const showCompactVrv = (activeCatalogGroup === 'ac' && selectedCategory === 'all' && brand === 'all' && btu === 'all' && !q)
+                || (activeCatalogGroup === 'ac' && selectedCategory === 'vrv' && list.length > 0);
+
             if (cardsHtml) {
                 grid.innerHTML = cardsHtml + (showCompactVrv ? buildVrvCompactStripHtml() : '');
+            } else if (activeCatalogGroup === 'other' && !q && selectedCategory === 'all') {
+                const { phone, telHref } = getVrvContactMeta();
+                grid.innerHTML = `
+                <div class="col-span-full card-luxury rounded-3xl p-8 sm:p-10 text-center space-y-4 border border-amber-200/90 bg-gradient-to-br from-white via-[#F8FDFA] to-amber-50/40">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 mx-auto flex items-center justify-center shadow-xs">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </div>
+                    <div class="space-y-1.5 max-w-xl mx-auto">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-yuyen-dark">หมวดสินค้าอื่นๆ กำลังทยอยอัปเดตรายการ</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">หากคุณกำลังมองหาอุปกรณ์งานระบบ ปั๊มน้ำ อุปกรณ์ไฟฟ้า หรือสินค้าพิเศษอื่นๆ สามารถสอบถามทีมงานโดยตรงได้เลยครับ</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                        <button type="button" onclick="openLineModal()" class="px-5 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05B04B] text-white text-xs sm:text-sm font-extrabold shadow-xs">สอบถามสินค้าผ่าน LINE</button>
+                        <a href="${telHref}" class="px-5 py-2.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs sm:text-sm font-bold shadow-xs">โทร ${escapeHtml(phone)}</a>
+                    </div>
+                </div>`;
             } else {
                 grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-sm">ไม่พบสินค้าที่ตรงกับเงื่อนไขการค้นหา</div>`;
             }
+            updateCatalogGroupCountsUI();
         }
 
         let activeGalleryItem = null;
@@ -4904,9 +5248,10 @@
         function addProductToCart(id) {
             const p = appState.products.find(x => x.id === id);
             if (!p) return;
-            const price = p.unitPrice;
-            const label = p.cat === 'parts' ? p.name : `${p.name} (เฉพาะเครื่อง)`;
-            const unit = p.cat === 'parts' ? 'ชุด/ชิ้น' : 'เครื่อง';
+            const grp = getProductGroup(p);
+            const price = Number(p.unitPrice) || 0;
+            const label = grp === 'ac' ? `${p.name} (เฉพาะเครื่อง)` : p.name;
+            const unit = (p.unit || '').trim() || (grp === 'ac' ? 'เครื่อง' : (grp === 'parts' ? 'ชุด' : 'ชิ้น'));
             addServiceToCart(label, price, 1, unit);
         }
 
@@ -5145,7 +5490,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V4_03',
+                            source: 'YuyenEngineeringWeb_V4_04',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -6037,8 +6382,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.03',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.03',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.04',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.04',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -6061,7 +6406,7 @@
                 || getAdminSecretKey()).trim();
             const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.03)
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.04)
 // 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
 // 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
 //    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
@@ -6722,7 +7067,7 @@ function doGet(e) {
             if (tab === 'content' || tab === 'brand') populateContentEditorForm();
             if (tab === 'promo') populatePromoEditorForm();
             returnAllCmsFormsToSlots();
-            if (tab === 'products') switchProductSubTab('manage');
+            if (tab === 'products') { switchAdminProductGroup(activeAdminProdGroup); switchProductSubTab('manage'); }
             else mountProductFormTo('addSlot');
             if (tab === 'rates_news') switchRatesNewsSubTab('rates');
             if (tab === 'projects') switchGallerySubTab('manage');
@@ -7029,6 +7374,8 @@ function doGet(e) {
                 if (panel && !panel.classList.contains('hidden')) renderExistingProductImagePicker();
                 return;
             }
+            const formGrp = (document.getElementById('new-prod-group') && document.getElementById('new-prod-group').value) || 'ac';
+            if (formGrp !== 'ac') return;
             const nameVal = (document.getElementById('new-prod-name') ? document.getElementById('new-prod-name').value : '').trim();
             const brandVal = (document.getElementById('new-prod-brand') ? document.getElementById('new-prod-brand').value : '').trim();
             const specVal = (document.getElementById('new-prod-spec') ? document.getElementById('new-prod-spec').value : '').trim();
@@ -7044,7 +7391,7 @@ function doGet(e) {
         function quickChangeProductCategory(id, newCatId) {
             const prod = (appState.products || []).find(p => p.id === id);
             if (!prod || !newCatId) return;
-            prod.cat = normalizeCategoryId(newCatId);
+            prod.cat = getProductGroup(prod) === 'ac' ? normalizeCategoryId(newCatId) : newCatId;
             saveState();
             renderProducts();
             renderAdminLists();
@@ -7054,12 +7401,13 @@ function doGet(e) {
             const list = appState.products || [];
             let fixedList = [];
             list.forEach(p => {
+                if (getProductGroup(p) !== 'ac') return;
                 const normCur = normalizeCategoryId(p.cat);
                 if (p.cat !== normCur) {
                     p.cat = normCur;
                 }
                 const expected = inferExpectedCategoryForProduct(p);
-                if (expected && expected !== p.cat) {
+                if (expected && expected !== 'parts' && expected !== p.cat) {
                     const oldLbl = getCategoryLabel(p.cat);
                     const newLbl = getCategoryLabel(expected);
                     p.cat = expected;
@@ -7085,48 +7433,252 @@ function doGet(e) {
             return fixedList.length;
         }
 
-                function getCategoryLabel(catId) {
-            const cats = appState.categories || defaultState.categories;
-            const found = cats.find(c => c.id === catId);
-            return found ? found.label : catId;
+                /* ==================== 3-GROUP CATALOG ENGINE: AC / PARTS / OTHER (V.4.04) ==================== */
+        function getProductGroup(p) {
+            if (!p) return 'ac';
+            if (p.group === 'ac' || p.group === 'parts' || p.group === 'other') return p.group;
+            if (p.cat === 'parts' || String(p.brand || '').trim() === 'อะไหล่แท้') return 'parts';
+            return 'ac';
+        }
+
+        function getGroupDisplayLabel(grp) {
+            if (grp === 'parts') return 'อะไหล่แอร์';
+            if (grp === 'other') return 'สินค้าอื่นๆ';
+            return 'เครื่องปรับอากาศ';
+        }
+
+        function getCategoriesForGroup(grp) {
+            if (grp === 'parts') {
+                return (appState && Array.isArray(appState.partsCategories) && appState.partsCategories.length > 0)
+                    ? appState.partsCategories : defaultState.partsCategories;
+            }
+            if (grp === 'other') {
+                return (appState && Array.isArray(appState.otherCategories) && appState.otherCategories.length > 0)
+                    ? appState.otherCategories : defaultState.otherCategories;
+            }
+            return (appState && Array.isArray(appState.categories) && appState.categories.length > 0)
+                ? appState.categories.filter(c => c && c.id !== 'parts')
+                : defaultState.categories;
+        }
+
+        function getBrandsForGroup(grp) {
+            if (grp === 'ac') {
+                return (appState && Array.isArray(appState.brands) && appState.brands.length > 0)
+                    ? appState.brands.filter(b => b !== 'อะไหล่แท้')
+                    : defaultState.brands;
+            }
+            const used = [];
+            const seen = new Set();
+            (appState.products || []).forEach(p => {
+                if (getProductGroup(p) !== grp) return;
+                const b = String(p.brand || '').trim();
+                if (b && !seen.has(b)) { seen.add(b); used.push(b); }
+            });
+            return used;
+        }
+
+        function toggleHeaderProductsDropdown(e) {
+            if (e) e.stopPropagation();
+            const wrap = document.getElementById('nav-products-dropdown-wrap');
+            if (!wrap) return;
+            wrap.classList.toggle('open');
+        }
+
+        function closeHeaderProductsDropdown() {
+            const wrap = document.getElementById('nav-products-dropdown-wrap');
+            if (wrap) wrap.classList.remove('open');
+        }
+
+        function navigateToCatalogGroup(grp) {
+            closeHeaderProductsDropdown();
+            const navBtn = document.getElementById('nav-products-btn');
+            if (navBtn) setActiveNav(navBtn);
+            switchCatalogGroup(grp || 'ac');
+            const sec = document.getElementById('products');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateCatalogGroupCountsUI() {
+            const prods = appState.products || [];
+            const cnt = { ac: 0, parts: 0, other: 0 };
+            prods.forEach(p => { cnt[getProductGroup(p)]++; });
+            ['ac', 'parts', 'other'].forEach(g => {
+                setText('nav-dd-cnt-' + g, cnt[g]);
+                setText('front-group-cnt-' + g, cnt[g]);
+                setText('adm-group-cnt-' + g, cnt[g]);
+            });
+        }
+
+        function switchCatalogGroup(grp, preserveBtu = false) {
+            activeCatalogGroup = (grp === 'parts' || grp === 'other') ? grp : 'ac';
+            selectedCategory = 'all';
+
+            ['ac', 'parts', 'other'].forEach(g => {
+                const btn = document.getElementById('front-group-btn-' + g);
+                const badge = document.getElementById('front-group-cnt-' + g);
+                const active = (g === activeCatalogGroup);
+                if (btn) {
+                    btn.className = active
+                        ? 'px-5 py-2.5 rounded-2xl bg-yuyen-dark text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-md transition-all'
+                        : 'px-5 py-2.5 rounded-2xl bg-white hover:bg-emerald-50 text-yuyen-dark border border-emerald-200 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-xs transition-all';
+                }
+                if (badge) {
+                    badge.className = active
+                        ? 'px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-extrabold'
+                        : (g === 'other' ? 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold' : 'px-2 py-0.5 rounded-full bg-emerald-100 text-yuyen-dark text-[11px] font-extrabold');
+                }
+            });
+
+            const wVal = (appState.trustStats && appState.trustStats[2] && appState.trustStats[2].val) || '1 ปี';
+            const subEl = document.getElementById('catalog-section-subtitle');
+            const btuSel = document.getElementById('filter-btu');
+            const brandSel = document.getElementById('filter-brand');
+            const searchInp = document.getElementById('filter-search');
+
+            if (activeCatalogGroup === 'ac') {
+                setText('catalog-section-badge', 'จำหน่ายเครื่องปรับอากาศทุกยี่ห้อ');
+                setText('catalog-section-title', 'แคตตาล็อกเครื่องปรับอากาศ');
+                if (subEl) subEl.innerHTML = `แสดง <strong class="text-yuyen-dark">ราคาเฉพาะเครื่อง</strong> (ส่วนค่าบริการติดตั้ง ประเมินราคาตามสภาพหน้างานจริง — รับประกันงานติดตั้ง <span id="catalog-warranty-text" class="font-bold text-yuyen-dark">${escapeHtml(wVal)}</span>)`;
+                setText('catalog-section-pill', 'ราคาเฉพาะเครื่อง • งานติดตั้งประเมินหน้างานจริง');
+                if (btuSel) {
+                    btuSel.classList.remove('hidden');
+                    if (!preserveBtu) btuSel.value = 'all';
+                }
+                if (searchInp) searchInp.placeholder = 'ค้นหารุ่นแอร์ / สเปก...';
+            } else if (activeCatalogGroup === 'parts') {
+                setText('catalog-section-badge', 'อะไหล่แอร์แท้ศูนย์ & อุปกรณ์ติดตั้ง');
+                setText('catalog-section-title', 'อะไหล่เครื่องปรับอากาศและอุปกรณ์งานระบบ');
+                if (subEl) subEl.innerHTML = `จำหน่าย <strong class="text-yuyen-dark">อะไหล่แอร์แท้ทุกยี่ห้อ</strong> คอมเพรสเซอร์ แผงบอร์ด ท่อทองแดง น้ำยาแอร์ พร้อมบริการเปลี่ยนหน้างานโดยทีมช่างบริษัท`;
+                setText('catalog-section-pill', 'อะไหล่แท้ศูนย์ • ตรวจเช็กรุ่นตรงสเปกก่อนสั่งซื้อ');
+                if (btuSel) { btuSel.value = 'all'; btuSel.classList.add('hidden'); }
+                if (searchInp) searchInp.placeholder = 'ค้นหาอะไหล่แอร์ / รหัส...';
+            } else {
+                setText('catalog-section-badge', 'สินค้าอื่นๆ & รายการเพิ่มเติม');
+                setText('catalog-section-title', 'สินค้าอื่นๆ ที่จำหน่ายโดยบริษัท');
+                if (subEl) subEl.innerHTML = `รวม <strong class="text-yuyen-dark">สินค้าคุณภาพและอุปกรณ์เพิ่มเติมอื่นๆ</strong> นอกเหนือจากเครื่องปรับอากาศ สั่งซื้อหรือสอบถามเพิ่มเติมได้ทันที`;
+                setText('catalog-section-pill', 'สั่งซื้อ / สอบถามได้ทันที • ออกใบกำกับภาษีได้');
+                if (btuSel) { btuSel.value = 'all'; btuSel.classList.add('hidden'); }
+                if (searchInp) searchInp.placeholder = 'ค้นหาสินค้าอื่นๆ...';
+            }
+
+            if (brandSel) brandSel.value = 'all';
+            if (searchInp && !preserveBtu) searchInp.value = '';
+
+            renderBrandSelects();
+            renderCategorySelects();
+            renderProducts();
+        }
+
+        function getCategoryLabel(catId, groupHint) {
+            if (groupHint) {
+                const hit = getCategoriesForGroup(groupHint).find(c => c.id === catId);
+                if (hit) return hit.label;
+            }
+            const allCats = [
+                ...getCategoriesForGroup('ac'),
+                ...getCategoriesForGroup('parts'),
+                ...getCategoriesForGroup('other')
+            ];
+            const found = allCats.find(c => c.id === catId);
+            if (found) return found.label;
+            if (catId === 'parts') return 'อะไหล่แอร์ & อุปกรณ์';
+            return catId || '-';
         }
 
         function renderCategorySelects() {
-            const cats = appState.categories || defaultState.categories;
-            // 1. Frontend catalog filter pills
+            const frontCats = getCategoriesForGroup(activeCatalogGroup);
             const pillWrap = document.getElementById('cat-filter-wrap');
             if (pillWrap) {
-                if (selectedCategory !== 'all' && !cats.some(c => c.id === selectedCategory)) {
+                if (selectedCategory !== 'all' && !frontCats.some(c => c.id === selectedCategory)) {
                     selectedCategory = 'all';
                 }
                 const allBtn = `<button type="button" onclick="filterCategory('all')" data-cat="all" class="cat-btn px-4 py-1.5 rounded-full text-xs ${selectedCategory === 'all' ? 'font-bold bg-yuyen-emerald text-white' : 'font-semibold bg-emerald-50 text-yuyen-dark hover:bg-emerald-100'} whitespace-nowrap">ทั้งหมด</button>`;
-                const catBtns = cats.map(c => {
+                const catBtns = frontCats.map(c => {
                     const safeId = c.id.replace(/'/g, "\\'");
                     const active = selectedCategory === c.id;
                     return `<button type="button" onclick="filterCategory('${safeId}')" data-cat="${escapeHtml(c.id)}" class="cat-btn px-4 py-1.5 rounded-full text-xs ${active ? 'font-bold bg-yuyen-emerald text-white' : 'font-semibold bg-emerald-50 text-yuyen-dark hover:bg-emerald-100'} whitespace-nowrap">${escapeHtml(c.label)}</button>`;
                 }).join('');
                 pillWrap.innerHTML = allBtn + catBtns;
             }
-            // 2. Admin Tab 4 product category select
+
+            const formGrp = (document.getElementById('new-prod-group') && document.getElementById('new-prod-group').value) || activeAdminProdGroup || 'ac';
+            const formCats = getCategoriesForGroup(formGrp);
             const adminCatSel = document.getElementById('new-prod-cat');
             if (adminCatSel) {
                 const curVal = adminCatSel.value;
-                adminCatSel.innerHTML = cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('');
-                if (curVal && cats.some(c => c.id === curVal)) adminCatSel.value = curVal;
+                adminCatSel.innerHTML = formCats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('');
+                if (curVal && formCats.some(c => c.id === curVal)) adminCatSel.value = curVal;
             }
-            // 3. Admin Tab 4 category chips (with ◀ ▶ custom ordering V.2.04)
-            const chipsEl = document.getElementById('admin-cats-list');
-            if (chipsEl) {
-                chipsEl.innerHTML = cats.map((c, idx) => `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-yuyen-dark">
-                        <span class="w-4 h-4 rounded-full bg-yuyen-emerald/15 text-yuyen-emerald text-[10px] font-extrabold flex items-center justify-center">${idx + 1}</span>
+
+            const renderTaxoChips = (elId, list, moveFn, delFn, isOther = false) => {
+                const el = document.getElementById(elId);
+                if (!el) return;
+                el.innerHTML = list.map((c, idx) => `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${isOther ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'} border text-xs font-semibold text-yuyen-dark">
+                        <span class="w-4 h-4 rounded-full ${isOther ? 'bg-amber-200/80 text-amber-950' : 'bg-yuyen-emerald/15 text-yuyen-emerald'} text-[10px] font-extrabold flex items-center justify-center">${idx + 1}</span>
                         <span class="px-0.5">${escapeHtml(c.label)}</span>
-                        <button type="button" onclick="moveCustomCategory(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-4 h-4 rounded-full bg-white hover:bg-emerald-200 disabled:opacity-30 text-yuyen-dark text-[9px] font-extrabold flex items-center justify-center border border-emerald-200" title="เลื่อนไปก่อนหน้า">◀</button>
-                        <button type="button" onclick="moveCustomCategory(${idx}, 1)" ${idx === cats.length - 1 ? 'disabled' : ''} class="w-4 h-4 rounded-full bg-white hover:bg-emerald-200 disabled:opacity-30 text-yuyen-dark text-[9px] font-extrabold flex items-center justify-center border border-emerald-200" title="เลื่อนไปด้านหลัง">▶</button>
-                        <button type="button" onclick="deleteCustomCategory(${idx})" class="w-4 h-4 rounded-full bg-emerald-200/70 hover:bg-amber-200 text-yuyen-dark text-[10px] font-bold flex items-center justify-center" title="ลบชนิดแอร์นี้">×</button>
+                        <button type="button" onclick="${moveFn}(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-4 h-4 rounded-full bg-white hover:bg-emerald-200 disabled:opacity-30 text-yuyen-dark text-[9px] font-extrabold flex items-center justify-center border border-emerald-200" title="เลื่อนไปก่อนหน้า">◀</button>
+                        <button type="button" onclick="${moveFn}(${idx}, 1)" ${idx === list.length - 1 ? 'disabled' : ''} class="w-4 h-4 rounded-full bg-white hover:bg-emerald-200 disabled:opacity-30 text-yuyen-dark text-[9px] font-extrabold flex items-center justify-center border border-emerald-200" title="เลื่อนไปด้านหลัง">▶</button>
+                        <button type="button" onclick="${delFn}(${idx})" class="w-4 h-4 rounded-full bg-emerald-200/70 hover:bg-amber-200 text-yuyen-dark text-[10px] font-bold flex items-center justify-center" title="ลบหมวดหมู่นี้">×</button>
                     </span>
                 `).join('');
+            };
+
+            renderTaxoChips('admin-cats-list', getCategoriesForGroup('ac'), 'moveCustomCategory', 'deleteCustomCategory', false);
+            renderTaxoChips('admin-parts-cats-list', getCategoriesForGroup('parts'), 'movePartsCategory', 'deletePartsCategory', false);
+            renderTaxoChips('admin-other-cats-list', getCategoriesForGroup('other'), 'moveOtherCategory', 'deleteOtherCategory', true);
+            updateCatalogGroupCountsUI();
+        }
+
+        function addGroupCategory(grp) {
+            const inputId = grp === 'parts' ? 'new-parts-cat-input' : 'new-other-cat-input';
+            const stateKey = grp === 'parts' ? 'partsCategories' : 'otherCategories';
+            const prefix = grp === 'parts' ? 'parts_' : 'other_';
+            const input = document.getElementById(inputId);
+            const label = (input && input.value || '').trim();
+            if (!label) return alert('กรุณาพิมพ์ชื่อหมวดหมู่ที่ต้องการเพิ่มครับ');
+            if (!Array.isArray(appState[stateKey])) appState[stateKey] = JSON.parse(JSON.stringify(defaultState[stateKey]));
+            if (appState[stateKey].some(c => c.label.toLowerCase() === label.toLowerCase())) {
+                return alert('มีหมวดหมู่นี้อยู่ในระบบแล้วครับ');
             }
+            const newId = prefix + Date.now();
+            appState[stateKey].push({ id: newId, label });
+            input.value = '';
+            saveState();
+            renderAdminLists();
+            alert(`เพิ่มหมวดหมู่ "${label}" ในหัวข้อ ${getGroupDisplayLabel(grp)} เรียบร้อยแล้วครับ`);
+        }
+
+        function movePartsCategory(idx, dir) {
+            const list = appState.partsCategories || [];
+            const t = idx + dir;
+            if (t < 0 || t >= list.length) return;
+            [list[idx], list[t]] = [list[t], list[idx]];
+            saveState();
+        }
+
+        function deletePartsCategory(idx) {
+            const list = appState.partsCategories || [];
+            if (list.length <= 1) return alert('ต้องมีหมวดหมู่อะไหล่แอร์อย่างน้อย 1 รายการครับ');
+            if (!confirm(`ต้องการลบหมวดหมู่อะไหล่ "${list[idx].label}" หรือไม่?`)) return;
+            list.splice(idx, 1);
+            saveState();
+        }
+
+        function moveOtherCategory(idx, dir) {
+            const list = appState.otherCategories || [];
+            const t = idx + dir;
+            if (t < 0 || t >= list.length) return;
+            [list[idx], list[t]] = [list[t], list[idx]];
+            saveState();
+        }
+
+        function deleteOtherCategory(idx) {
+            const list = appState.otherCategories || [];
+            if (list.length <= 1) return alert('ต้องมีหมวดหมู่สินค้าอื่นๆ อย่างน้อย 1 รายการครับ');
+            if (!confirm(`ต้องการลบหมวดหมู่สินค้าอื่นๆ "${list[idx].label}" หรือไม่?`)) return;
+            list.splice(idx, 1);
+            saveState();
         }
 
         function moveCustomCategory(idx, dir) {
@@ -7184,13 +7736,20 @@ function doGet(e) {
         }
 
         function renderBrandSelects() {
-            const brands = appState.brands || defaultState.brands;
+            const brands = getBrandsForGroup('ac');
+            const frontBrands = getBrandsForGroup(activeCatalogGroup);
             const filterSel = document.getElementById('filter-brand');
             if (filterSel) {
                 const curFilter = filterSel.value || 'all';
-                filterSel.innerHTML = '<option value="all">ทุกยี่ห้อ (All Brands)</option>' +
-                    brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b === 'อะไหล่แท้' ? 'อะไหล่แท้ & อุปกรณ์ติดตั้ง' : b)}</option>`).join('');
-                if (curFilter === 'all' || brands.includes(curFilter)) filterSel.value = curFilter;
+                if (activeCatalogGroup !== 'ac' && frontBrands.length <= 1) {
+                    filterSel.value = 'all';
+                    filterSel.classList.add('hidden');
+                } else {
+                    filterSel.classList.remove('hidden');
+                    filterSel.innerHTML = '<option value="all">ทุกยี่ห้อ (All Brands)</option>' +
+                        frontBrands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+                    if (curFilter === 'all' || frontBrands.includes(curFilter)) filterSel.value = curFilter;
+                }
             }
             const adminSel = document.getElementById('new-prod-brand');
             if (adminSel) {
@@ -7322,47 +7881,52 @@ function doGet(e) {
             const fBrand = (document.getElementById('admin-prod-filter-brand') && document.getElementById('admin-prod-filter-brand').value) || 'all';
             const fCat = (document.getElementById('admin-prod-filter-cat') && document.getElementById('admin-prod-filter-cat').value) || 'all';
             const fQ = ((document.getElementById('admin-prod-filter-q') && document.getElementById('admin-prod-filter-q').value) || '').trim().toLowerCase();
+            const groupProds = (appState.products || []).filter(p => getProductGroup(p) === activeAdminProdGroup);
             const sortedAdminProducts = (appState.products || [])
-                .map((p, origIdx) => ({ p, origIdx, rank: getBrandRank(p.brand, adminBrandRankMap) }))
+                .map((p, origIdx) => ({ p, origIdx, rank: activeAdminProdGroup === 'ac' ? getBrandRank(p.brand, adminBrandRankMap) : 0 }))
                 .filter(({ p }) => {
+                    if (getProductGroup(p) !== activeAdminProdGroup) return false;
                     if (fBrand !== 'all' && p.brand !== fBrand) return false;
-                    if (fCat !== 'all' && normalizeCategoryId(p.cat) !== normalizeCategoryId(fCat)) return false;
+                    if (fCat !== 'all' && p.cat !== fCat) return false;
                     if (fQ && !(p.name || '').toLowerCase().includes(fQ) && !(p.brand || '').toLowerCase().includes(fQ) && !(p.spec || '').toLowerCase().includes(fQ) && !String(p.btu || '').includes(fQ)) return false;
                     return true;
                 })
                 .sort((a, b) => (a.rank !== b.rank ? a.rank - b.rank : a.origIdx - b.origIdx));
-            const totalAllProds = (appState.products || []).length;
+            const totalInGroup = groupProds.length;
             const countPill = document.getElementById('admin-prod-count-pill');
             if (countPill) {
-                countPill.textContent = sortedAdminProducts.length === totalAllProds
-                    ? `ทั้งหมด ${totalAllProds} รายการ`
-                    : `แสดง ${sortedAdminProducts.length} / ${totalAllProds} รายการ`;
+                countPill.textContent = sortedAdminProducts.length === totalInGroup
+                    ? `${getGroupDisplayLabel(activeAdminProdGroup)} ${totalInGroup} รายการ`
+                    : `แสดง ${sortedAdminProducts.length} / ${totalInGroup} รายการ`;
             }
             const subProdBadge = document.getElementById('subtab-prod-total-badge');
-            if (subProdBadge) subProdBadge.textContent = totalAllProds;
+            if (subProdBadge) subProdBadge.textContent = totalInGroup;
             const subTaxoBadge = document.getElementById('subtab-taxo-badge');
             if (subTaxoBadge) {
-                const bLen = (appState.brands || defaultState.brands).length;
-                const cLen = (appState.categories || defaultState.categories).length;
-                subTaxoBadge.textContent = `${bLen} ยี่ห้อ • ${cLen} ชนิด`;
+                const totalCats = getCategoriesForGroup('ac').length + getCategoriesForGroup('parts').length + getCategoriesForGroup('other').length;
+                subTaxoBadge.textContent = `${getBrandsForGroup('ac').length} ยี่ห้อ • ${totalCats} หมวด`;
             }
+            updateCatalogGroupCountsUI();
 
             const brandPositionCounters = {};
             const brandTotalCounts = {};
             (appState.products || []).forEach(prod => {
-                const bk = String(prod.brand || '').trim().toLowerCase();
+                if (getProductGroup(prod) !== activeAdminProdGroup) return;
+                const bk = activeAdminProdGroup === 'ac' ? String(prod.brand || '').trim().toLowerCase() : '__all__';
                 brandTotalCounts[bk] = (brandTotalCounts[bk] || 0) + 1;
             });
+            const rowCatsList = getCategoriesForGroup(activeAdminProdGroup);
 
             document.getElementById('admin-products-list').innerHTML = sortedAdminProducts.map(({ p, rank }) => {
-                const rankLabel = rank < 9999 ? `#${rank + 1}` : '#-';
-                const bk = String(p.brand || '').trim().toLowerCase();
+                const grp = getProductGroup(p);
+                const rankLabel = grp === 'ac' ? (rank < 9999 ? `#${rank + 1}` : '#-') : getGroupDisplayLabel(grp);
+                const bk = grp === 'ac' ? String(p.brand || '').trim().toLowerCase() : '__all__';
                 brandPositionCounters[bk] = (brandPositionCounters[bk] || 0) + 1;
                 const posInBrand = brandPositionCounters[bk];
                 const totalInBrand = brandTotalCounts[bk] || 1;
-                const sug = inferExpectedCategoryForProduct(p);
+                const sug = grp === 'ac' ? inferExpectedCategoryForProduct(p) : null;
                 const mismatchHtml = (sug && sug !== normalizeCategoryId(p.cat))
-                    ? `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[10px] font-extrabold text-amber-950"><span>⚠ น่าจะเป็น "${escapeHtml(getCategoryLabel(sug))}"</span><button type="button" onclick="quickChangeProductCategory(${p.id}, '${escapeHtml(sug).replace(/'/g, "\\'")}')" class="underline text-yuyen-dark hover:text-yuyen-emerald">ย้ายทันที</button></div>`
+                    ? `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-[10px] font-extrabold text-amber-950"><span>⚠ น่าจะเป็น "${escapeHtml(getCategoryLabel(sug, 'ac'))}"</span><button type="button" onclick="quickChangeProductCategory(${p.id}, '${escapeHtml(sug).replace(/'/g, "\\'")}')" class="underline text-yuyen-dark hover:text-yuyen-emerald">ย้ายทันที</button></div>`
                     : '';
 
                 return `
@@ -7404,7 +7968,7 @@ function doGet(e) {
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" onclick="jumpProductOrderInBrand(${p.id}, 1)" ${posInBrand === 1 ? 'disabled' : ''} class="px-2 h-7 rounded-lg bg-emerald-50 hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark text-[11px] font-extrabold" title="ย้ายขึ้นตำแหน่งแรกสุดของแบรนด์นี้">⤒ บนสุด</button>
                             <select onmousedown="event.stopPropagation()" onchange="quickChangeProductCategory(${p.id}, this.value)" class="rounded-lg border border-emerald-200 bg-[#F7FCF9] px-2 py-1 text-[11px] font-bold text-yuyen-dark" title="เปลี่ยนชนิดแอร์ของรุ่นนี้ได้ทันที">
-                                ${(appState.categories || defaultState.categories).map(c => `<option value="${escapeHtml(c.id)}" ${normalizeCategoryId(p.cat) === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
+                                ${rowCatsList.map(c => `<option value="${escapeHtml(c.id)}" ${p.cat === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('')}
                             </select>
                             <label class="flex items-center gap-1 text-[11px] text-slate-600 ml-1">ราคาเฉพาะเครื่อง:
                                 <input id="edit-unit-${p.id}" type="number" onmousedown="event.stopPropagation()" value="${p.unitPrice}" class="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-xs font-extrabold text-yuyen-dark">
@@ -7421,7 +7985,7 @@ function doGet(e) {
                         </div>
                     </div>
                 </div>`;
-            }).join('');
+            }).join('') || `<div class="p-8 rounded-2xl bg-white border border-dashed border-emerald-300 text-center space-y-2.5"><div class="text-sm font-extrabold text-yuyen-dark">ยังไม่มีรายการในกลุ่ม "${escapeHtml(getGroupDisplayLabel(activeAdminProdGroup))}"</div><p class="text-xs text-slate-500">กดปุ่มด้านล่างเพื่อเพิ่มสินค้าใหม่ในกลุ่มนี้ได้ทันที</p><button type="button" onclick="switchProductSubTab('add', true)" class="px-4 py-2 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-extrabold">+ เพิ่มรายการใหม่ในกลุ่ม ${escapeHtml(getGroupDisplayLabel(activeAdminProdGroup))}</button></div>`;
 
             const allGalFull = [...(appState.projects || []), ...(appState.behind || [])];
             const galFType = (document.getElementById('admin-gal-filter-type') && document.getElementById('admin-gal-filter-type').value) || 'all';
@@ -7584,10 +8148,12 @@ function doGet(e) {
         function moveProductInBrand(id, dir) {
             const curIdx = appState.products.findIndex(p => p.id === id);
             if (curIdx === -1) return;
+            const curGrp = getProductGroup(appState.products[curIdx]);
             const curBrand = String(appState.products[curIdx].brand || '').trim().toLowerCase();
             const sameBrandIndices = [];
             appState.products.forEach((p, i) => {
-                if (String(p.brand || '').trim().toLowerCase() === curBrand) sameBrandIndices.push(i);
+                if (getProductGroup(p) !== curGrp) return;
+                if (curGrp !== 'ac' || String(p.brand || '').trim().toLowerCase() === curBrand) sameBrandIndices.push(i);
             });
             const pos = sameBrandIndices.indexOf(curIdx);
             const targetPos = pos + dir;
@@ -7648,12 +8214,17 @@ function doGet(e) {
             const tgtIdx = appState.products.findIndex(p => p.id === targetId);
             if (srcIdx === -1 || tgtIdx === -1) return;
 
-            const srcBrand = String(appState.products[srcIdx].brand || '').trim().toLowerCase();
-            const tgtBrand = String(appState.products[tgtIdx].brand || '').trim().toLowerCase();
-            if (srcBrand !== tgtBrand) {
-                alert('สินค้าหน้าเว็บจะจัดกลุ่มตามลำดับแบรนด์ (#1, #2...) ครับ\n\n• หากต้องการสลับลำดับรุ่น: ลากวางภายในแบรนด์เดียวกันได้ทันที\n• หากต้องการสลับลำดับแบรนด์ก่อน-หลัง: ลากชิปแบรนด์ที่หัวข้อ "1. จัดการแบรนด์" ด้านบนได้เลยครับ');
-                renderAdminLists();
-                return;
+            const srcGrp = getProductGroup(appState.products[srcIdx]);
+            const tgtGrp = getProductGroup(appState.products[tgtIdx]);
+            if (srcGrp !== tgtGrp) return;
+            if (srcGrp === 'ac') {
+                const srcBrand = String(appState.products[srcIdx].brand || '').trim().toLowerCase();
+                const tgtBrand = String(appState.products[tgtIdx].brand || '').trim().toLowerCase();
+                if (srcBrand !== tgtBrand) {
+                    alert('เครื่องปรับอากาศจะจัดกลุ่มตามลำดับแบรนด์ (#1, #2...) ครับ\n\n• หากต้องการสลับลำดับรุ่น: ลากวางภายในแบรนด์เดียวกันได้ทันที\n• หากต้องการสลับลำดับแบรนด์ก่อน-หลัง: ลากชิปแบรนด์ที่แท็บ "ยี่ห้อ & หมวดหมู่" ได้เลยครับ');
+                    renderAdminLists();
+                    return;
+                }
             }
 
             const [moved] = appState.products.splice(srcIdx, 1);
@@ -7709,12 +8280,13 @@ function doGet(e) {
         function quickSortProductsInBrands(mode) {
             const filterBrand = (document.getElementById('admin-prod-filter-brand') && document.getElementById('admin-prod-filter-brand').value) || 'all';
             const catOrderMap = {};
-            (appState.categories || defaultState.categories).forEach((c, i) => { catOrderMap[c.id] = i; });
+            getCategoriesForGroup(activeAdminProdGroup).forEach((c, i) => { catOrderMap[c.id] = i; });
 
             const brandGroups = {};
             appState.products.forEach((p, i) => {
-                const bk = String(p.brand || '').trim().toLowerCase();
-                if (filterBrand !== 'all' && bk !== filterBrand.trim().toLowerCase()) return;
+                if (getProductGroup(p) !== activeAdminProdGroup) return;
+                const bk = activeAdminProdGroup === 'ac' ? String(p.brand || '').trim().toLowerCase() : '__all__';
+                if (activeAdminProdGroup === 'ac' && filterBrand !== 'all' && bk !== filterBrand.trim().toLowerCase()) return;
                 if (!brandGroups[bk]) brandGroups[bk] = [];
                 brandGroups[bk].push(i);
             });
@@ -8751,22 +9323,23 @@ function doGet(e) {
                 detSel.innerHTML = out;
             }
 
-            // 6. Admin Product List Quick Filter dropdowns (Brand + Category)
+            // 6. Admin Product List Quick Filter dropdowns (Scoped to activeAdminProdGroup!)
             const admBrandF = document.getElementById('admin-prod-filter-brand');
             if (admBrandF) {
                 const cur = admBrandF.value || 'all';
-                const brands = appState.brands || defaultState.brands;
+                const grpBrands = getBrandsForGroup(activeAdminProdGroup);
+                admBrandF.classList.toggle('hidden', activeAdminProdGroup !== 'ac' && grpBrands.length === 0);
                 admBrandF.innerHTML = '<option value="all">กรองทุกแบรนด์</option>' +
-                    brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
-                if (cur === 'all' || brands.includes(cur)) admBrandF.value = cur;
+                    grpBrands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+                if (cur === 'all' || grpBrands.includes(cur)) admBrandF.value = cur;
             }
             const admCatF = document.getElementById('admin-prod-filter-cat');
             if (admCatF) {
                 const cur = admCatF.value || 'all';
-                const cats = appState.categories || defaultState.categories;
+                const grpCats = getCategoriesForGroup(activeAdminProdGroup);
                 admCatF.innerHTML = '<option value="all">กรองทุกหมวดหมู่</option>' +
-                    cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('');
-                if (cur === 'all' || cats.some(c => c.id === cur)) admCatF.value = cur;
+                    grpCats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`).join('');
+                if (cur === 'all' || grpCats.some(c => c.id === cur)) admCatF.value = cur;
             }
 
             // 7. Service Rate Units preset dropdown
@@ -8891,23 +9464,25 @@ function doGet(e) {
                 function cloneProduct(id) {
             const p = (appState.products || []).find(x => x.id === id);
             if (!p) return;
-            if (p.brand && !(appState.brands || []).includes(p.brand)) {
-                appState.brands.push(p.brand);
-                renderBrandSelects();
-            }
-            if (p.cat && !(appState.categories || []).some(c => c.id === p.cat)) {
-                appState.categories.push({ id: p.cat, label: p.cat });
-                renderCategorySelects();
-            }
-            // Switch to dedicated Add New Product workspace for cloned new model!
+            const grp = getProductGroup(p);
             switchProductSubTab('add', false);
+            const grpSel = document.getElementById('new-prod-group');
+            if (grpSel) grpSel.value = grp;
+            onProductFormGroupChange();
             const heading = document.getElementById('prod-form-heading');
-            if (heading) heading.textContent = 'สร้างรุ่นใหม่ (คัดลอกจาก: ' + (p.name || '') + ')';
+            if (heading) heading.textContent = 'สร้างรายการใหม่ (คัดลอกจาก: ' + (p.name || '') + ')';
             document.getElementById('edit-prod-id').value = '';
-            document.getElementById('new-prod-name').value = (p.name || '') + ' (รุ่นใหม่)';
-            document.getElementById('new-prod-brand').value = p.brand || (appState.brands[0] || '');
-            document.getElementById('new-prod-cat').value = p.cat || 'wall';
-            document.getElementById('new-prod-btu').value = p.btu || 12000;
+            document.getElementById('new-prod-name').value = (p.name || '') + ' (ใหม่)';
+            if (grp === 'ac') {
+                document.getElementById('new-prod-brand').value = p.brand || (getBrandsForGroup('ac')[0] || '');
+            } else if (document.getElementById('new-prod-brand-custom')) {
+                document.getElementById('new-prod-brand-custom').value = p.brand || '';
+            }
+            document.getElementById('new-prod-cat').value = p.cat || '';
+            document.getElementById('new-prod-btu').value = p.btu || (grp === 'ac' ? 12000 : 0);
+            if (document.getElementById('new-prod-unit-label')) {
+                document.getElementById('new-prod-unit-label').value = (p.unit || '').trim() || (grp === 'parts' ? 'ชุด' : 'ชิ้น');
+            }
             document.getElementById('new-prod-unit').value = p.unitPrice || 0;
             document.getElementById('new-prod-badge').value = p.badge || '';
             if (document.getElementById('new-prod-spec')) document.getElementById('new-prod-spec').value = p.spec || '';
@@ -8934,15 +9509,27 @@ function doGet(e) {
             if (!p) return;
             const modal = document.getElementById('product-detail-modal');
             if (!modal) return;
-            setText('prod-modal-brand', p.brand || '-');
-            setText('prod-modal-cat', getCategoryLabel(p.cat));
-            const btuText = p.btu > 0 ? `${Number(p.btu).toLocaleString()} BTU` : (p.cat === 'cat_1797430717869' ? 'เครื่องฟอกอากาศ PM2.5' : 'อะไหล่แท้ & อุปกรณ์');
+            const grp = getProductGroup(p);
+            const unitLbl = (p.unit || '').trim() || (grp === 'ac' ? 'เครื่อง' : (grp === 'parts' ? 'ชุด' : 'ชิ้น'));
+            setText('prod-modal-brand', (p.brand && String(p.brand).trim()) ? p.brand : getGroupDisplayLabel(grp));
+            setText('prod-modal-cat', `${getGroupDisplayLabel(grp)} • ${getCategoryLabel(p.cat, grp)}`);
+            const btuText = (grp === 'ac' && p.btu > 0)
+                ? `${Number(p.btu).toLocaleString()} BTU`
+                : getCategoryLabel(p.cat, grp);
             setText('prod-modal-btu', btuText);
             setText('prod-modal-name', p.name || '');
-            setText('prod-modal-price-label', p.cat === 'parts' ? 'ราคาต่อชุด/ชิ้น' : 'ราคาเฉพาะเครื่อง');
-            setText('prod-modal-price', (Number(p.unitPrice) || 0).toLocaleString() + ' ฿');
+            setText('prod-modal-price-label', grp === 'ac' ? 'ราคาเฉพาะเครื่อง' : `ราคาต่อ${unitLbl}`);
+            setText('prod-modal-price', (Number(p.unitPrice) || 0) > 0 ? (Number(p.unitPrice).toLocaleString() + ' ฿') : 'ติดต่อสอบถามราคา');
             const wVal = (appState.trustStats && appState.trustStats[2] && appState.trustStats[2].val) || '1 ปี';
             setText('prod-modal-warranty', wVal);
+            const wBox = document.getElementById('prod-modal-warranty') ? document.getElementById('prod-modal-warranty').parentElement : null;
+            if (wBox) {
+                wBox.innerHTML = grp === 'ac'
+                    ? `งานติดตั้งประเมินตามหน้างานจริง<br>รับประกันงานติดตั้ง <strong id="prod-modal-warranty" class="text-yuyen-dark">${escapeHtml(wVal)}</strong>`
+                    : (grp === 'parts'
+                        ? `อะไหล่แท้มาตรฐานศูนย์บริการ<br><strong id="prod-modal-warranty" class="text-yuyen-dark">ออกใบกำกับภาษีได้</strong>`
+                        : `จัดจำหน่ายโดยบริษัทโดยตรง<br><strong id="prod-modal-warranty" class="text-yuyen-dark">ออกใบกำกับภาษีได้</strong>`);
+            }
 
             const imgEl = document.getElementById('prod-modal-img');
             if (imgEl) {
@@ -8963,14 +9550,17 @@ function doGet(e) {
 
             const detEl = document.getElementById('prod-modal-details');
             if (detEl) {
-                const defaultNote = p.cat === 'parts'
-                    ? '• อะไหล่แท้มาตรฐานศูนย์บริการ พร้อมบริการตรวจเช็กและเปลี่ยนหน้างานโดยทีมช่างบริษัท\n• สามารถออกใบกำกับภาษีเต็มรูปแบบได้'
-                    : `• สินค้าของแท้รับประกันศูนย์ผู้ผลิต ราคาเฉพาะตัวเครื่อง (งานติดตั้งประเมินตามสภาพหน้างานจริง)\n• รับประกันงานติดตั้ง ${wVal} ดูแลโดยทีมช่างบริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด\n• ออกใบกำกับภาษีเต็มรูปแบบได้ทั้งบุคคลธรรมดาและนิติบุคคล`;
+                const defaultNote = grp === 'parts'
+                    ? '• อะไหล่แอร์แท้มาตรฐานศูนย์บริการ พร้อมบริการตรวจเช็กและเปลี่ยนหน้างานโดยทีมช่างบริษัท\n• กรุณาแจ้งรหัสตัวเครื่องเพื่อยืนยันรุ่นอะไหล่ที่ตรงกันก่อนสั่งซื้อ\n• สามารถออกใบกำกับภาษีเต็มรูปแบบได้'
+                    : (grp === 'other'
+                        ? '• สินค้าคุณภาพจัดจำหน่ายโดย บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด\n• สามารถกดสั่งซื้อ / ขอใบเสนอราคา หรือสอบถามเพิ่มเติมผ่าน LINE Official ได้ทันที\n• ออกใบกำกับภาษีเต็มรูปแบบได้ทั้งบุคคลธรรมดาและนิติบุคคล'
+                        : `• สินค้าของแท้รับประกันศูนย์ผู้ผลิต ราคาเฉพาะตัวเครื่อง (งานติดตั้งประเมินตามสภาพหน้างานจริง)\n• รับประกันงานติดตั้ง ${wVal} ดูแลโดยทีมช่างบริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด\n• ออกใบกำกับภาษีเต็มรูปแบบได้ทั้งบุคคลธรรมดาและนิติบุคคล`);
                 detEl.textContent = (p.details || '').trim() || defaultNote;
             }
 
             const cartBtn = document.getElementById('prod-modal-cart-btn');
             if (cartBtn) {
+                cartBtn.textContent = grp === 'other' ? '+ สั่งซื้อ / สอบถาม' : '+ ใส่ใบเสนอราคา';
                 cartBtn.onclick = () => {
                     closeProductDetailModal();
                     addProductToCart(p.id);
@@ -9125,29 +9715,38 @@ function doGet(e) {
             e.preventDefault();
             const editIdRaw = (document.getElementById('edit-prod-id').value || '').trim();
             const fileInput = document.getElementById('new-prod-img-file');
+            const groupVal = (document.getElementById('new-prod-group') && document.getElementById('new-prod-group').value) || activeAdminProdGroup || 'ac';
             const nameVal = document.getElementById('new-prod-name').value.trim();
-            const brandVal = document.getElementById('new-prod-brand').value;
-            let catVal = normalizeCategoryId(document.getElementById('new-prod-cat').value);
-            const btuVal = parseInt(document.getElementById('new-prod-btu').value) || 0;
+            const brandVal = groupVal === 'ac'
+                ? document.getElementById('new-prod-brand').value
+                : ((document.getElementById('new-prod-brand-custom') ? document.getElementById('new-prod-brand-custom').value : '').trim() || (groupVal === 'parts' ? 'อะไหล่แท้' : ''));
+            let catVal = document.getElementById('new-prod-cat').value;
+            if (groupVal === 'ac') catVal = normalizeCategoryId(catVal);
+            const btuVal = groupVal === 'ac' ? (parseInt(document.getElementById('new-prod-btu').value) || 0) : 0;
+            const unitLabelVal = groupVal === 'ac'
+                ? 'เครื่อง'
+                : (((document.getElementById('new-prod-unit-label') ? document.getElementById('new-prod-unit-label').value : '').trim()) || (groupVal === 'parts' ? 'ชุด' : 'ชิ้น'));
             const unitVal = parseInt(document.getElementById('new-prod-unit').value) || 0;
             const installVal = unitVal;
             const badgeVal = (document.getElementById('new-prod-badge').value || '').trim();
             const specVal = (document.getElementById('new-prod-spec') ? document.getElementById('new-prod-spec').value : '').trim();
             const detailsVal = (document.getElementById('new-prod-details') ? document.getElementById('new-prod-details').value : '').trim();
 
-            const expectedCatOnSave = inferExpectedCategoryForProduct({ name: nameVal, brand: brandVal, spec: specVal });
-            if (expectedCatOnSave && expectedCatOnSave !== catVal) {
-                const useExpected = confirm(
-                    `ตรวจพบชนิดแอร์ไม่ตรงกับรหัสรุ่น!\n\n` +
-                    `• รุ่นที่กรอก: ${nameVal}\n` +
-                    `• ชนิดแอร์ที่เลือกไว้: ${getCategoryLabel(catVal)}\n` +
-                    `• ชนิดแอร์ที่ตรงตามรหัสรุ่น: ${getCategoryLabel(expectedCatOnSave)}\n\n` +
-                    `กด "ตกลง (OK)" เพื่อบันทึกเข้าหมวด "${getCategoryLabel(expectedCatOnSave)}" อัตโนมัติ (แนะนำ)\n` +
-                    `หรือกด "ยกเลิก (Cancel)" เพื่อบันทึกในหมวด "${getCategoryLabel(catVal)}" ตามที่เลือกไว้`
-                );
-                if (useExpected) {
-                    catVal = expectedCatOnSave;
-                    document.getElementById('new-prod-cat').value = catVal;
+            if (groupVal === 'ac') {
+                const expectedCatOnSave = inferExpectedCategoryForProduct({ name: nameVal, brand: brandVal, spec: specVal });
+                if (expectedCatOnSave && expectedCatOnSave !== catVal) {
+                    const useExpected = confirm(
+                        `ตรวจพบชนิดแอร์ไม่ตรงกับรหัสรุ่น!\n\n` +
+                        `• รุ่นที่กรอก: ${nameVal}\n` +
+                        `• ชนิดแอร์ที่เลือกไว้: ${getCategoryLabel(catVal, 'ac')}\n` +
+                        `• ชนิดแอร์ที่ตรงตามรหัสรุ่น: ${getCategoryLabel(expectedCatOnSave, 'ac')}\n\n` +
+                        `กด "ตกลง (OK)" เพื่อบันทึกเข้าหมวด "${getCategoryLabel(expectedCatOnSave, 'ac')}" อัตโนมัติ (แนะนำ)\n` +
+                        `หรือกด "ยกเลิก (Cancel)" เพื่อบันทึกในหมวด "${getCategoryLabel(catVal, 'ac')}" ตามที่เลือกไว้`
+                    );
+                    if (useExpected) {
+                        catVal = expectedCatOnSave;
+                        document.getElementById('new-prod-cat').value = catVal;
+                    }
                 }
             }
 
@@ -9167,6 +9766,8 @@ function doGet(e) {
                     }
                     appState.products[idx] = {
                         ...appState.products[idx],
+                        group: groupVal,
+                        unit: unitLabelVal,
                         name: nameVal,
                         brand: brandVal,
                         cat: catVal,
@@ -9198,6 +9799,8 @@ function doGet(e) {
 
             appState.products.unshift({
                 id: Date.now(),
+                group: groupVal,
+                unit: unitLabelVal,
                 name: nameVal,
                 brand: brandVal,
                 cat: catVal,
@@ -9212,7 +9815,9 @@ function doGet(e) {
             saveState();
             cancelEditProduct();
             renderAdminLists();
-            alert('เพิ่มสินค้าใหม่เรียบร้อยแล้วครับ');
+            activeAdminProdGroup = groupVal;
+            switchAdminProductGroup(groupVal);
+            alert(`เพิ่มรายการใหม่เข้าหัวข้อ "${getGroupDisplayLabel(groupVal)}" เรียบร้อยแล้วครับ`);
         }
 
         let pendingFormPastedImage = '';
@@ -9489,6 +10094,109 @@ function doGet(e) {
             }
         }
 
+        function switchAdminProductGroup(grp) {
+            activeAdminProdGroup = (grp === 'parts' || grp === 'other') ? grp : 'ac';
+            ['ac', 'parts', 'other'].forEach(g => {
+                const btn = document.getElementById('adm-group-btn-' + g);
+                const badge = document.getElementById('adm-group-cnt-' + g);
+                const active = (g === activeAdminProdGroup);
+                if (btn) {
+                    btn.className = active
+                        ? (g === 'other'
+                            ? 'px-3.5 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition-all'
+                            : 'px-3.5 py-1.5 rounded-xl bg-yuyen-dark text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition-all')
+                        : 'px-3.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-yuyen-dark border border-emerald-200 text-xs font-extrabold inline-flex items-center gap-1.5 transition-all';
+                }
+                if (badge) {
+                    badge.className = active
+                        ? 'px-1.5 py-0.2 rounded-full bg-white/25 text-white text-[10px] font-extrabold'
+                        : (g === 'other' ? 'px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold' : 'px-1.5 py-0.2 rounded-full bg-emerald-100 text-yuyen-dark text-[10px] font-extrabold');
+                }
+            });
+
+            const isAc = activeAdminProdGroup === 'ac';
+            ['sort-btn-btu-asc', 'sort-btn-btu-desc'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', !isAc);
+            });
+            setText('sort-btn-cat-btu', isAc ? 'เรียงตามชนิดแอร์ + BTU' : 'เรียงตามหมวดหมู่');
+            setText('prod-subtab-add-label',
+                activeAdminProdGroup === 'ac' ? 'เพิ่มแอร์รุ่นใหม่' : (activeAdminProdGroup === 'parts' ? 'เพิ่มอะไหล่แอร์ใหม่' : 'เพิ่มสินค้าอื่นใหม่'));
+
+            const bf = document.getElementById('admin-prod-filter-brand');
+            const cf = document.getElementById('admin-prod-filter-cat');
+            const qf = document.getElementById('admin-prod-filter-q');
+            if (bf) bf.value = 'all';
+            if (cf) cf.value = 'all';
+            if (qf) qf.value = '';
+
+            const editId = (document.getElementById('edit-prod-id') && document.getElementById('edit-prod-id').value) || '';
+            const grpSel = document.getElementById('new-prod-group');
+            if (grpSel && !editId) {
+                grpSel.value = activeAdminProdGroup;
+                onProductFormGroupChange();
+            }
+            renderAdminLists();
+        }
+
+        function onProductFormGroupChange() {
+            const grpSel = document.getElementById('new-prod-group');
+            const grp = (grpSel && grpSel.value) || 'ac';
+            const isAc = grp === 'ac';
+            const isParts = grp === 'parts';
+
+            const btuWrap = document.getElementById('prod-form-btu-wrap');
+            const unitWrap = document.getElementById('prod-form-unit-wrap');
+            const acBrandSel = document.getElementById('new-prod-brand');
+            const customBrandWrap = document.getElementById('new-prod-brand-custom-wrap');
+            const customBrandInp = document.getElementById('new-prod-brand-custom');
+            const customBrandPreset = document.getElementById('new-prod-brand-custom-preset');
+            const guardEl = document.getElementById('prod-cat-guard-hint');
+
+            if (btuWrap) btuWrap.classList.toggle('hidden', !isAc);
+            if (unitWrap) unitWrap.classList.toggle('hidden', isAc);
+            if (acBrandSel) acBrandSel.classList.toggle('hidden', !isAc);
+            if (customBrandWrap) customBrandWrap.classList.toggle('hidden', isAc);
+            if (guardEl && !isAc) guardEl.classList.add('hidden');
+
+            if (isAc) {
+                setText('lbl-prod-name', 'ชื่อรุ่นแอร์ *');
+                setText('lbl-prod-brand', 'แบรนด์ / ยี่ห้อ *');
+                setText('lbl-prod-cat', 'ชนิดแอร์ / หมวดหมู่ *');
+                setText('lbl-prod-price', 'ราคาเฉพาะเครื่อง (บาท) *');
+                const nEl = document.getElementById('new-prod-name');
+                if (nEl) nEl.placeholder = 'เช่น Mitsubishi Heavy Duty DXK13YYM-W1';
+            } else if (isParts) {
+                setText('lbl-prod-name', 'ชื่ออะไหล่แอร์ / อุปกรณ์ติดตั้ง *');
+                setText('lbl-prod-brand', 'ยี่ห้อ / ระบุ "อะไหล่แท้"');
+                setText('lbl-prod-cat', 'หมวดหมู่อะไหล่แอร์ *');
+                setText('lbl-prod-price', 'ราคาต่อหน่วย (บาท) *');
+                const nEl = document.getElementById('new-prod-name');
+                if (nEl) nEl.placeholder = 'เช่น คอมเพรสเซอร์โรตารี่ R32 แท้ 18,000 BTU';
+                if (customBrandInp && !customBrandInp.value.trim()) customBrandInp.value = 'อะไหล่แท้';
+                if (customBrandPreset) {
+                    const pBrands = ['อะไหล่แท้', ...getBrandsForGroup('ac'), ...getBrandsForGroup('parts')];
+                    customBrandPreset.innerHTML = buildGroupedSelectOptions('เลือกยี่ห้อ...', pBrands, ['อะไหล่แท้', 'อุปกรณ์มาตรฐาน']);
+                }
+            } else {
+                setText('lbl-prod-name', 'ชื่อสินค้า *');
+                setText('lbl-prod-brand', 'แบรนด์ / ยี่ห้อสินค้า (ไม่บังคับ)');
+                setText('lbl-prod-cat', 'หมวดหมู่สินค้าอื่นๆ *');
+                setText('lbl-prod-price', 'ราคาขายต่อหน่วย (บาท — ใส่ 0 ถ้าสอบถามราคา) *');
+                const nEl = document.getElementById('new-prod-name');
+                if (nEl) nEl.placeholder = 'เช่น ปั๊มน้ำอัตโนมัติ / ชุดเครื่องมือช่าง / สินค้าทั่วไป';
+                if (customBrandInp && customBrandInp.value.trim() === 'อะไหล่แท้') customBrandInp.value = '';
+                if (customBrandPreset) {
+                    const oBrands = getBrandsForGroup('other');
+                    customBrandPreset.innerHTML = buildGroupedSelectOptions('ยี่ห้อเดิม...', oBrands, ['ไม่ระบุแบรนด์', 'สินค้าแนะนำ']);
+                }
+            }
+
+            renderCategorySelects();
+            populateAllAdminPresetDropdowns();
+            if (isAc) updateProdCatGuardHint();
+        }
+
         function switchProductSubTab(sub, resetAddForm = false) {
             activeProductSubTab = sub || 'manage';
             // Always close Edit Modal and return form to Add slot when switching sub-tabs
@@ -9525,6 +10233,15 @@ function doGet(e) {
         function resetProductFormFieldsOnly() {
             const form = document.getElementById('admin-product-form');
             if (form) form.reset();
+            const grpSel = document.getElementById('new-prod-group');
+            if (grpSel) grpSel.value = activeAdminProdGroup || 'ac';
+            if (document.getElementById('new-prod-brand-custom')) {
+                document.getElementById('new-prod-brand-custom').value = activeAdminProdGroup === 'parts' ? 'อะไหล่แท้' : '';
+            }
+            if (document.getElementById('new-prod-unit-label')) {
+                document.getElementById('new-prod-unit-label').value = activeAdminProdGroup === 'parts' ? 'ชุด' : 'ชิ้น';
+            }
+            onProductFormGroupChange();
             const eid = document.getElementById('edit-prod-id');
             if (eid) eid.value = '';
             const btn = document.getElementById('prod-submit-btn');
@@ -9547,20 +10264,32 @@ function doGet(e) {
                 function editProduct(id) {
             const p = (appState.products || []).find(x => x.id === id);
             if (!p) return;
-            if (p.brand && !(appState.brands || []).includes(p.brand)) {
+            const grp = getProductGroup(p);
+            const grpSel = document.getElementById('new-prod-group');
+            if (grpSel) grpSel.value = grp;
+            if (grp === 'ac' && p.brand && !(appState.brands || []).includes(p.brand)) {
                 appState.brands.push(p.brand);
                 renderBrandSelects();
             }
-            if (p.cat && !(appState.categories || []).some(c => c.id === p.cat)) {
-                appState.categories.push({ id: p.cat, label: p.cat });
-                renderCategorySelects();
+            const gCats = getCategoriesForGroup(grp);
+            if (p.cat && !gCats.some(c => c.id === p.cat)) {
+                const stateKey = grp === 'parts' ? 'partsCategories' : (grp === 'other' ? 'otherCategories' : 'categories');
+                if (!Array.isArray(appState[stateKey])) appState[stateKey] = JSON.parse(JSON.stringify(defaultState[stateKey]));
+                appState[stateKey].push({ id: p.cat, label: getCategoryLabel(p.cat, grp) });
             }
-            populateAllAdminPresetDropdowns();
+            onProductFormGroupChange();
             document.getElementById('edit-prod-id').value = p.id;
             document.getElementById('new-prod-name').value = p.name || '';
-            document.getElementById('new-prod-brand').value = p.brand || (appState.brands[0] || '');
-            document.getElementById('new-prod-cat').value = normalizeCategoryId(p.cat || 'wall');
+            if (grp === 'ac') {
+                document.getElementById('new-prod-brand').value = p.brand || (getBrandsForGroup('ac')[0] || '');
+            } else if (document.getElementById('new-prod-brand-custom')) {
+                document.getElementById('new-prod-brand-custom').value = p.brand || '';
+            }
+            document.getElementById('new-prod-cat').value = grp === 'ac' ? normalizeCategoryId(p.cat || 'wall') : (p.cat || (gCats[0] && gCats[0].id) || '');
             document.getElementById('new-prod-btu').value = p.btu || 0;
+            if (document.getElementById('new-prod-unit-label')) {
+                document.getElementById('new-prod-unit-label').value = (p.unit || '').trim() || (grp === 'parts' ? 'ชุด' : 'ชิ้น');
+            }
             document.getElementById('new-prod-unit').value = p.unitPrice || 0;
             document.getElementById('new-prod-badge').value = p.badge || '';
             if (document.getElementById('new-prod-spec')) document.getElementById('new-prod-spec').value = p.spec || '';
@@ -9757,7 +10486,7 @@ function doGet(e) {
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.4.03';
+        const WEB_PORTAL_VERSION = 'V.4.04';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -10286,7 +11015,7 @@ function doGet(e) {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_03.json';
+            a.download = 'yuyen_website_backup_v4_04.json';
             a.click();
         }
 
@@ -10313,7 +11042,7 @@ function doGet(e) {
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeNewsModal();
-                closeGalleryModal(); closePromoModal(); closeProductDetailModal(); closePaymentModal(); closeProductEditorModal(); closeCmsEditorModal(); closeCloudDriveModal(); toggleFloatingContactMenu(false);
+                closeGalleryModal(); closePromoModal(); closeProductDetailModal(); closePaymentModal(); closeProductEditorModal(); closeCmsEditorModal(); closeCloudDriveModal(); closeHeaderProductsDropdown(); toggleFloatingContactMenu(false);
             }
             const galModal = document.getElementById('gallery-viewer-modal');
             if (galModal && !galModal.classList.contains('hidden')) {
@@ -10322,6 +11051,10 @@ function doGet(e) {
             }
         });
         document.addEventListener('click', (e) => {
+            const navDd = document.getElementById('nav-products-dropdown-wrap');
+            if (navDd && navDd.classList.contains('open') && !navDd.contains(e.target)) {
+                closeHeaderProductsDropdown();
+            }
             const widget = document.getElementById('floating-contact-widget');
             const menu = document.getElementById('floating-contact-menu');
             if (widget && menu && !menu.classList.contains('hidden') && !widget.contains(e.target)) {
