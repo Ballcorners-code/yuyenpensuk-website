@@ -878,28 +878,28 @@
     <section id="rates" class="py-16 sm:py-20 section-ivory-mint">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="text-center max-w-4xl mx-auto mb-10">
-                <span class="inline-block text-xs font-bold uppercase tracking-widest text-yuyen-emerald bg-emerald-100/80 px-3.5 py-1 rounded-full mb-2">บริการงานระบบ • ประเมินราคาตามหน้างานจริง</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-yuyen-dark">รายการบริการล้าง ซ่อม และติดตั้งระบบปรับอากาศ</h2>
-                <p class="text-sm text-slate-600 mt-1.5">ระบุ <strong class="text-yuyen-dark">จำนวนรายการที่ต้องการ</strong> แล้วกดเพิ่มลงใบเสนอราคา เพื่อให้ทีมวิศวกรประเมินราคาตามสภาพหน้างานจริงได้อย่างแม่นยำ</p>
+                <span id="rates-section-badge" class="inline-block text-xs font-bold uppercase tracking-widest text-yuyen-emerald bg-emerald-100/80 px-3.5 py-1 rounded-full mb-2">บริการงานระบบ • ประเมินราคาตามหน้างานจริง</span>
+                <h2 id="rates-section-title" class="text-2xl sm:text-4xl font-extrabold text-yuyen-dark">รายการบริการล้าง ซ่อม และติดตั้งระบบปรับอากาศ</h2>
+                <p id="rates-section-subtitle" class="text-sm text-slate-700 mt-1.5">ระบุจำนวนรายการที่ต้องการ แล้วกดเพิ่มลงใบเสนอราคา เพื่อให้ทีมวิศวกรประเมินราคาตามสภาพหน้างานจริงได้อย่างแม่นยำ</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="card-luxury rounded-3xl overflow-hidden">
+                <div id="rates-card-cleaning" class="card-luxury rounded-3xl overflow-hidden order-1">
                     <div class="bg-gradient-to-r from-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg">บริการล้างแอร์และบำรุงรักษา</h3>
-                            <p class="text-[11px] text-emerald-200">ระบุจำนวนเครื่องที่ต้องการ เพื่อขอใบเสนอราคา (งานจำนวนมากมีราคาโครงการ)</p>
+                        <div class="min-w-0">
+                            <h3 id="rates-clean-title" class="font-bold text-base sm:text-lg">บริการล้างแอร์และบำรุงรักษา</h3>
+                            <p id="rates-clean-sub" class="text-[11px] text-emerald-100">ระบุจำนวนเครื่องที่ต้องการ เพื่อขอใบเสนอราคา (งานจำนวนมากมีราคาโครงการ)</p>
                         </div>
                         <span id="rates-clean-badge" class="text-xs bg-yuyen-lime text-yuyen-dark font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">รับประกันน้ำหยด 30 วัน</span>
                     </div>
                     <div id="rates-cleaning-list" class="divide-y divide-emerald-100"></div>
                 </div>
 
-                <div class="card-luxury rounded-3xl overflow-hidden">
+                <div id="rates-card-install" class="card-luxury rounded-3xl overflow-hidden order-2">
                     <div class="bg-gradient-to-r from-yuyen-primary to-yuyen-emerald text-white px-6 py-4 flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg">บริการติดตั้ง ย้ายจุด และเติมน้ำยา</h3>
-                            <p class="text-[11px] text-emerald-100">ระบุจำนวนจุด/เครื่องที่ต้องการดำเนินการ ประเมินราคาตามหน้างานจริง</p>
+                        <div class="min-w-0">
+                            <h3 id="rates-install-title" class="font-bold text-base sm:text-lg">บริการติดตั้ง ย้ายจุด และเติมน้ำยา</h3>
+                            <p id="rates-install-sub" class="text-[11px] text-emerald-100">ระบุจำนวนจุด/เครื่องที่ต้องการดำเนินการ ประเมินราคาตามหน้างานจริง</p>
                         </div>
                         <span id="rates-install-badge" class="text-xs bg-yuyen-dark/80 border border-white/40 text-white font-bold px-3 py-0.5 rounded-full whitespace-nowrap shrink-0">มาตรฐานวิศวกรรม</span>
                     </div>
@@ -909,10 +909,10 @@
 
             <!-- Site Survey & Estimate Note Bar -->
             <div class="card-luxury rounded-2xl px-6 py-4 bg-emerald-50/90 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="text-xs text-slate-600 leading-relaxed">
+                <div class="text-xs text-slate-700 leading-relaxed">
                     <strong class="text-yuyen-dark">หมายเหตุสำคัญ:</strong> <span id="rates-note-text">รายการบริการข้างต้นคิดราคาตามสภาพพื้นที่หน้างานจริง ขนาด BTU ความสูง และปริมาณการใช้งาน ทีมวิศวกรจะแจ้งใบเสนอราคายืนยันให้ลูกค้าอนุมัติก่อนเริ่มงานทุกครั้ง</span>
                 </div>
-                <button type="button" onclick="addServiceToCart('ขอประเมินราคาติดตั้งและบริการหน้างานจริง (สำรวจหน้างานฟรี)', 0, 1, 'งาน')" class="px-4 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-bold whitespace-nowrap shrink-0 shadow-sm">
+                <button id="rates-survey-btn" type="button" onclick="addServiceToCart('ขอประเมินราคาติดตั้งและบริการหน้างานจริง (สำรวจหน้างานฟรี)', 0, 1, 'งาน')" class="px-4 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-bold whitespace-nowrap shrink-0 shadow-sm">
                     + นัดสำรวจหน้างานฟรี
                 </button>
             </div>
@@ -1132,7 +1132,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.05</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.06</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1726,7 +1726,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h4 class="font-extrabold text-xs sm:text-sm text-yuyen-dark">ตั้งค่าการเชื่อมต่อ Google Apps Script ส่วนตัว (ใช้ลิงก์ /exec เดิมของบริษัทได้ทันที)</h4>
-                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.4.05</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
+                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.4.06</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
                         </div>
                         <button type="button" onclick="openGasScriptModal()" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-sm whitespace-nowrap">
                             ดู &amp; คัดลอกโค้ด Apps Script (V.4.03)
@@ -1856,7 +1856,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.05</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.06</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -2587,30 +2587,41 @@
                         <span class="text-[11px] text-slate-700 hidden xl:inline pr-1">แยกส่วนรายการบริการ ข่าวสาร และการ์ดหน้าแรก พร้อมแยกหน้าเพิ่มออกจากหน้าแก้ไขชัดเจน</span>
                     </div>
 
-                    <!-- ==================== RN SUB-PANEL 1: SERVICE RATES ==================== -->
+                    <!-- ==================== RN SUB-PANEL 1: SERVICE RATES (DRAG & REORDER + FULL HEADING EDIT V.4.06) ==================== -->
                     <div id="rn-subpanel-rates" class="space-y-3.5">
                         <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <button type="button" id="rates-mode-btn-list" onclick="switchRatesInnerMode('list')" class="px-3 py-1.5 rounded-xl bg-yuyen-dark text-white text-xs font-extrabold transition-all">รายการบริการเดิม</button>
                                 <button type="button" id="rates-mode-btn-add" onclick="switchRatesInnerMode('add')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold transition-all">+ เพิ่มรายการบริการใหม่</button>
-                                <button type="button" id="rates-mode-btn-meta" onclick="switchRatesInnerMode('meta')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold transition-all">ป้ายรับประกัน &amp; หมายเหตุ</button>
+                                <button type="button" id="rates-mode-btn-meta" onclick="switchRatesInnerMode('meta')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-yuyen-dark border border-emerald-200 text-xs font-extrabold transition-all">แก้ไขหัวข้อ ป้าย &amp; ลำดับหมวด</button>
                             </div>
                             <button type="button" onclick="resetDefaultRates()" class="text-xs font-semibold text-yuyen-emerald hover:underline">คืนค่ารายการบริการเริ่มต้น</button>
                         </div>
 
-                        <!-- Rates Mode A: Existing Service Rates List (Default) -->
+                        <!-- Rates Mode A: Existing Service Rates List (Drag & Drop + Order Jump + Full Editable Text) -->
                         <div id="rates-inner-list" class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex flex-wrap items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
                                     <select id="admin-rates-filter-grp" onchange="renderAdminLists()" class="rounded-xl border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold bg-[#F7FCF9] text-yuyen-dark">
                                         <option value="all">แสดงทุกหมวดบริการ</option>
                                         <option value="cleaning">หมวด: ล้าง/บำรุงรักษา</option>
                                         <option value="install">หมวด: ติดตั้ง/ย้าย/เติมน้ำยา</option>
                                     </select>
-                                    <span class="text-[11px] text-slate-700">แก้ชื่อ รายละเอียด หรือหน่วยนับในแต่ละแถวแล้วกด "บันทึก" ได้ทันที</span>
+                                    <input id="admin-rates-filter-q" type="text" oninput="renderAdminLists()" placeholder="ค้นหาชื่อรายการบริการ / รายละเอียด..." class="flex-1 min-w-[160px] max-w-xs rounded-xl border border-emerald-200 px-3 py-1.5 text-xs bg-[#F7FCF9] focus:bg-white focus:outline-none focus:border-yuyen-primary">
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="swapRatesGroupOrder()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-yuyen-lime/50 border border-emerald-300 text-yuyen-dark text-[11px] font-extrabold whitespace-nowrap" title="สลับลำดับแสดงผลระหว่างหมวดล้างแอร์และหมวดติดตั้ง">
+                                        ⇄ สลับลำดับ 2 หมวดบริการ
+                                    </button>
+                                    <button type="button" onclick="switchRatesInnerMode('meta')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 text-[11px] font-extrabold whitespace-nowrap">
+                                        แก้ไขชื่อหัวข้อหมวด
+                                    </button>
                                 </div>
                             </div>
-                            <div id="admin-rates-list" class="space-y-2"></div>
+                            <p class="text-[11px] text-slate-700 bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3 py-2">
+                                <strong class="text-yuyen-dark">วิธีแก้ไขและจัดลำดับหัวข้อ:</strong> ① <strong>ลากเมาส์ค้าง</strong> ที่ปุ่ม <span class="font-extrabold text-yuyen-emerald">⋮⋮ ลาก</span> เพื่อย้ายขึ้น-ลง (หรือลากข้ามหมวดได้) • ② <strong>พิมพ์เลขลำดับ</strong> หรือกด <strong>⤒ บนสุด</strong> • ③ แก้ตัวหนังสือชื่อรายการ รายละเอียด หมวด หรือหน่วยนับ แล้วกด <strong>บันทึก</strong>
+                            </p>
+                            <div id="admin-rates-list" class="space-y-2.5"></div>
                         </div>
 
                         <!-- Rates Mode B: Dedicated Add New Service Rate Form -->
@@ -2618,7 +2629,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <h4 class="font-extrabold text-sm text-yuyen-dark">เพิ่มรายการบริการล้าง / ซ่อม / ติดตั้งใหม่</h4>
-                                    <p class="text-[11px] text-slate-600">ลูกค้าจะเลือกระบุจำนวนส่งขอประเมินราคาหน้างานจริง (ไม่แสดงราคาตายตัว)</p>
+                                    <p class="text-[11px] text-slate-700">ลูกค้าจะเลือกระบุจำนวนส่งขอประเมินราคาหน้างานจริง (ไม่แสดงราคาตายตัว)</p>
                                 </div>
                                 <button type="button" onclick="switchRatesInnerMode('list')" class="px-3 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-[11px] font-bold">← กลับไปรายการเดิม</button>
                             </div>
@@ -2653,28 +2664,106 @@
                             </form>
                         </div>
 
-                        <!-- Rates Mode C: Badges & Note Settings -->
-                        <div id="rates-inner-meta" class="hidden p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="font-extrabold text-sm text-yuyen-dark">ตั้งค่าป้ายรับประกัน &amp; ข้อความหมายเหตุส่วนรายการบริการหน้าเว็บ</div>
+                        <!-- Rates Mode C: Full Section Headings, Group Titles, Badges, Order & Note Settings -->
+                        <div id="rates-inner-meta" class="hidden p-4 sm:p-5 rounded-2xl bg-emerald-50/85 border border-emerald-200 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-3">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-yuyen-dark">แก้ไขหัวข้อ ชื่อหมวด ป้ายรับประกัน และลำดับหมวดบริการทั้งหมด</h4>
+                                    <p class="text-[11px] text-slate-700">ปรับแก้ตัวหนังสือทุกจุดในส่วน "รายการบริการล้าง ซ่อม และติดตั้ง" บนหน้าเว็บได้อิสระ</p>
+                                </div>
                                 <button type="button" onclick="switchRatesInnerMode('list')" class="px-3 py-1.5 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-[11px] font-bold">← กลับไปรายการเดิม</button>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] font-bold text-yuyen-dark mb-1">ป้ายมุมขวาหมวดล้างแอร์</label>
-                                    <input id="cfg-rates-clean-badge" type="text" placeholder="เช่น รับประกันน้ำหยด 30 วัน" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold text-yuyen-dark mb-1">ป้ายมุมขวาหมวดติดตั้ง</label>
-                                    <input id="cfg-rates-install-badge" type="text" placeholder="เช่น มาตรฐานวิศวกรรม" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white font-semibold">
-                                </div>
-                                <div class="sm:col-span-2">
-                                    <label class="block text-[11px] font-bold text-yuyen-dark mb-1">ข้อความหมายเหตุสำคัญใต้ตารางรายการบริการ</label>
-                                    <input id="cfg-rates-note-text" type="text" placeholder="ข้อความหมายเหตุสำคัญใต้ตารางรายการบริการ..." class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-white">
+
+                            <!-- Main Section Heading -->
+                            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 space-y-2.5">
+                                <div class="text-xs font-extrabold text-yuyen-dark">1. หัวข้อหลักด้านบนสุดของส่วนรายการบริการ</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">ป้ายแคปซูลเหนือหัวข้อหลัก</label>
+                                        <input id="cfg-rates-sec-badge" type="text" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">ชื่อหัวข้อหลัก</label>
+                                        <input id="cfg-rates-sec-title" type="text" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white font-bold">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">คำอธิบายใต้หัวข้อหลัก</label>
+                                        <input id="cfg-rates-sec-sub" type="text" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white">
+                                    </div>
                                 </div>
                             </div>
+
+                            <!-- 2 Group Cards Headings + Swap Order -->
+                            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs font-extrabold text-yuyen-dark">2. ชื่อหัวข้อและลำดับแสดงผลของ 2 หมวดบริการ</div>
+                                        <div id="cfg-rates-order-status" class="text-[11px] font-bold text-yuyen-emerald mt-0.5">ลำดับปัจจุบัน: หมวดที่ 1 แสดงก่อน → หมวดที่ 2</div>
+                                    </div>
+                                    <button type="button" onclick="swapRatesGroupOrder()" class="px-3.5 py-1.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-extrabold shadow-sm">
+                                        ⇄ สลับลำดับแสดงก่อน-หลังของ 2 หมวด
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                        <div class="text-[11px] font-extrabold text-yuyen-dark">กล่องหมวดล้าง/บำรุงรักษา</div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ชื่อหัวข้อใหญ่บนการ์ดหน้าเว็บ</label>
+                                            <input id="cfg-rates-clean-title" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white font-bold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-700 mb-0.5">คำอธิบายย่อยใต้ชื่อหัวข้อ</label>
+                                            <input id="cfg-rates-clean-sub" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ชื่อหมวดสั้น (ในป้าย)</label>
+                                                <input id="cfg-rates-clean-label" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white font-semibold">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ป้ายมุมขวาบนการ์ด</label>
+                                                <input id="cfg-rates-clean-badge" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white font-semibold">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                        <div class="text-[11px] font-extrabold text-yuyen-dark">กล่องหมวดติดตั้ง/ย้าย/เติมน้ำยา</div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ชื่อหัวข้อใหญ่บนการ์ดหน้าเว็บ</label>
+                                            <input id="cfg-rates-install-title" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white font-bold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-700 mb-0.5">คำอธิบายย่อยใต้ชื่อหัวข้อ</label>
+                                            <input id="cfg-rates-install-sub" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ชื่อหมวดสั้น (ในป้าย)</label>
+                                                <input id="cfg-rates-install-label" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white font-semibold">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ป้ายมุมขวาบนการ์ด</label>
+                                                <input id="cfg-rates-install-badge" type="text" class="w-full rounded-lg border border-emerald-200 px-2.5 py-1.5 text-xs bg-white font-semibold">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Note & Survey Button -->
+                            <div class="p-3.5 rounded-xl bg-white border border-emerald-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-bold text-yuyen-dark mb-1">ข้อความหมายเหตุสำคัญใต้ตารางรายการบริการ</label>
+                                    <input id="cfg-rates-note-text" type="text" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-yuyen-dark mb-1">ข้อความปุ่มนัดสำรวจหน้างาน</label>
+                                    <input id="cfg-rates-survey-btn" type="text" class="w-full rounded-xl border border-emerald-200 px-3 py-2 text-xs bg-[#F7FCF9] focus:bg-white font-bold">
+                                </div>
+                            </div>
+
                             <div class="flex justify-end">
-                                <button type="button" onclick="saveRatesSectionMeta()" class="px-5 py-2 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-extrabold shadow-sm">บันทึกป้ายและหมายเหตุ</button>
+                                <button type="button" onclick="saveRatesSectionMeta()" class="px-6 py-2.5 rounded-xl bg-yuyen-emerald hover:bg-yuyen-dark text-white text-xs font-extrabold shadow-sm">บันทึกหัวข้อ ป้าย และหมายเหตุทั้งหมด</button>
                             </div>
                         </div>
                     </div>
@@ -4295,6 +4384,20 @@
             "id": "other_home",
             "label": "ของใช้ภายในบ้าน"
         }
+    ],
+    "ratesSectionBadge": "บริการงานระบบ • ประเมินราคาตามหน้างานจริง",
+    "ratesSectionTitle": "รายการบริการล้าง ซ่อม และติดตั้งระบบปรับอากาศ",
+    "ratesSectionSubtitle": "ระบุจำนวนรายการที่ต้องการ แล้วกดเพิ่มลงใบเสนอราคา เพื่อให้ทีมวิศวกรประเมินราคาตามสภาพหน้างานจริงได้อย่างแม่นยำ",
+    "ratesCleanTitle": "บริการล้างแอร์และบำรุงรักษา",
+    "ratesCleanSub": "ระบุจำนวนเครื่องที่ต้องการ เพื่อขอใบเสนอราคา (งานจำนวนมากมีราคาโครงการ)",
+    "ratesCleanLabel": "ล้าง/บำรุงรักษา",
+    "ratesInstallTitle": "บริการติดตั้ง ย้ายจุด และเติมน้ำยา",
+    "ratesInstallSub": "ระบุจำนวนจุด/เครื่องที่ต้องการดำเนินการ ประเมินราคาตามหน้างานจริง",
+    "ratesInstallLabel": "ติดตั้ง/ย้าย/เติมน้ำยา",
+    "ratesSurveyBtn": "+ นัดสำรวจหน้างานฟรี",
+    "ratesGroupOrder": [
+        "cleaning",
+        "install"
     ]
 };
 
@@ -4336,6 +4439,12 @@
             if (!merged.ratesCleanBadge) merged.ratesCleanBadge = defaultState.ratesCleanBadge;
             if (!merged.ratesInstallBadge) merged.ratesInstallBadge = defaultState.ratesInstallBadge;
             if (!merged.ratesNoteText) merged.ratesNoteText = defaultState.ratesNoteText;
+            ['ratesSectionBadge','ratesSectionTitle','ratesSectionSubtitle','ratesCleanTitle','ratesCleanSub','ratesCleanLabel','ratesInstallTitle','ratesInstallSub','ratesInstallLabel','ratesSurveyBtn'].forEach(k => {
+                if (!merged[k]) merged[k] = defaultState[k];
+            });
+            if (!Array.isArray(merged.ratesGroupOrder) || merged.ratesGroupOrder.length < 2) {
+                merged.ratesGroupOrder = JSON.parse(JSON.stringify(defaultState.ratesGroupOrder));
+            }
             merged.payment = Object.assign({}, JSON.parse(JSON.stringify(defaultState.payment)), (parsed && parsed.payment) || {});
             merged.driveBackupConfig = Object.assign({}, JSON.parse(JSON.stringify(defaultState.driveBackupConfig)), (parsed && parsed.driveBackupConfig) || {});
             // V.4.04 Non-destructive 3-group separation: เครื่องปรับอากาศ (ac) / อะไหล่แอร์ (parts) / สินค้าอื่นๆ (other)
@@ -4673,9 +4782,24 @@
             setText('footer-copy-company', cleanFullName);
             setText('footer-tax-id', appState.taxId);
             setText('footer-phone', appState.phone);
+            setText('rates-section-badge', appState.ratesSectionBadge || defaultState.ratesSectionBadge);
+            setText('rates-section-title', appState.ratesSectionTitle || defaultState.ratesSectionTitle);
+            setText('rates-section-subtitle', appState.ratesSectionSubtitle || defaultState.ratesSectionSubtitle);
+            setText('rates-clean-title', appState.ratesCleanTitle || defaultState.ratesCleanTitle);
+            setText('rates-clean-sub', appState.ratesCleanSub || defaultState.ratesCleanSub);
             setText('rates-clean-badge', appState.ratesCleanBadge || defaultState.ratesCleanBadge);
+            setText('rates-install-title', appState.ratesInstallTitle || defaultState.ratesInstallTitle);
+            setText('rates-install-sub', appState.ratesInstallSub || defaultState.ratesInstallSub);
             setText('rates-install-badge', appState.ratesInstallBadge || defaultState.ratesInstallBadge);
             setText('rates-note-text', appState.ratesNoteText || defaultState.ratesNoteText);
+            setText('rates-survey-btn', appState.ratesSurveyBtn || defaultState.ratesSurveyBtn);
+            const rOrd = Array.isArray(appState.ratesGroupOrder) && appState.ratesGroupOrder.length >= 2 ? appState.ratesGroupOrder : ['cleaning', 'install'];
+            const cleanCardEl = document.getElementById('rates-card-cleaning');
+            const instCardEl = document.getElementById('rates-card-install');
+            if (cleanCardEl && instCardEl) {
+                cleanCardEl.style.order = rOrd[0] === 'cleaning' ? '1' : '2';
+                instCardEl.style.order = rOrd[0] === 'install' ? '1' : '2';
+            }
             renderServicesGrid();
             applyPaymentAndFabToDOM();
 
@@ -5500,7 +5624,7 @@
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V4_05',
+                            source: 'YuyenEngineeringWeb_V4_06',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFull || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',
@@ -6392,8 +6516,8 @@
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.05',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.05',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.06',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.06',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -6416,7 +6540,7 @@
                 || getAdminSecretKey()).trim();
             const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.05)
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.06)
 // 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
 // 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
 //    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
@@ -8065,28 +8189,101 @@ function doGet(e) {
             }
 
             const ratesListEl = document.getElementById('admin-rates-list');
-            const allRatesFull = [
-                ...(appState.ratesCleaning || []).map(r => ({ ...r, grp: 'cleaning', grpLabel: 'ล้าง/บำรุงรักษา' })),
-                ...(appState.ratesInstall || []).map(r => ({ ...r, grp: 'install', grpLabel: 'ติดตั้ง/ย้าย/เติมน้ำยา' }))
-            ];
+            const cleanGrpLbl = (appState.ratesCleanLabel || defaultState.ratesCleanLabel || 'ล้าง/บำรุงรักษา').trim();
+            const instGrpLbl = (appState.ratesInstallLabel || defaultState.ratesInstallLabel || 'ติดตั้ง/ย้าย/เติมน้ำยา').trim();
+            const rOrder = (Array.isArray(appState.ratesGroupOrder) && appState.ratesGroupOrder.length >= 2) ? appState.ratesGroupOrder : ['cleaning', 'install'];
+
+            // Sync group dropdown labels in Admin Tab 5
+            const rateFilterSel = document.getElementById('admin-rates-filter-grp');
+            if (rateFilterSel) {
+                const curRf = rateFilterSel.value || 'all';
+                rateFilterSel.innerHTML = `<option value="all">แสดงทุกหมวดบริการ</option>`
+                    + rOrder.map(g => `<option value="${g}">หมวด: ${escapeHtml(g === 'cleaning' ? cleanGrpLbl : instGrpLbl)}</option>`).join('');
+                rateFilterSel.value = curRf;
+            }
+            const newRateGrpSel = document.getElementById('new-rate-group');
+            if (newRateGrpSel) {
+                const curNg = newRateGrpSel.value || rOrder[0];
+                newRateGrpSel.innerHTML = rOrder.map(g => `<option value="${g}">หมวด: ${escapeHtml(g === 'cleaning' ? cleanGrpLbl : instGrpLbl)}</option>`).join('');
+                newRateGrpSel.value = (curNg === 'cleaning' || curNg === 'install') ? curNg : rOrder[0];
+            }
+
+            const allRatesFull = [];
+            rOrder.forEach(gKey => {
+                const srcArr = gKey === 'cleaning' ? (appState.ratesCleaning || []) : (appState.ratesInstall || []);
+                const gLbl = gKey === 'cleaning' ? cleanGrpLbl : instGrpLbl;
+                srcArr.forEach((r, posIdx) => {
+                    allRatesFull.push({ ...r, grp: gKey, grpLabel: gLbl, posInGrp: posIdx + 1, totalInGrp: srcArr.length });
+                });
+            });
+
             setText('subtab-rates-badge', allRatesFull.length);
             if (ratesListEl) {
                 const rateFGrp = (document.getElementById('admin-rates-filter-grp') && document.getElementById('admin-rates-filter-grp').value) || 'all';
-                const allRates = allRatesFull.filter(r => rateFGrp === 'all' || r.grp === rateFGrp);
+                const rateFQ = ((document.getElementById('admin-rates-filter-q') && document.getElementById('admin-rates-filter-q').value) || '').trim().toLowerCase();
+                const allRates = allRatesFull.filter(r => {
+                    if (rateFGrp !== 'all' && r.grp !== rateFGrp) return false;
+                    if (rateFQ && !(r.title || '').toLowerCase().includes(rateFQ) && !(r.desc || '').toLowerCase().includes(rateFQ) && !(r.unit || '').toLowerCase().includes(rateFQ)) return false;
+                    return true;
+                });
+
                 ratesListEl.innerHTML = allRates.map(r => `
-                    <div class="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200 flex flex-col lg:flex-row lg:items-center justify-between gap-2 text-xs">
-                        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <input id="edit-rate-title-${r.id}" type="text" value="${(r.title||'').replace(/"/g,'&quot;')}" class="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs font-bold text-yuyen-dark">
-                            <input id="edit-rate-desc-${r.id}" type="text" value="${(r.desc||'').replace(/"/g,'&quot;')}" class="rounded-lg border border-emerald-200 bg-white px-2.5 py-1.5 text-xs text-slate-600">
+                    <div draggable="true"
+                         data-rate-id="${r.id}"
+                         data-rate-grp="${r.grp}"
+                         ondragstart="onRateDragStart(event, ${r.id}, '${r.grp}')"
+                         ondragover="onRateDragOver(event, ${r.id}, '${r.grp}')"
+                         ondragleave="onRateDragLeave(event)"
+                         ondrop="onRateDrop(event, ${r.id}, '${r.grp}')"
+                         ondragend="onRateDragEnd(event)"
+                         class="rate-admin-row p-3 rounded-2xl bg-emerald-50/45 border border-emerald-200 hover:border-yuyen-emerald/75 transition-all space-y-2.5 text-xs shadow-sm">
+                        <!-- Top Row: Drag Handle + Order Jump + Full Readable Title & Description Inputs -->
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <div class="drag-grip-handle flex flex-col items-center justify-center px-1.5 py-2 rounded-xl bg-white hover:bg-yuyen-lime/40 border border-emerald-200 text-yuyen-emerald select-none shrink-0" title="ลากเมาส์ค้างแล้วปล่อยเพื่อเรียงลำดับก่อน-หลัง (ลากข้ามหมวดได้)">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg>
+                                <span class="text-[9px] font-extrabold leading-none mt-0.5">ลาก</span>
+                            </div>
+                            <div class="flex flex-col items-center shrink-0" title="พิมพ์เลขลำดับภายในหมวดนี้ (1 ถึง ${r.totalInGrp}) แล้วกด Enter เพื่อย้ายตำแหน่งทันที">
+                                <span class="text-[9px] font-bold text-slate-600">ลำดับ</span>
+                                <input type="number" min="1" max="${r.totalInGrp}" value="${r.posInGrp}"
+                                       draggable="false"
+                                       onmousedown="event.stopPropagation()"
+                                       onchange="jumpRateOrder(${r.id}, '${r.grp}', this.value)"
+                                       class="w-11 text-center rounded-lg border border-emerald-300 bg-white py-1 text-xs font-extrabold text-yuyen-dark focus:border-yuyen-primary focus:outline-none">
+                            </div>
+                            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 min-w-0">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-700 mb-0.5">ชื่อหัวข้อรายการบริการ</label>
+                                    <input id="edit-rate-title-${r.id}" type="text" draggable="false" onmousedown="event.stopPropagation()" value="${(r.title||'').replace(/"/g,'&quot;')}" class="w-full rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs font-bold text-yuyen-dark focus:outline-none focus:border-yuyen-primary">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-700 mb-0.5">รายละเอียดย่อย</label>
+                                    <input id="edit-rate-desc-${r.id}" type="text" draggable="false" onmousedown="event.stopPropagation()" value="${(r.desc||'').replace(/"/g,'&quot;')}" class="w-full rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-yuyen-primary">
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                            <span class="px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-[10px] font-bold text-yuyen-emerald">${r.grpLabel}</span>
-                            <input id="edit-rate-unit-${r.id}" type="text" value="${(r.unit||'').replace(/"/g,'&quot;')}" placeholder="หน่วยนับ" class="w-20 rounded-lg border border-emerald-200 bg-white px-2 py-1.5 text-xs font-bold text-yuyen-dark text-center">
-                            <button type="button" onclick="updateRateItem(${r.id}, '${r.grp}')" class="px-2.5 py-1.5 rounded-lg bg-yuyen-emerald hover:bg-yuyen-dark text-white font-bold">บันทึก</button>
-                            <button type="button" onclick="deleteRateItem(${r.id}, '${r.grp}')" class="px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">ลบ</button>
+
+                        <!-- Bottom Toolbar: Move Top + Group Selector + Unit + Save & Delete -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-200/70">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="jumpRateOrder(${r.id}, '${r.grp}', 1)" ${r.posInGrp === 1 ? 'disabled' : ''} class="px-2.5 h-7 rounded-lg bg-white hover:bg-emerald-100 disabled:opacity-35 border border-emerald-200 text-yuyen-dark text-[11px] font-extrabold" title="ย้ายขึ้นลำดับแรกสุดของหมวดนี้">⤒ บนสุด</button>
+                                <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 ml-1">หมวด:
+                                    <select id="edit-rate-grp-${r.id}" draggable="false" onmousedown="event.stopPropagation()" onchange="quickMoveRateGroup(${r.id}, '${r.grp}', this.value)" class="rounded-lg border border-emerald-200 bg-white px-2 py-1 text-[11px] font-bold text-yuyen-emerald focus:outline-none focus:border-yuyen-primary" title="เปลี่ยนหมวดบริการได้ทันที">
+                                        <option value="cleaning" ${r.grp === 'cleaning' ? 'selected' : ''}>${escapeHtml(cleanGrpLbl)}</option>
+                                        <option value="install" ${r.grp === 'install' ? 'selected' : ''}>${escapeHtml(instGrpLbl)}</option>
+                                    </select>
+                                </label>
+                                <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 ml-1">หน่วย:
+                                    <input id="edit-rate-unit-${r.id}" type="text" draggable="false" onmousedown="event.stopPropagation()" value="${(r.unit||'').replace(/"/g,'&quot;')}" placeholder="หน่วยนับ" class="w-20 rounded-lg border border-emerald-200 bg-white px-2 py-1 text-xs font-bold text-yuyen-dark text-center focus:outline-none focus:border-yuyen-primary">
+                                </label>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="updateRateItem(${r.id}, '${r.grp}')" class="px-3.5 py-1.5 rounded-lg bg-yuyen-emerald hover:bg-yuyen-dark text-white font-extrabold shadow-sm">บันทึก</button>
+                                <button type="button" onclick="deleteRateItem(${r.id}, '${r.grp}')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold">ลบ</button>
+                            </div>
                         </div>
                     </div>
-                `).join('');
+                `).join('') || '<div class="text-center py-6 text-xs text-slate-600">ไม่พบรายการบริการที่ตรงกับเงื่อนไข</div>';
             }
 
             const newsListEl = document.getElementById('admin-news-list');
@@ -8095,12 +8292,21 @@ function doGet(e) {
             if (newsListEl) {
                 const newsFQ = ((document.getElementById('admin-news-filter-q') && document.getElementById('admin-news-filter-q').value) || '').trim().toLowerCase();
                 const filteredNews = allNewsFull.filter(n => !newsFQ || (n.title || '').toLowerCase().includes(newsFQ) || (n.cat || '').toLowerCase().includes(newsFQ) || (n.desc || '').toLowerCase().includes(newsFQ));
-                newsListEl.innerHTML = filteredNews.map(n => {
+                newsListEl.innerHTML = filteredNews.map((n, nIdx) => {
                     const detailLen = (n.content || '').trim().length;
+                    const realIdx = allNewsFull.findIndex(x => x.id === n.id);
                     return `
-                    <div class="p-3 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-3 text-xs">
+                    <div draggable="true"
+                         ondragstart="onNewsDragStart(event, ${n.id})"
+                         ondragover="onRateDragOver(event, ${n.id}, 'news')"
+                         ondragleave="onRateDragLeave(event)"
+                         ondrop="onNewsDrop(event, ${n.id})"
+                         ondragend="onRateDragEnd(event)"
+                         class="rate-admin-row p-3 rounded-xl bg-white border border-emerald-200 hover:border-yuyen-emerald/75 flex items-center justify-between gap-3 text-xs transition-all">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${n.img}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                            <div class="drag-grip-handle px-1 py-1.5 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/40 border border-emerald-200 text-yuyen-emerald text-[10px] font-extrabold select-none shrink-0" title="ลากเพื่อสลับลำดับบทความ">⋮⋮</div>
+                            <span class="text-[10px] font-extrabold text-yuyen-dark bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5 shrink-0">#${realIdx + 1}</span>
+                            <img src="${n.img}" draggable="false" class="w-12 h-12 rounded-lg object-cover shrink-0">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="text-[10px] font-bold text-yuyen-emerald">${escapeHtml(n.cat || 'ข่าวสาร')}</span>
@@ -8117,9 +8323,29 @@ function doGet(e) {
                 }).join('') || '<div class="col-span-full text-center py-6 text-xs text-slate-600">ยังไม่มีข่าวสาร</div>';
             }
 
+            setVal('cfg-rates-sec-badge', appState.ratesSectionBadge || defaultState.ratesSectionBadge);
+            setVal('cfg-rates-sec-title', appState.ratesSectionTitle || defaultState.ratesSectionTitle);
+            setVal('cfg-rates-sec-sub', appState.ratesSectionSubtitle || defaultState.ratesSectionSubtitle);
+            setVal('cfg-rates-clean-title', appState.ratesCleanTitle || defaultState.ratesCleanTitle);
+            setVal('cfg-rates-clean-sub', appState.ratesCleanSub || defaultState.ratesCleanSub);
+            setVal('cfg-rates-clean-label', appState.ratesCleanLabel || defaultState.ratesCleanLabel);
             setVal('cfg-rates-clean-badge', appState.ratesCleanBadge || defaultState.ratesCleanBadge);
+            setVal('cfg-rates-install-title', appState.ratesInstallTitle || defaultState.ratesInstallTitle);
+            setVal('cfg-rates-install-sub', appState.ratesInstallSub || defaultState.ratesInstallSub);
+            setVal('cfg-rates-install-label', appState.ratesInstallLabel || defaultState.ratesInstallLabel);
             setVal('cfg-rates-install-badge', appState.ratesInstallBadge || defaultState.ratesInstallBadge);
             setVal('cfg-rates-note-text', appState.ratesNoteText || defaultState.ratesNoteText);
+            setVal('cfg-rates-survey-btn', appState.ratesSurveyBtn || defaultState.ratesSurveyBtn);
+            const ordStatEl = document.getElementById('cfg-rates-order-status');
+            if (ordStatEl) {
+                const firstName = rOrder[0] === 'cleaning'
+                    ? (appState.ratesCleanTitle || defaultState.ratesCleanTitle)
+                    : (appState.ratesInstallTitle || defaultState.ratesInstallTitle);
+                const secondName = rOrder[0] === 'cleaning'
+                    ? (appState.ratesInstallTitle || defaultState.ratesInstallTitle)
+                    : (appState.ratesCleanTitle || defaultState.ratesCleanTitle);
+                ordStatEl.textContent = `ลำดับปัจจุบัน: 1) ${firstName}  →  2) ${secondName}`;
+            }
 
             const srvListEl = document.getElementById('admin-services-list');
             const srvsAll = appState.services || defaultState.services;
@@ -8127,9 +8353,17 @@ function doGet(e) {
             if (srvListEl) {
                 const srvs = srvsAll;
                 srvListEl.innerHTML = srvs.map((s, idx) => `
-                    <div class="p-3 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2.5 text-xs">
+                    <div draggable="true"
+                         ondragstart="onServiceCardDragStart(event, ${s.id})"
+                         ondragover="onRateDragOver(event, ${s.id}, 'srv')"
+                         ondragleave="onRateDragLeave(event)"
+                         ondrop="onServiceCardDrop(event, ${s.id})"
+                         ondragend="onRateDragEnd(event)"
+                         class="rate-admin-row p-3 rounded-xl bg-white border border-emerald-200 hover:border-yuyen-emerald/75 flex items-center justify-between gap-2.5 text-xs transition-all">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${s.img}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                            <div class="drag-grip-handle px-1 py-1.5 rounded-lg bg-emerald-50 hover:bg-yuyen-lime/40 border border-emerald-200 text-yuyen-emerald text-[10px] font-extrabold select-none shrink-0" title="ลากเพื่อสลับลำดับการ์ดบริการ">⋮⋮</div>
+                            <span class="text-[10px] font-extrabold text-yuyen-dark bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5 shrink-0">#${idx + 1}</span>
+                            <img src="${s.img}" draggable="false" class="w-12 h-12 rounded-lg object-cover shrink-0">
                             <div class="min-w-0">
                                 <div class="text-[10px] font-bold text-yuyen-emerald truncate">${escapeHtml(s.badge || 'บริการหลัก')}</div>
                                 <div class="font-bold text-yuyen-dark truncate">${escapeHtml(s.title)}</div>
@@ -8365,15 +8599,191 @@ function doGet(e) {
 
         function updateRateItem(id, grp) {
             const list = getRateGroupList(grp);
-            const r = list.find(x => x.id === id);
-            if (!r) return;
-            r.title = document.getElementById('edit-rate-title-' + id).value.trim() || r.title;
-            r.desc = document.getElementById('edit-rate-desc-' + id).value.trim();
+            const idx = list.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const r = list[idx];
+            r.title = (document.getElementById('edit-rate-title-' + id) ? document.getElementById('edit-rate-title-' + id).value.trim() : '') || r.title;
+            r.desc = document.getElementById('edit-rate-desc-' + id) ? document.getElementById('edit-rate-desc-' + id).value.trim() : (r.desc || '');
             const uEl = document.getElementById('edit-rate-unit-' + id);
             if (uEl) r.unit = uEl.value.trim() || 'รายการ';
             r.price = 0;
+
+            const grpEl = document.getElementById('edit-rate-grp-' + id);
+            const targetGrp = (grpEl && grpEl.value) ? grpEl.value : grp;
+            if (targetGrp !== grp) {
+                list.splice(idx, 1);
+                getRateGroupList(targetGrp).push(r);
+            }
             saveState();
+            renderServiceRates();
+            renderAdminLists();
             alert('บันทึกรายการบริการเรียบร้อยแล้วครับ');
+        }
+
+        function quickMoveRateGroup(id, fromGrp, toGrp) {
+            if (!toGrp || fromGrp === toGrp) return;
+            const srcList = getRateGroupList(fromGrp);
+            const idx = srcList.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const item = srcList[idx];
+            // Preserve any unsaved text edits in the row before moving!
+            const tEl = document.getElementById('edit-rate-title-' + id);
+            const dEl = document.getElementById('edit-rate-desc-' + id);
+            const uEl = document.getElementById('edit-rate-unit-' + id);
+            if (tEl && tEl.value.trim()) item.title = tEl.value.trim();
+            if (dEl) item.desc = dEl.value.trim();
+            if (uEl && uEl.value.trim()) item.unit = uEl.value.trim();
+            srcList.splice(idx, 1);
+            getRateGroupList(toGrp).push(item);
+            saveState();
+            renderServiceRates();
+            renderAdminLists();
+        }
+
+        function jumpRateOrder(id, grp, desiredPosRaw) {
+            const list = getRateGroupList(grp);
+            const curIdx = list.findIndex(x => x.id === id);
+            if (curIdx === -1 || list.length <= 1) return;
+            let desiredPos = parseInt(desiredPosRaw, 10);
+            if (isNaN(desiredPos)) { renderAdminLists(); return; }
+            desiredPos = Math.max(1, Math.min(list.length, desiredPos));
+            if (desiredPos - 1 === curIdx) { renderAdminLists(); return; }
+            const [picked] = list.splice(curIdx, 1);
+            list.splice(desiredPos - 1, 0, picked);
+            saveState();
+            renderServiceRates();
+            renderAdminLists();
+        }
+
+        /* ==================== DRAG & DROP ENGINE FOR SERVICE RATES, NEWS & HOMEPAGE SERVICES (V.4.06) ==================== */
+        let draggedRateMeta = null;
+        let draggedRateDropPos = 'before';
+        let draggedNewsId = null;
+        let draggedServiceCardId = null;
+
+        function onRateDragStart(e, id, grp) {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (['INPUT', 'SELECT', 'TEXTAREA', 'OPTION'].includes(tag)) {
+                e.preventDefault();
+                return;
+            }
+            draggedRateMeta = { id, grp };
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', `${grp}:${id}`); } catch (err) {}
+            if (e.currentTarget) e.currentTarget.classList.add('prod-row-dragging');
+        }
+
+        function onRateDragOver(e, targetId, targetGrp) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const row = e.currentTarget;
+            if (!row) return;
+            const rect = row.getBoundingClientRect();
+            const isAfter = (e.clientY - rect.top) > (rect.height / 2);
+            draggedRateDropPos = isAfter ? 'after' : 'before';
+            row.classList.toggle('prod-row-drop-after', isAfter);
+            row.classList.toggle('prod-row-drop-before', !isAfter);
+        }
+
+        function onRateDragLeave(e) {
+            if (e.currentTarget) {
+                e.currentTarget.classList.remove('prod-row-drop-before', 'prod-row-drop-after');
+            }
+        }
+
+        function onRateDrop(e, targetId, targetGrp) {
+            e.preventDefault();
+            if (e.currentTarget) {
+                e.currentTarget.classList.remove('prod-row-drop-before', 'prod-row-drop-after');
+            }
+            const meta = draggedRateMeta;
+            draggedRateMeta = null;
+            if (!meta || (meta.id === targetId && meta.grp === targetGrp)) return;
+
+            const srcList = getRateGroupList(meta.grp);
+            const srcIdx = srcList.findIndex(x => x.id === meta.id);
+            if (srcIdx === -1) return;
+
+            // Preserve any unsaved text in dragged row before moving
+            const item = srcList[srcIdx];
+            const tEl = document.getElementById('edit-rate-title-' + meta.id);
+            const dEl = document.getElementById('edit-rate-desc-' + meta.id);
+            const uEl = document.getElementById('edit-rate-unit-' + meta.id);
+            if (tEl && tEl.value.trim()) item.title = tEl.value.trim();
+            if (dEl) item.desc = dEl.value.trim();
+            if (uEl && uEl.value.trim()) item.unit = uEl.value.trim();
+
+            srcList.splice(srcIdx, 1);
+            const tgtList = getRateGroupList(targetGrp);
+            const tgtIdx = tgtList.findIndex(x => x.id === targetId);
+            if (tgtIdx === -1) {
+                tgtList.push(item);
+            } else {
+                const insertAt = draggedRateDropPos === 'after' ? tgtIdx + 1 : tgtIdx;
+                tgtList.splice(insertAt, 0, item);
+            }
+            saveState();
+            renderServiceRates();
+            renderAdminLists();
+        }
+
+        function onRateDragEnd(e) {
+            draggedRateMeta = null;
+            draggedNewsId = null;
+            draggedServiceCardId = null;
+            document.querySelectorAll('.rate-admin-row').forEach(el => {
+                el.classList.remove('prod-row-dragging', 'prod-row-drop-before', 'prod-row-drop-after');
+            });
+        }
+
+        function onNewsDragStart(e, id) {
+            draggedNewsId = id;
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', String(id)); } catch (err) {}
+            if (e.currentTarget) e.currentTarget.classList.add('prod-row-dragging');
+        }
+
+        function onNewsDrop(e, targetId) {
+            e.preventDefault();
+            if (e.currentTarget) e.currentTarget.classList.remove('prod-row-drop-before', 'prod-row-drop-after');
+            const srcId = draggedNewsId;
+            draggedNewsId = null;
+            if (!srcId || srcId === targetId) return;
+            const list = appState.news || [];
+            const srcIdx = list.findIndex(x => x.id === srcId);
+            if (srcIdx === -1) return;
+            const [moved] = list.splice(srcIdx, 1);
+            const tgtIdx = list.findIndex(x => x.id === targetId);
+            if (tgtIdx === -1) list.push(moved);
+            else list.splice(draggedRateDropPos === 'after' ? tgtIdx + 1 : tgtIdx, 0, moved);
+            saveState();
+            renderNews();
+            renderAdminLists();
+        }
+
+        function onServiceCardDragStart(e, id) {
+            draggedServiceCardId = id;
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', String(id)); } catch (err) {}
+            if (e.currentTarget) e.currentTarget.classList.add('prod-row-dragging');
+        }
+
+        function onServiceCardDrop(e, targetId) {
+            e.preventDefault();
+            if (e.currentTarget) e.currentTarget.classList.remove('prod-row-drop-before', 'prod-row-drop-after');
+            const srcId = draggedServiceCardId;
+            draggedServiceCardId = null;
+            if (!srcId || srcId === targetId) return;
+            const list = appState.services || [];
+            const srcIdx = list.findIndex(x => x.id === srcId);
+            if (srcIdx === -1) return;
+            const [moved] = list.splice(srcIdx, 1);
+            const tgtIdx = list.findIndex(x => x.id === targetId);
+            if (tgtIdx === -1) list.push(moved);
+            else list.splice(draggedRateDropPos === 'after' ? tgtIdx + 1 : tgtIdx, 0, moved);
+            saveState();
+            renderServicesGrid();
+            renderAdminLists();
         }
 
         function deleteRateItem(id, grp) {
@@ -8386,11 +8796,16 @@ function doGet(e) {
         }
 
         function resetDefaultRates() {
-            if (!confirm('คืนค่ารายการบริการทั้งหมดกลับเป็นค่าเริ่มต้น?')) return;
+            if (!confirm('คืนค่ารายการบริการ หัวข้อ และลำดับหมวดทั้งหมดกลับเป็นค่าเริ่มต้น?')) return;
             appState.ratesCleaning = JSON.parse(JSON.stringify(defaultState.ratesCleaning));
             appState.ratesInstall = JSON.parse(JSON.stringify(defaultState.ratesInstall));
             appState.ratesAccessories = JSON.parse(JSON.stringify(defaultState.ratesAccessories));
+            ['ratesSectionBadge','ratesSectionTitle','ratesSectionSubtitle','ratesCleanTitle','ratesCleanSub','ratesCleanLabel','ratesCleanBadge','ratesInstallTitle','ratesInstallSub','ratesInstallLabel','ratesInstallBadge','ratesNoteText','ratesSurveyBtn'].forEach(k => {
+                appState[k] = defaultState[k];
+            });
+            appState.ratesGroupOrder = JSON.parse(JSON.stringify(defaultState.ratesGroupOrder));
             saveState();
+            renderServiceRates();
             renderAdminLists();
         }
 
@@ -9613,11 +10028,31 @@ function doGet(e) {
         }
 
         function saveRatesSectionMeta() {
+            appState.ratesSectionBadge = getVal('cfg-rates-sec-badge', defaultState.ratesSectionBadge) || defaultState.ratesSectionBadge;
+            appState.ratesSectionTitle = getVal('cfg-rates-sec-title', defaultState.ratesSectionTitle) || defaultState.ratesSectionTitle;
+            appState.ratesSectionSubtitle = getVal('cfg-rates-sec-sub', defaultState.ratesSectionSubtitle) || defaultState.ratesSectionSubtitle;
+            appState.ratesCleanTitle = getVal('cfg-rates-clean-title', defaultState.ratesCleanTitle) || defaultState.ratesCleanTitle;
+            appState.ratesCleanSub = getVal('cfg-rates-clean-sub', defaultState.ratesCleanSub) || defaultState.ratesCleanSub;
+            appState.ratesCleanLabel = getVal('cfg-rates-clean-label', defaultState.ratesCleanLabel) || defaultState.ratesCleanLabel;
             appState.ratesCleanBadge = getVal('cfg-rates-clean-badge', defaultState.ratesCleanBadge) || defaultState.ratesCleanBadge;
+            appState.ratesInstallTitle = getVal('cfg-rates-install-title', defaultState.ratesInstallTitle) || defaultState.ratesInstallTitle;
+            appState.ratesInstallSub = getVal('cfg-rates-install-sub', defaultState.ratesInstallSub) || defaultState.ratesInstallSub;
+            appState.ratesInstallLabel = getVal('cfg-rates-install-label', defaultState.ratesInstallLabel) || defaultState.ratesInstallLabel;
             appState.ratesInstallBadge = getVal('cfg-rates-install-badge', defaultState.ratesInstallBadge) || defaultState.ratesInstallBadge;
             appState.ratesNoteText = getVal('cfg-rates-note-text', defaultState.ratesNoteText) || defaultState.ratesNoteText;
+            appState.ratesSurveyBtn = getVal('cfg-rates-survey-btn', defaultState.ratesSurveyBtn) || defaultState.ratesSurveyBtn;
             saveState();
-            alert('บันทึกป้ายรับประกันและข้อความหมายเหตุส่วนบริการเรียบร้อยแล้วครับ');
+            renderAdminLists();
+            alert('บันทึกหัวข้อ ป้ายรับประกัน และหมายเหตุส่วนรายการบริการเรียบร้อยแล้วครับ');
+        }
+
+        function swapRatesGroupOrder() {
+            const cur = (Array.isArray(appState.ratesGroupOrder) && appState.ratesGroupOrder.length >= 2)
+                ? appState.ratesGroupOrder : ['cleaning', 'install'];
+            appState.ratesGroupOrder = [cur[1], cur[0]];
+            saveState();
+            renderServiceRates();
+            renderAdminLists();
         }
 
         async function adminSaveServiceCard(e) {
@@ -10496,7 +10931,7 @@ function doGet(e) {
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.4.05';
+        const WEB_PORTAL_VERSION = 'V.4.06';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -11025,7 +11460,7 @@ function doGet(e) {
             const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_05.json';
+            a.download = 'yuyen_website_backup_v4_06.json';
             a.click();
         }
 
