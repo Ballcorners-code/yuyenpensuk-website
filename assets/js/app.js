@@ -1125,7 +1125,7 @@ async function copyTextWithFallback(text) {
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            source: 'YuyenEngineeringWeb_V4_06',
+                            source: 'YuyenEngineeringWeb_V4_07',
                             isTest: !!isTest,
                             notifyEmail: recipientEmail,
                             companyName: appState.companyFullName || 'บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด',

@@ -707,8 +707,8 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.06',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.06',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.07',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.07',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -731,7 +731,7 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 || getAdminSecretKey()).trim() || 'CHANGE_TO_YOUR_STRONG_SECRET_KEY';
             const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.06)
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.07)
 // 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
 // 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
 //    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
@@ -4521,7 +4521,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.4.06';
+        const WEB_PORTAL_VERSION = 'V.4.07';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -5050,7 +5050,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
             const blob = new Blob([JSON.stringify(stripSensitiveState(appState), null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_06.json';
+            a.download = 'yuyen_website_backup_v4_07.json';
             a.click();
         }
 
