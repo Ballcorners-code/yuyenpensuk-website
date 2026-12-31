@@ -707,8 +707,8 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.07',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.07',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.08',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.08',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -731,20 +731,30 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 || getAdminSecretKey()).trim() || 'CHANGE_TO_YOUR_STRONG_SECRET_KEY';
             const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.07)
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.08)
 // 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
 // 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
 //    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
 
-const SCRIPT_VERSION = "V.4.03";
+const SCRIPT_VERSION = "V.4.08";
 const NOTIFY_EMAIL = "${targetEmail}";
 const ADMIN_SECRET_KEY = "${secretKey}"; // รหัสลับเฉพาะแอดมิน (ต้องตรงกับหน้าเว็บ)
 const SHEET_FILE_NAME = "Yuyen_Website_Inquiries";
 const DRIVE_BACKUP_ROOT_FOLDER = "${backupFolderName}";
 const LINE_CHANNEL_TOKEN = ""; // (ไม่บังคับ) ใส่ Channel Access Token ของ LINE OA
 const LINE_TARGET_ID = "";     // (ไม่บังคับ) ใส่ User ID หรือ Group ID ปลายทางใน LINE
+const DEFAULT_ADMIN_USER = "admin";
+const DEFAULT_ADMIN_PASS = "Ball@2345"; // รหัสผ่านแอดมินเริ่มต้น (เปลี่ยนจากหน้าเว็บแล้วซิงก์ทุกเบราว์เซอร์ทันที)
+
+function getStoredAdminAuth() {
+  const props = PropertiesService.getScriptProperties();
+  return {
+    user: props.getProperty("ADMIN_USER") || DEFAULT_ADMIN_USER,
+    pass: props.getProperty("ADMIN_PASS") || DEFAULT_ADMIN_PASS
+  };
+}
 
 function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
@@ -924,6 +934,29 @@ function doPost(e) {
       }
       file.setTrashed(true);
       return jsonResponse({ status: "ok", deleted: data.fileId });
+    }
+
+    // --- 1C-2. ตรวจสอบการล็อกอินแอดมินจากทุกเบราว์เซอร์ (V.4.08) ---
+    if (action === "admin_login") {
+      const auth = getStoredAdminAuth();
+      const ok = String(data.user || "").trim() === auth.user && String(data.pass || "") === auth.pass;
+      return jsonResponse({ status: ok ? "ok" : "invalid", authChecked: true, scriptVersion: SCRIPT_VERSION });
+    }
+
+    // --- 1C-3. เปลี่ยนบัญชีผู้ใช้และรหัสผ่านแอดมินกลาง (มีผลทุกเบราว์เซอร์ทันที) ---
+    if (action === "admin_change_pass") {
+      if (!isAuthorizedKey(data.key)) {
+        return jsonResponse({ status: "unauthorized", message: "รหัสลับแอดมินไม่ตรงกัน" });
+      }
+      const newUser = String(data.newUser || "").trim();
+      const newPass = String(data.newPass || "").trim();
+      if (!newUser || !newPass) {
+        return jsonResponse({ status: "error", message: "กรุณากรอกบัญชีผู้ใช้และรหัสผ่านใหม่" });
+      }
+      const props = PropertiesService.getScriptProperties();
+      props.setProperty("ADMIN_USER", newUser);
+      props.setProperty("ADMIN_PASS", newPass);
+      return jsonResponse({ status: "ok", authUpdated: true, scriptVersion: SCRIPT_VERSION });
     }
 
     // --- 1D. รับข้อความติดต่อใหม่จากลูกค้าหน้าเว็บไซต์ (ลูกค้าไม่ต้องใช้รหัสลับ) ---
@@ -1207,23 +1240,63 @@ function doGet(e) {
             inp.type = inp.type === 'password' ? 'text' : 'password';
         }
 
-        function verifyAdminLogin(e) {
+        async function verifyAdminLogin(e) {
             e.preventDefault();
             const u = (document.getElementById('admin-user-input').value || '').trim();
             const p = (document.getElementById('admin-pass-input').value || '').trim();
-            const auth = getStoredAuth();
-            const inputHash = hashAdminPassword(p, auth.salt);
+            const submitBtn = e.target ? e.target.querySelector('button[type="submit"]') : null;
+            const origBtnText = submitBtn ? submitBtn.textContent : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'กำลังตรวจสอบรหัสผ่าน...';
+            }
 
-            if (u === auth.user && inputHash === auth.passHash) {
+            let isValid = false;
+            let checkedOnCloud = false;
+            const auth = getStoredAuth();
+
+            try {
+                const cfg = (typeof getDriveBackupConfig === 'function') ? getDriveBackupConfig() : {};
+                const gasUrl = (cfg.effectiveUrl || '').trim();
+                if (gasUrl) {
+                    const res = await fetch(gasUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'admin_login', user: u, pass: p })
+                    });
+                    const data = await res.json();
+                    if (data && (data.status === 'ok' || data.status === 'invalid') && data.authChecked) {
+                        checkedOnCloud = true;
+                        isValid = (data.status === 'ok');
+                        if (isValid) {
+                            const salt = generateAuthSalt();
+                            const passHash = hashAdminPassword(p, salt);
+                            try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ user: u, salt, passHash, changed: true })); } catch (err) {}
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Cloud auth fallback to local:', err);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = origBtnText || 'เข้าสู่ระบบ';
+                }
+            }
+
+            if (!checkedOnCloud) {
+                const inputHash = hashAdminPassword(p, auth.salt);
+                isValid = (u === auth.user && inputHash === auth.passHash);
+            }
+
+            if (isValid) {
                 const remChk = document.getElementById('admin-remember-device');
                 const remember = !!(remChk && remChk.checked);
                 setDeviceRememberedAsAdmin(remember);
                 document.getElementById('login-error-msg').classList.add('hidden');
                 document.getElementById('admin-pass-input').value = '';
                 activateAdminSession(remember, true);
-                if (!auth.changed) {
-                    showToast('คำแนะนำความปลอดภัย: กรุณาเปลี่ยนบัญชีผู้ใช้และรหัสผ่านแอดมินใหม่ในแท็บ "โลโก้ ภาพ Hero & รหัสผ่าน"', 'warning', 7000);
-                }
             } else {
                 const err = document.getElementById('login-error-msg');
                 err.classList.remove('hidden');
@@ -1233,11 +1306,45 @@ function doGet(e) {
             }
         }
 
-        function saveAdminCredentials() {
+        async function saveAdminCredentials() {
             const newUser = (document.getElementById('cfg-admin-user').value || '').trim();
             const newPass = (document.getElementById('cfg-admin-pass').value || '').trim();
             if (!newUser || !newPass) return showToast('กรุณากรอกทั้งบัญชีผู้ใช้ใหม่และรหัสผ่านใหม่ครับ', 'warning');
             if (newPass.length < 6) return showToast('เพื่อความปลอดภัย กรุณาตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษรครับ', 'warning');
+
+            const cfg = (typeof getDriveBackupConfig === 'function') ? getDriveBackupConfig() : {};
+            const gasUrl = (cfg.effectiveUrl || '').trim();
+            let syncedToCloud = false;
+
+            if (gasUrl) {
+                const secretKey = getAdminSecretKey();
+                if (!secretKey) {
+                    showToast('ยังไม่ได้ตั้งรหัสลับแอดมิน (Secret Key) ระบบจะบันทึกเฉพาะในเครื่องนี้ก่อนครับ', 'warning', 5000);
+                } else {
+                    try {
+                        const res = await fetch(gasUrl, {
+                            method: 'POST',
+                            redirect: 'follow',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: 'admin_change_pass',
+                                key: secretKey,
+                                newUser: newUser,
+                                newPass: newPass
+                            })
+                        });
+                        const data = await res.json();
+                        if (data && data.status === 'ok' && data.authUpdated) {
+                            syncedToCloud = true;
+                        } else if (data && data.status === 'unauthorized') {
+                            return showToast('บันทึกรหัสผ่านขึ้นคลาวด์ไม่สำเร็จ: รหัสลับแอดมิน (Secret Key) ไม่ตรงกับใน Apps Script ครับ', 'error', 6500);
+                        }
+                    } catch (err) {
+                        console.warn('Cloud password update warning:', err);
+                    }
+                }
+            }
+
             const salt = generateAuthSalt();
             const passHash = hashAdminPassword(newPass, salt);
             delete appState.adminUser;
@@ -1249,9 +1356,13 @@ function doGet(e) {
             }
             saveState();
             document.getElementById('cfg-admin-pass').value = '';
-            showToast('อัปเดตบัญชีผู้ใช้และรหัสผ่านใหม่ (แบบเข้ารหัส SHA-256) เรียบร้อยแล้ว กรุณาทดลองเข้าสู่ระบบด้วยรหัสใหม่ครับ', 'success', 5500);
-            logoutAdmin();
-            openAdminGate();
+            showToast(
+                syncedToCloud
+                    ? 'อัปเดตบัญชีผู้ใช้และรหัสผ่านใหม่บน Google Cloud เรียบร้อยแล้ว (มีผลกับทุกเบราว์เซอร์ทันทีครับ)'
+                    : 'อัปเดตรหัสผ่านในเครื่องนี้เรียบร้อยแล้ว (หากต้องการให้ซิงก์ทุกเบราว์เซอร์ กรุณาอัปเดตโค้ด Apps Script เป็น V.4.08)',
+                'success',
+                6000
+            );
         }
 
         function logoutAdmin() {
@@ -4521,7 +4632,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.4.07';
+        const WEB_PORTAL_VERSION = 'V.4.08';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -5050,7 +5161,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
             const blob = new Blob([JSON.stringify(stripSensitiveState(appState), null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_07.json';
+            a.download = 'yuyen_website_backup_v4_08.json';
             a.click();
         }
 

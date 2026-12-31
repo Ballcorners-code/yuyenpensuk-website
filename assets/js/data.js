@@ -1259,7 +1259,7 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
 
         const DEFAULT_FIRST_SALT = 'yuyen_v4_init_2026';
         // Precomputed SHA-256 hash of initial setup passphrase so no plaintext password is stored in source
-        const DEFAULT_FIRST_HASH = 'f4a62ee42ca58d821ce377579536a72dd9f1ed1519828ca317d7890d653530ca';
+        const DEFAULT_FIRST_HASH = '249318ff25b3a1d8d392ac5d7d9dfe42b5c3655b3b63d8ee8a11401b4ed1e4e4';
 
         function hashAdminPassword(password, salt) {
             return sha256Hex(String(salt || '') + ':' + String(password || ''));
@@ -1292,7 +1292,7 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
                     }
                 }
             } catch (e) {}
-            return { user: 'admin', salt: DEFAULT_FIRST_SALT, passHash: DEFAULT_FIRST_HASH, changed: false };
+            return { user: 'admin', salt: DEFAULT_FIRST_SALT, passHash: DEFAULT_FIRST_HASH, changed: true };
         }
 
         function stripSensitiveState(stateObj) {
