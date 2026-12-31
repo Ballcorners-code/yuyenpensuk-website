@@ -707,8 +707,8 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.08',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.08',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.09',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.09',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -731,14 +731,14 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 || getAdminSecretKey()).trim() || 'CHANGE_TO_YOUR_STRONG_SECRET_KEY';
             const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.08)
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.09)
 // 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
 // 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
 //    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
 
-const SCRIPT_VERSION = "V.4.08";
+const SCRIPT_VERSION = "V.4.09";
 const NOTIFY_EMAIL = "${targetEmail}";
 const ADMIN_SECRET_KEY = "${secretKey}"; // รหัสลับเฉพาะแอดมิน (ต้องตรงกับหน้าเว็บ)
 const SHEET_FILE_NAME = "Yuyen_Website_Inquiries";
@@ -936,7 +936,7 @@ function doPost(e) {
       return jsonResponse({ status: "ok", deleted: data.fileId });
     }
 
-    // --- 1C-2. ตรวจสอบการล็อกอินแอดมินจากทุกเบราว์เซอร์ (V.4.08) ---
+    // --- 1C-2. ตรวจสอบการล็อกอินแอดมินจากทุกเบราว์เซอร์ (V.4.09) ---
     if (action === "admin_login") {
       const auth = getStoredAdminAuth();
       const ok = String(data.user || "").trim() === auth.user && String(data.pass || "") === auth.pass;
@@ -1359,7 +1359,7 @@ function doGet(e) {
             showToast(
                 syncedToCloud
                     ? 'อัปเดตบัญชีผู้ใช้และรหัสผ่านใหม่บน Google Cloud เรียบร้อยแล้ว (มีผลกับทุกเบราว์เซอร์ทันทีครับ)'
-                    : 'อัปเดตรหัสผ่านในเครื่องนี้เรียบร้อยแล้ว (หากต้องการให้ซิงก์ทุกเบราว์เซอร์ กรุณาอัปเดตโค้ด Apps Script เป็น V.4.08)',
+                    : 'อัปเดตรหัสผ่านในเครื่องนี้เรียบร้อยแล้ว (หากต้องการให้ซิงก์ทุกเบราว์เซอร์ กรุณาอัปเดตโค้ด Apps Script เป็น V.4.09)',
                 'success',
                 6000
             );
@@ -4632,7 +4632,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.4.08';
+        const WEB_PORTAL_VERSION = 'V.4.09';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -5161,7 +5161,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
             const blob = new Blob([JSON.stringify(stripSensitiveState(appState), null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_08.json';
+            a.download = 'yuyen_website_backup_v4_09.json';
             a.click();
         }
 
@@ -5320,3 +5320,18 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
                 }
             })();
         });
+
+        function applyMarkup20Round100() {
+            const el = document.getElementById('new-prod-unit');
+            if (!el) return;
+            const base = parseFloat(el.value);
+            if (isNaN(base) || base <= 0) {
+                if (typeof showToast === 'function') showToast('กรุณากรอกราคาต้นทางก่อนกดปุ่ม +20% ปัดร้อย ครับ', 'warning');
+                return;
+            }
+            const rounded = Math.ceil((base * 1.20) / 100) * 100;
+            el.value = rounded;
+            if (typeof showToast === 'function') {
+                showToast(`คำนวณ +20% ปัดเศษหลักร้อย: ${base.toLocaleString()} → ${rounded.toLocaleString()} ฿`, 'success', 3500);
+            }
+        }
