@@ -1438,6 +1438,25 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
                 merged.brands = (merged.brands || []).filter(b => String(b || '').trim() !== 'อะไหล่แท้');
                 if (merged.brands.length === 0) merged.brands = [...defaultState.brands];
                 merged.categories = (merged.categories || []).filter(c => c && c.id !== 'parts');
+            // V.4.10 Non-destructive auto-insert of 5 verified Daikin models (+20% rounded to nearest 100)
+            // Never overwrites existing user products, custom prices, or HD images!
+            if (!parsed || !parsed.migratedDaikinBbairV410) {
+                const targetIds = [1091, 1092, 1093, 1094, 1095];
+                const existingIds = new Set((merged.products || []).map(p => Number(p.id)));
+                const existingNames = new Set((merged.products || []).map(p => String(p.name || '').trim().toLowerCase()));
+                const toInsert = (defaultState.products || []).filter(p =>
+                    targetIds.includes(Number(p.id))
+                    && !existingIds.has(Number(p.id))
+                    && !existingNames.has(String(p.name || '').trim().toLowerCase())
+                );
+                if (toInsert.length > 0) {
+                    merged.products = [...(merged.products || []), ...JSON.parse(JSON.stringify(toInsert))];
+                }
+                if (!merged.ratesNoteText || merged.ratesNoteText.indexOf('0.711') === -1) {
+                    merged.ratesNoteText = defaultState.ratesNoteText;
+                }
+                merged.migratedDaikinBbairV410 = true;
+            }
                 if (merged.categories.length === 0) merged.categories = JSON.parse(JSON.stringify(defaultState.categories));
                 merged.migratedCatalogGroupsV404 = true;
             }
