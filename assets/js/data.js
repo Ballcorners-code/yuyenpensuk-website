@@ -3,6 +3,10 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
         const ADMIN_DEVICE_KEY = 'yuyen_admin_device_v209';
         const ADMIN_SECRET_STORAGE_KEY = 'yuyen_admin_secret_v209';
         const DEFAULT_ADMIN_SECRET_KEY = '';
+        // URL หลักของ Google Apps Script (/exec) ที่ใช้ดึงข้อมูลสินค้าล่าสุดให้ทุกเครื่อง/ลูกค้าทุกคนอัตโนมัติ (V.5.01)
+        // สำคัญ: ต้องตรงกับ Web App URL (/exec) ที่คุณกด Deploy ล่าสุดใน Google Apps Script
+        const PUBLIC_CLOUD_GAS_URL = 'https://script.google.com/macros/s/AKfycbxQDPyUj82gGhqlfHl5YGbZAVokEmmDMu2HpudLsjEpiPrltsg_utSR6we3W2epK2ed/exec';
+        const PUBLIC_CLOUD_SYNC_META_KEY = 'yuyen_public_cloud_sync_v501';
         const DEFAULT_HERO_DATA = 'assets/images/hero-default.jpg';
         const DEFAULT_LOGO_DATA = 'assets/images/logo.png';
 
@@ -1386,7 +1390,7 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
             const base = JSON.parse(JSON.stringify(defaultState));
             const merged = Object.assign(base, parsed || {});
             merged.notificationConfig = Object.assign({}, defaultState.notificationConfig, (parsed && parsed.notificationConfig) || {});
-            if (!(merged.notificationConfig.gasWebhookUrl || '').trim() && defaultState.notificationConfig.gasWebhookUrl) {
+            if (!(merged.notificationConfig.gasWebhookUrl || '').trim() && (PUBLIC_CLOUD_GAS_URL || defaultState.notificationConfig.gasWebhookUrl)) {
                 merged.notificationConfig.gasWebhookUrl = defaultState.notificationConfig.gasWebhookUrl;
             }
             if (!Array.isArray(merged.clients) || merged.clients.length === 0) merged.clients = JSON.parse(JSON.stringify(defaultState.clients));
@@ -1438,9 +1442,12 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
                 merged.brands = (merged.brands || []).filter(b => String(b || '').trim() !== 'อะไหล่แท้');
                 if (merged.brands.length === 0) merged.brands = [...defaultState.brands];
                 merged.categories = (merged.categories || []).filter(c => c && c.id !== 'parts');
-            // V.4.10 Non-destructive auto-insert of 5 verified Daikin models (+20% rounded to nearest 100)
-            // Never overwrites existing user products, custom prices, or HD images!
-            if (!parsed || !parsed.migratedDaikinBbairV410) {
+                if (merged.categories.length === 0) merged.categories = JSON.parse(JSON.stringify(defaultState.categories));
+                merged.migratedCatalogGroupsV404 = true;
+            }
+            // V.4.10/V.5.01 Non-destructive auto-insert of 5 verified Daikin models (+20% rounded to nearest 100)
+            // Skips when loading directly from Public Cloud Sync so cloud backup stays 100% authoritative!
+            if ((!parsed || (!parsed.migratedDaikinBbairV410 && !parsed._fromPublicCloudSync))) {
                 const targetIds = [1091, 1092, 1093, 1094, 1095];
                 const existingIds = new Set((merged.products || []).map(p => Number(p.id)));
                 const existingNames = new Set((merged.products || []).map(p => String(p.name || '').trim().toLowerCase()));
@@ -1456,9 +1463,6 @@ const STORAGE_KEY = 'yuyen_engineering_site_v208';
                     merged.ratesNoteText = defaultState.ratesNoteText;
                 }
                 merged.migratedDaikinBbairV410 = true;
-            }
-                if (merged.categories.length === 0) merged.categories = JSON.parse(JSON.stringify(defaultState.categories));
-                merged.migratedCatalogGroupsV404 = true;
             }
             merged.products = (merged.products || []).map(p => {
                 const grp = (p.group === 'ac' || p.group === 'parts' || p.group === 'other')

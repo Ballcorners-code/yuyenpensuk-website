@@ -93,10 +93,10 @@
                         <span id="inquiry-alert-badge" class="min-w-[20px] h-[20px] px-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow ring-2 ring-white animate-pulse">1</span>
                     </button>
 
-                    <!-- Executive Luxury Login Button (Renamed to เข้าระบบ) -->
-                    <button onclick="openAdminGate()" class="btn-admin-luxury h-9 px-4 rounded-full text-emerald-50 inline-flex items-center gap-2 transition-all duration-300 whitespace-nowrap shrink-0" title="เข้าสู่ระบบจัดการเว็บไซต์สำหรับผู้ดูแลระบบ">
+                    <!-- Admin Button: Hidden on public website (V.5.02) — visible ONLY when logged in via secret admin link -->
+                    <button id="hdr-admin-login-btn" onclick="openAdminGate()" class="hidden btn-admin-luxury h-9 px-4 rounded-full text-emerald-50 inline-flex items-center gap-2 transition-all duration-300 whitespace-nowrap shrink-0" title="จัดการเว็บไซต์สำหรับผู้ดูแลระบบ">
                         <svg class="w-4 h-4 text-yuyen-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span id="hdr-login-btn-label" class="text-xs font-bold tracking-wide">เข้าระบบ</span>
+                        <span id="hdr-login-btn-label" class="text-xs font-bold tracking-wide">จัดการระบบ</span>
                     </button>
                 </div>
             </div>
@@ -763,7 +763,7 @@
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span id="footer-company-name" class="font-bold text-white text-sm">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span>
                 <span>| เลขประจำตัวผู้เสียภาษี <span id="footer-tax-id">0105569026761</span></span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px]">Web Portal V.4.10</span>
+                <span id="footer-version-badge" class="px-2 py-0.5 rounded-md bg-emerald-900/80 text-yuyen-bright font-semibold text-[11px] select-none">Web Portal V.5.02</span>
             </div>
             <div>© 2026 <span id="footer-copy-company">บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด</span> | โทร. <span id="footer-phone">097-428-9224</span></div>
         </div>
@@ -1299,6 +1299,32 @@
                 </div>
 
                 <!-- 3 Primary 1-Click Action Buttons -->
+                <!-- V.5.01 Public Live Cloud Auto-Sync Status Card -->
+                <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-300 space-y-2 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <span class="px-2 py-0.5 rounded-md bg-yuyen-dark text-yuyen-bright text-[10px] font-extrabold shrink-0">Live Sync V.5.01</span>
+                            <span class="text-xs font-extrabold text-yuyen-dark">ทุกอุปกรณ์และลูกค้าทุกคนจะดึงข้อมูลล่าสุดจาก Google Drive อัตโนมัติ</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span id="public-sync-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300">พร้อมซิงก์อัตโนมัติ (V.5.01)</span>
+                            <button type="button" onclick="testPublicCatalogSync()" class="px-3 py-1 rounded-lg bg-yuyen-emerald hover:bg-yuyen-dark text-white text-[11px] font-extrabold shadow-sm whitespace-nowrap">ทดสอบดึงข้อมูลสาธารณะ</button>
+                        </div>
+                    </div>
+                    <p id="public-sync-meta-text" class="text-[11px] text-slate-700 leading-relaxed">
+                        เมื่อคุณแก้ไขสินค้าหรือราคาแล้วกด <strong>"สำรองขึ้นคลาวด์ทันที"</strong> อุปกรณ์อื่น (iPad / มือถือ / ลูกค้า) ที่เปิดเว็บจะดึงชุดล่าสุดไปแสดงทันที โดยซ่อนกล่องข้อความลูกค้าและรหัสลับทั้งหมดอย่างปลอดภัย 100%
+                    </p>
+                    <!-- Warning if local GAS URL differs from GitHub default PUBLIC_CLOUD_GAS_URL -->
+                    <div id="public-sync-url-mismatch-box" class="hidden p-2.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-950 text-[11px] space-y-1.5">
+                        <div class="font-extrabold">⚠️ ลิงก์ /exec ของเครื่องนี้ไม่ตรงกับค่าเริ่มต้นในไฟล์ GitHub (assets/js/data.js)</div>
+                        <div class="leading-relaxed">อุปกรณ์อื่นหรือลูกค้าที่เปิดเว็บใหม่จะดึงข้อมูลจากลิงก์ใน <code>assets/js/data.js</code> กรุณานำลิงก์นี้ไปใส่ในตัวแปร <code>PUBLIC_CLOUD_GAS_URL</code> บน GitHub ด้วยครับ:</div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <code id="public-sync-mismatch-url" class="flex-1 min-w-0 truncate px-2 py-1 rounded bg-white border border-amber-300 text-[10px] font-mono"></code>
+                            <button type="button" onclick="copyCurrentGasUrlForGithub()" class="px-2.5 py-1 rounded-lg bg-amber-900 hover:bg-amber-950 text-white text-[10px] font-extrabold whitespace-nowrap">คัดลอกโค้ดสำหรับ GitHub</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <button type="button" id="btn-drive-test" onclick="testGoogleDriveConnection(false)" class="p-4 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-300/80 text-left transition-all shadow-sm group">
                         <div class="flex items-center gap-2.5">
@@ -1353,10 +1379,10 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h4 class="font-extrabold text-xs sm:text-sm text-yuyen-dark">ตั้งค่าการเชื่อมต่อ Google Apps Script ส่วนตัว (ใช้ลิงก์ /exec เดิมของบริษัทได้ทันที)</h4>
-                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.4.10</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
+                            <p class="text-[11px] text-slate-600">อัปเดตโค้ด <code>Code.gs</code> เป็นเวอร์ชัน <strong>V.5.02</strong> บน Deployment เดิม เพื่อใช้ทั้งแจ้งเตือน Google Sheets และสำรองข้อมูล Google Drive ในลิงก์เดียว</p>
                         </div>
                         <button type="button" onclick="openGasScriptModal()" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-sm whitespace-nowrap">
-                            ดู &amp; คัดลอกโค้ด Apps Script (V.4.10)
+                            ดู &amp; คัดลอกโค้ด Apps Script (V.5.01)
                         </button>
                     </div>
 
@@ -1483,7 +1509,7 @@
         <div class="bg-[#F7FCF9] rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-emerald-200">
             <div class="bg-gradient-to-r from-yuyen-deep via-yuyen-dark to-yuyen-primary text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.4.10</span></h3>
+                    <h3 class="font-extrabold text-base sm:text-lg">ระบบหลังบ้าน — บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด <span class="text-xs text-yuyen-bright font-semibold ml-1">V.5.02</span></h3>
                     <p class="text-[11px] text-emerald-200">ควบคุมข้อความสำคัญ สถิติหน้าแรก ค่าบริการ ข่าวสาร โลโก้ สินค้า ผลงาน ลูกค้าของเรา และข้อความติดต่อครบวงจร</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1586,8 +1612,11 @@
                                 <p class="text-[11px] text-slate-700">คัดลอกลิงก์ลับไปเปิดบน iPad หรือมือถือส่วนตัวของคุณครั้งเดียว ระบบจะยืนยันสิทธิ์กับ Google Sheets และจำเครื่องให้อัตโนมัติ (ซ่อนพารามิเตอร์จากแถบ URL ทันที)</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="copySecretAdminLink()" class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-extrabold shadow-sm">
-                                    คัดลอกลิงก์ลับบุ๊กมาร์กแอดมิน
+                                <button type="button" onclick="copySecretLoginGateUrl()" class="px-3.5 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-xs font-extrabold shadow-sm" title="คัดลอกลิงก์สำหรับเปิดหน้าต่างกรอกรหัสผ่าน (?admin)">
+                                    คัดลอกลิงก์หน้าล็อกอิน (?admin)
+                                </button>
+                                <button type="button" onclick="copySecretAdminLink()" class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-extrabold shadow-sm" title="คัดลอกลิงก์ลับพร้อมรหัสลับเพื่อเข้าหลังบ้านอัตโนมัติ (ห้ามส่งให้ลูกค้า)">
+                                    คัดลอกลิงก์ลับเข้าอัตโนมัติ
                                 </button>
                                 <button type="button" onclick="toggleRememberThisDevice()" id="btn-toggle-remember-device" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-yuyen-dark text-xs font-bold">
                                     จำเครื่องนี้เป็นแอดมิน
@@ -1873,6 +1902,16 @@
                                 <input id="cfg-admin-user" type="text" placeholder="บัญชีผู้ใช้ใหม่ (เช่น admin)" class="rounded-xl border border-emerald-200 px-3 py-2 text-xs">
                                 <input id="cfg-admin-pass" type="password" placeholder="รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)" class="rounded-xl border border-emerald-200 px-3 py-2 text-xs">
                                 <button type="button" onclick="saveAdminCredentials()" class="px-4 py-2 rounded-xl bg-yuyen-dark hover:bg-yuyen-primary text-white text-xs font-bold">บันทึกบัญชีและรหัสผ่าน</button>
+                            </div>
+                            <div class="pt-3 border-t border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-emerald-50/70 rounded-xl p-3">
+                                <div class="text-[11px] text-slate-700 space-y-0.5">
+                                    <div class="font-extrabold text-yuyen-dark">โหมดซ่อนปุ่มเข้าระบบ (Stealth Admin V.5.02) — ลูกค้าจะไม่เห็นปุ่มเข้าระบบหน้าเว็บ</div>
+                                    <div>เข้าหลังบ้านด้วยลิงก์ <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 font-bold text-yuyen-dark">https://yuyen-pensuk.com/?admin</code> หรือกดปุ่มลัด <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 font-bold text-yuyen-dark">Ctrl + Shift + A</code> (หรือแตะป้ายเวอร์ชันท้ายเว็บ 5 ครั้ง)</div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="copySecretLoginGateUrl()" class="px-3 py-1.5 rounded-lg bg-yuyen-dark hover:bg-yuyen-primary text-yuyen-bright text-[11px] font-extrabold shadow-sm whitespace-nowrap">คัดลอกลิงก์ ?admin</button>
+                                    <button type="button" onclick="copySecretAdminLink()" class="px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-amber-950 text-[11px] font-extrabold shadow-sm whitespace-nowrap">คัดลอกลิงก์ลับอัตโนมัติ</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2889,7 +2928,7 @@
         </div>
     </div>
 
-    <!-- ==================== NON-BLOCKING TOAST, CONFIRM & PROMPT UI (V.4.10) ==================== -->
+    <!-- ==================== NON-BLOCKING TOAST, CONFIRM & PROMPT UI (V.5.01) ==================== -->
     <div id="yuyen-toast-stack" class="yuyen-toast-stack" aria-live="polite"></div>
 
     <div id="yuyen-confirm-modal" onclick="if(event.target===this) resolveConfirmModal(false)" class="hidden fixed inset-0 z-[85] bg-[#02150B]/75 backdrop-blur-sm flex items-center justify-center p-4">

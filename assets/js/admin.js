@@ -475,6 +475,8 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
             isAdminLoggedIn = true;
             adminToastDismissed = false;
             if (rememberDevice) setDeviceRememberedAsAdmin(true);
+            const hdrBtn = document.getElementById('hdr-admin-login-btn');
+            if (hdrBtn) hdrBtn.classList.remove('hidden');
             const lbl = document.getElementById('hdr-login-btn-label');
             if (lbl) lbl.textContent = 'จัดการระบบ';
             updateNotificationUI();
@@ -487,28 +489,37 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
         }
 
         async function checkSecretAdminUrlOrRememberedDevice() {
-            // 1. Check Secret Admin Bookmark URL: ?admin_key=... (& optional gas=...)
+            // 1. Check Secret Admin URLs:
+            //    A) ?admin_key=... (& optional gas=...) -> One-click verified admin access
+            //    B) ?admin / ?yuyen_admin / #admin / #yuyen-admin -> Open Admin Login Gate
             try {
                 const params = new URLSearchParams(window.location.search || '');
                 const urlKey = (params.get('admin_key') || '').trim();
                 const urlGas = (params.get('gas') || '').trim();
+                const rawHash = (window.location.hash || '').trim().toLowerCase();
+                const hasSecretGateParam = params.has('admin') || params.has('yuyen_admin') || rawHash === '#admin' || rawHash === '#yuyen-admin';
+
                 if (urlKey) {
                     // Immediately strip sensitive params from browser address bar
                     try {
                         params.delete('admin_key');
                         params.delete('gas');
+                        params.delete('admin');
+                        params.delete('yuyen_admin');
                         const qs = params.toString();
-                        const cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || '');
+                        const cleanHash = (rawHash === '#admin' || rawHash === '#yuyen-admin') ? '' : (window.location.hash || '');
+                        const cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + cleanHash;
                         window.history.replaceState({}, document.title, cleanUrl);
                     } catch (e) {}
 
                     if (urlGas) {
                         appState.notificationConfig = Object.assign({}, defaultState.notificationConfig, appState.notificationConfig || {}, { gasWebhookUrl: urlGas });
-                        saveState();
+                        appState.driveBackupConfig = Object.assign({}, defaultState.driveBackupConfig, appState.driveBackupConfig || {}, { gasUrl: urlGas });
+                        saveState(true);
                     }
-                    const gasUrl = ((appState.notificationConfig || {}).gasWebhookUrl || '').trim();
+                    const dCfg = (typeof getDriveBackupConfig === 'function') ? getDriveBackupConfig() : {};
+                    const gasUrl = ((dCfg && dCfg.effectiveUrl) || (appState.notificationConfig || {}).gasWebhookUrl || '').trim();
                     if (gasUrl) {
-                        // Verify secret key directly against Google Apps Script server!
                         try {
                             const res = await fetch(`${gasUrl}${gasUrl.includes('?') ? '&' : '?'}action=list&key=${encodeURIComponent(urlKey)}&_t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
                             const data = await res.json();
@@ -516,24 +527,45 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                                 setAdminSecretKey(urlKey);
                                 setDeviceRememberedAsAdmin(true);
                                 applyCloudInquiries(data.inquiries || []);
-                                activateAdminSession(true, false);
+                                activateAdminSession(true, true);
+                                showToast('ยืนยันลิงก์ลับแอดมินสำเร็จ — เข้าสู่ระบบจัดการเว็บไซต์เรียบร้อยแล้วครับ', 'success', 4500);
                                 return;
                             } else {
-                                showToast('ลิงก์ลับแอดมินไม่ถูกต้อง (รหัสลับไม่ตรงกับ Google Apps Script) กรุณาตรวจสอบอีกครั้ง', 'warning', 4200);
+                                showToast('ลิงก์ลับแอดมินไม่ถูกต้อง (รหัสลับไม่ตรงกับ Google Apps Script) กรุณาตรวจสอบอีกครั้ง', 'warning', 4500);
                                 return;
                             }
                         } catch (err) {
                             console.warn('Secret link cloud verify failed:', err);
                         }
-                    } else if (urlKey === getAdminSecretKey()) {
+                    }
+                    if (urlKey === getAdminSecretKey() && getAdminSecretKey()) {
                         setAdminSecretKey(urlKey);
-                        activateAdminSession(true, false);
+                        activateAdminSession(true, true);
                         return;
                     }
                 }
+
+                if (hasSecretGateParam) {
+                    // Immediately strip ?admin / #admin from address bar so URL stays clean
+                    try {
+                        params.delete('admin');
+                        params.delete('yuyen_admin');
+                        const qs = params.toString();
+                        const cleanHash = (rawHash === '#admin' || rawHash === '#yuyen-admin') ? '' : (window.location.hash || '');
+                        const cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + cleanHash;
+                        window.history.replaceState({}, document.title, cleanUrl);
+                    } catch (e) {}
+
+                    if (isDeviceRememberedAsAdmin()) {
+                        activateAdminSession(false, true);
+                    } else {
+                        openAdminGate();
+                    }
+                    return;
+                }
             } catch (e) {}
 
-            // 2. Otherwise check if this device was remembered as Admin (Option 1)
+            // 2. Otherwise check if this device was remembered as Admin (quietly reveals "จัดการระบบ" button)
             if (isDeviceRememberedAsAdmin()) {
                 activateAdminSession(false, false);
             }
@@ -626,22 +658,36 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
             }
         }
 
+        async function copySecretLoginGateUrl() {
+            const base = (window.location.origin && window.location.origin !== 'null')
+                ? (window.location.origin + window.location.pathname)
+                : 'https://yuyen-pensuk.com/';
+            const gateLink = `${base}?admin`;
+            const ok = await copyTextWithFallback(gateLink);
+            if (ok) {
+                showToast('คัดลอกลิงก์หน้าล็อกอินลับ (?admin) เรียบร้อยแล้วครับ! เก็บไว้เป็นบุ๊กมาร์กส่วนตัวได้เลย', 'success', 5000);
+            } else {
+                await showPromptModal('คัดลอกลิงก์หน้าล็อกอินลับเฉพาะแอดมิน:', gateLink, { title: 'ลิงก์หน้าล็อกอินลับ (?admin)' });
+            }
+        }
+
         async function copySecretAdminLink() {
             const cfg = appState.notificationConfig || defaultState.notificationConfig;
-            const gasUrl = ((document.getElementById('cfg-notif-gas-url') && document.getElementById('cfg-notif-gas-url').value) || cfg.gasWebhookUrl || '').trim();
-            const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || getAdminSecretKey()).trim();
-            if (!secretKey) return showToast('กรุณากำหนด "รหัสลับแอดมิน" ในช่องที่ 3 ก่อนครับ', 'warning');
+            const dCfg = (typeof getDriveBackupConfig === 'function') ? getDriveBackupConfig() : {};
+            const gasUrl = ((document.getElementById('cfg-notif-gas-url') && document.getElementById('cfg-notif-gas-url').value) || (dCfg && dCfg.effectiveUrl) || cfg.gasWebhookUrl || '').trim();
+            const secretKey = ((document.getElementById('cfg-notif-secret-key') && document.getElementById('cfg-notif-secret-key').value) || (document.getElementById('cfg-drive-secret-key') && document.getElementById('cfg-drive-secret-key').value) || getAdminSecretKey()).trim();
+            if (!secretKey) return showToast('กรุณากำหนด "รหัสลับแอดมิน (Secret Key)" ในหน้าต่าง Google Drive หรือตั้งค่าแจ้งเตือนก่อนครับ', 'warning', 5000);
             setAdminSecretKey(secretKey);
             const base = (window.location.origin && window.location.origin !== 'null')
                 ? (window.location.origin + window.location.pathname)
-                : 'https://ballcorners-code.github.io/';
+                : 'https://yuyen-pensuk.com/';
             const params = new URLSearchParams();
             params.set('admin_key', secretKey);
             if (gasUrl) params.set('gas', gasUrl);
             const secretLink = `${base}?${params.toString()}`;
             const ok = await copyTextWithFallback(secretLink);
             if (ok) {
-                showToast('คัดลอก "ลิงก์ลับสำหรับบุ๊กมาร์กแอดมิน" เรียบร้อยแล้วครับ! (ห้ามส่งลิงก์นี้ให้ลูกค้า)', 'success', 5000);
+                showToast('คัดลอก "ลิงก์ลับเข้าอัตโนมัติ" เรียบร้อยแล้วครับ! (เก็บเป็นส่วนตัว ห้ามส่งให้ลูกค้า)', 'success', 5000);
             } else {
                 await showPromptModal('คัดลอกลิงก์ลับสำหรับเปิดบนเครื่องส่วนตัวของคุณ (ห้ามส่งให้ลูกค้า):', secretLink, { title: 'ลิงก์ลับแอดมิน' });
             }
@@ -707,8 +753,8 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 name: 'ทดสอบระบบแจ้งเตือน (Admin Test)',
                 phone: appState.phone || '097-428-9224',
                 line: '@yuyen_test',
-                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.4.10',
-                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.4.10',
+                topic: 'ทดสอบการรับ-ส่งแจ้งเตือน 2 ทาง V.5.01',
+                detail: 'ข้อความทดสอบจากระบบหลังบ้าน บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด V.5.01',
                 time: new Date().toLocaleString('th-TH', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' }),
                 unread: false
             };
@@ -731,14 +777,14 @@ function cleanLogoCanvasImage(img, maxW = 900, autoCleanBg = true) {
                 || getAdminSecretKey()).trim() || 'CHANGE_TO_YOUR_STRONG_SECRET_KEY';
             const backupFolderName = (dCfg.folderName || 'Yuyen_Website_Backups').trim();
             return `// =====================================================================
-// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.4.10)
+// Google Apps Script ส่วนตัวครบวงจร (Web Portal V.5.01)
 // 1) กล่องข้อความกลาง 2 ทาง: ส่งแจ้งเตือน Email + Google Sheets + LINE OA
 // 2) สำรอง & กู้คืนข้อมูลตรงเข้า Google Drive ส่วนตัว (ไม่ผ่านเซิร์ฟเวอร์ภายนอก)
 //    รองรับไฟล์ขนาดใหญ่ (ภาพ HD) ด้วยระบบแบ่งชิ้นอัตโนมัติ (Chunked Upload/Restore)
 // บริษัท อยู่เย็นเป็นสุข วิศวกรรม จำกัด
 // =====================================================================
 
-const SCRIPT_VERSION = "V.4.10";
+const SCRIPT_VERSION = "V.5.01";
 const NOTIFY_EMAIL = "${targetEmail}";
 const ADMIN_SECRET_KEY = "${secretKey}"; // รหัสลับเฉพาะแอดมิน (ต้องตรงกับหน้าเว็บ)
 const SHEET_FILE_NAME = "Yuyen_Website_Inquiries";
@@ -754,6 +800,31 @@ function getStoredAdminAuth() {
     user: props.getProperty("ADMIN_USER") || DEFAULT_ADMIN_USER,
     pass: props.getProperty("ADMIN_PASS") || DEFAULT_ADMIN_PASS
   };
+}
+
+// คัดกรองข้อมูลส่วนบุคคลและรหัสลับออกทั้งหมดก่อนส่งให้หน้าเว็บสาธารณะ (V.5.01)
+function sanitizePublicBackupJson(rawText) {
+  try {
+    const obj = JSON.parse(String(rawText || "{}"));
+    if (!obj || typeof obj !== "object" || !Array.isArray(obj.products)) return null;
+    delete obj.inquiries;
+    delete obj.adminUser;
+    delete obj.adminPass;
+    delete obj.adminPassHash;
+    delete obj.adminSalt;
+    delete obj.driveBackupConfig;
+    if (obj.notificationConfig && typeof obj.notificationConfig === "object") {
+      obj.notificationConfig = {
+        lineForwardOption: obj.notificationConfig.lineForwardOption !== false
+      };
+    } else {
+      delete obj.notificationConfig;
+    }
+    obj._fromPublicCloudSync = true;
+    return JSON.stringify(obj);
+  } catch (err) {
+    return null;
+  }
 }
 
 function jsonResponse(obj) {
@@ -936,7 +1007,7 @@ function doPost(e) {
       return jsonResponse({ status: "ok", deleted: data.fileId });
     }
 
-    // --- 1C-2. ตรวจสอบการล็อกอินแอดมินจากทุกเบราว์เซอร์ (V.4.10) ---
+    // --- 1C-2. ตรวจสอบการล็อกอินแอดมินจากทุกเบราว์เซอร์ (V.5.01) ---
     if (action === "admin_login") {
       const auth = getStoredAdminAuth();
       const ok = String(data.user || "").trim() === auth.user && String(data.pass || "") === auth.pass;
@@ -1008,12 +1079,102 @@ function doPost(e) {
 function doGet(e) {
   try {
     const p = (e && e.parameter) ? e.parameter : {};
+    const action = String(p.action || "list").trim();
+
+    // --- 2P. สาธารณะ (อ่านอย่างเดียว): ดึงข้อมูลสินค้าและหน้าเว็บชุดล่าสุดจาก Google Drive ให้ทุกเครื่องอัตโนมัติ (V.5.01) ---
+    // ไม่เปิดเผยกล่องข้อความลูกค้า (inquiries) รหัสลับ หรือข้อมูลส่วนตัวใดๆ
+    if (action === "public_catalog") {
+      const rootFolder = getBackupRootFolder(DRIVE_BACKUP_ROOT_FOLDER);
+      const backups = collectDriveBackups(rootFolder);
+      if (backups.length === 0) {
+        return jsonResponse({
+          status: "empty",
+          publicCatalog: true,
+          scriptVersion: SCRIPT_VERSION,
+          message: "ยังไม่มีไฟล์สำรองในโฟลเดอร์ " + rootFolder.getName()
+        });
+      }
+
+      const latestMeta = backups[0];
+      const targetFile = DriveApp.getFileById(latestMeta.fileId);
+      const dt = targetFile.getLastUpdated();
+      const updatedMs = dt.getTime();
+      const updatedStr = Utilities.formatDate(dt, "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
+      const offset = p.offset !== undefined ? Number(p.offset) : -1;
+      const length = p.length !== undefined ? Number(p.length) : 3000000;
+
+      // หากเครื่องลูกค้ามีข้อมูลชุดล่าสุดนี้อยู่แล้ว ตอบกลับทันทีโดยไม่ต้องโหลดซ้ำ
+      const knownFileId = String(p.knownFileId || "").trim();
+      const knownUpdatedMs = Number(p.knownUpdatedMs || 0);
+      if (offset < 0 && knownFileId && knownFileId === latestMeta.fileId && knownUpdatedMs === updatedMs) {
+        return jsonResponse({
+          status: "not_modified",
+          publicCatalog: true,
+          scriptVersion: SCRIPT_VERSION,
+          fileId: latestMeta.fileId,
+          fileName: targetFile.getName(),
+          version: latestMeta.version || "",
+          updatedAt: updatedStr,
+          updatedMs: updatedMs
+        });
+      }
+
+      const rawContent = targetFile.getBlob().getDataAsString("UTF-8");
+      const safeContent = sanitizePublicBackupJson(rawContent);
+      if (!safeContent) {
+        return jsonResponse({ status: "error", message: "รูปแบบไฟล์สำรองไม่ถูกต้อง" });
+      }
+      const totalLen = safeContent.length;
+
+      if (offset >= 0) {
+        return jsonResponse({
+          status: "ok",
+          publicCatalog: true,
+          chunked: true,
+          scriptVersion: SCRIPT_VERSION,
+          fileId: latestMeta.fileId,
+          fileName: targetFile.getName(),
+          updatedAt: updatedStr,
+          updatedMs: updatedMs,
+          totalLength: totalLen,
+          offset: offset,
+          chunk: safeContent.slice(offset, offset + length)
+        });
+      }
+
+      if (totalLen > 8000000) {
+        return jsonResponse({
+          status: "chunked_required",
+          publicCatalog: true,
+          scriptVersion: SCRIPT_VERSION,
+          fileId: latestMeta.fileId,
+          fileName: targetFile.getName(),
+          version: latestMeta.version || "",
+          sizeBytes: totalLen,
+          totalLength: totalLen,
+          updatedAt: updatedStr,
+          updatedMs: updatedMs
+        });
+      }
+
+      return jsonResponse({
+        status: "ok",
+        publicCatalog: true,
+        scriptVersion: SCRIPT_VERSION,
+        fileId: latestMeta.fileId,
+        fileName: targetFile.getName(),
+        version: latestMeta.version || "",
+        sizeBytes: totalLen,
+        updatedAt: updatedStr,
+        updatedMs: updatedMs,
+        backupJson: safeContent
+      });
+    }
+
     const key = String(p.key || "").trim();
     if (!isAuthorizedKey(key)) {
       return jsonResponse({ status: "unauthorized", message: "Invalid admin secret key" });
     }
-
-    const action = String(p.action || "list").trim();
 
     // --- 2A. ทดสอบการเชื่อมต่อ Google Drive + ดึงรายการไฟล์สำรอง ---
     if (action === "drive_test" || action === "drive_list") {
@@ -1359,7 +1520,7 @@ function doGet(e) {
             showToast(
                 syncedToCloud
                     ? 'อัปเดตบัญชีผู้ใช้และรหัสผ่านใหม่บน Google Cloud เรียบร้อยแล้ว (มีผลกับทุกเบราว์เซอร์ทันทีครับ)'
-                    : 'อัปเดตรหัสผ่านในเครื่องนี้เรียบร้อยแล้ว (หากต้องการให้ซิงก์ทุกเบราว์เซอร์ กรุณาอัปเดตโค้ด Apps Script เป็น V.4.10)',
+                    : 'อัปเดตรหัสผ่านในเครื่องนี้เรียบร้อยแล้ว (หากต้องการให้ซิงก์ทุกเบราว์เซอร์ กรุณาอัปเดตโค้ด Apps Script เป็น V.5.01)',
                 'success',
                 6000
             );
@@ -1371,8 +1532,10 @@ function doGet(e) {
             stopAdminCloudAutoSync();
             setDeviceRememberedAsAdmin(false);
             document.getElementById('admin-panel-modal').classList.add('hidden');
+            const hdrBtn = document.getElementById('hdr-admin-login-btn');
+            if (hdrBtn) hdrBtn.classList.add('hidden');
             const lbl = document.getElementById('hdr-login-btn-label');
-            if (lbl) lbl.textContent = 'เข้าระบบ';
+            if (lbl) lbl.textContent = 'จัดการระบบ';
             updateNotificationUI();
         }
 
@@ -4633,7 +4796,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.4.10';
+        const WEB_PORTAL_VERSION = 'V.5.02';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -4716,6 +4879,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
 
         function openCloudDriveModal() {
             updateDriveModalSummary();
+            updatePublicSyncStatusPanel();
             const m = document.getElementById('cloud-drive-modal');
             if (m) m.classList.remove('hidden');
             // Silently check & load existing backups list when modal opens if URL is set
@@ -5162,7 +5326,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
             const blob = new Blob([JSON.stringify(stripSensitiveState(appState), null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v4_10.json';
+            a.download = 'yuyen_website_backup_v5_02.json';
             a.click();
         }
 
@@ -5283,8 +5447,14 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
             updateNotificationUI();
             checkSecretAdminUrlOrRememberedDevice();
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && isAdminLoggedIn) {
-                    syncInquiriesFromCloud(true);
+                if (!document.hidden) {
+                    if (isAdminLoggedIn) {
+                        syncInquiriesFromCloud(true);
+                    }
+                    const nowMs = Date.now();
+                    if (nowMs - lastPublicCloudCheckAt > 60000) {
+                        syncPublicCatalogFromCloud(false, true);
+                    }
                 }
             });
             setTimeout(() => openPromoModal(false), 1200);
@@ -5319,6 +5489,8 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
                 if (!appState.autoSmoothedProductsV305) {
                     await smoothAllExistingProductImages(true);
                 }
+                // V.5.01: ดึงข้อมูลสินค้าและราคาชุดล่าสุดจาก Google Drive มาแสดงอัตโนมัติในทุกอุปกรณ์
+                await syncPublicCatalogFromCloud(false, true);
             })();
         });
 
@@ -5351,3 +5523,260 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
                 showToast(`คำนวณ +20% ปัดหลักร้อย: ${base.toLocaleString()} → ${rounded.toLocaleString()} ฿ (กด "บันทึก" เพื่อยืนยัน)`, 'success', 4000);
             }
         }
+
+        /* ==================== V.5.01 PUBLIC LIVE CLOUD AUTO-SYNC ENGINE ==================== */
+        let isPublicCloudSyncing = false;
+        let lastPublicCloudCheckAt = 0;
+
+        function getPublicCloudSyncMeta() {
+            try {
+                const raw = localStorage.getItem(PUBLIC_CLOUD_SYNC_META_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setPublicCloudSyncMeta(meta) {
+            try {
+                localStorage.setItem(PUBLIC_CLOUD_SYNC_META_KEY, JSON.stringify(meta || {}));
+            } catch (e) {}
+        }
+
+        function getPublicCloudGasUrl() {
+            const cfg = (typeof getDriveBackupConfig === 'function') ? getDriveBackupConfig() : {};
+            return ((cfg && cfg.effectiveUrl) || (typeof PUBLIC_CLOUD_GAS_URL !== 'undefined' ? PUBLIC_CLOUD_GAS_URL : '') || '').trim();
+        }
+
+        function updatePublicSyncStatusPanel() {
+            const badgeEl = document.getElementById('public-sync-status-badge');
+            const metaEl = document.getElementById('public-sync-meta-text');
+            const warnBox = document.getElementById('public-sync-url-mismatch-box');
+            const warnUrlEl = document.getElementById('public-sync-mismatch-url');
+            const meta = getPublicCloudSyncMeta();
+
+            if (badgeEl) {
+                if (meta && meta.updatedAt) {
+                    badgeEl.textContent = 'ซิงก์ล่าสุด: ' + meta.updatedAt;
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-yuyen-dark border border-emerald-300';
+                } else {
+                    badgeEl.textContent = 'พร้อมซิงก์อัตโนมัติ (V.5.01)';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300';
+                }
+            }
+            if (metaEl && meta && meta.fileName) {
+                metaEl.textContent = `ไฟล์สาธารณะล่าสุดที่ทุกเครื่องได้รับ: ${meta.fileName} (${meta.productsCount || '-'} รายการ)`;
+            }
+
+            if (warnBox) {
+                const curUrl = getPublicCloudGasUrl();
+                const defUrl = (typeof PUBLIC_CLOUD_GAS_URL !== 'undefined' ? PUBLIC_CLOUD_GAS_URL : '').trim();
+                const hasMismatch = !!(curUrl && defUrl && curUrl !== defUrl);
+                warnBox.classList.toggle('hidden', !hasMismatch);
+                if (hasMismatch && warnUrlEl) {
+                    warnUrlEl.textContent = curUrl;
+                }
+            }
+        }
+
+        function copyCurrentGasUrlForGithub() {
+            const curUrl = getPublicCloudGasUrl();
+            if (!curUrl) return;
+            const snippet = `const PUBLIC_CLOUD_GAS_URL = '${curUrl}';`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(snippet).then(() => {
+                    if (typeof showToast === 'function') showToast('คัดลอกบรรทัด PUBLIC_CLOUD_GAS_URL เรียบร้อยแล้ว นำไปวางแทนบรรทัดเดิมใน assets/js/data.js บน GitHub ได้เลยครับ', 'success', 5500);
+                }).catch(() => {});
+            }
+        }
+
+        async function syncPublicCatalogFromCloud(forceRefresh = false, silent = true) {
+            if (isPublicCloudSyncing) return { status: 'busy' };
+            const gasUrl = getPublicCloudGasUrl();
+            if (!gasUrl) return { status: 'no_url' };
+
+            isPublicCloudSyncing = true;
+            lastPublicCloudCheckAt = Date.now();
+            try {
+                const cachedMeta = forceRefresh ? null : getPublicCloudSyncMeta();
+                const params = {
+                    action: 'public_catalog',
+                    _t: String(Date.now())
+                };
+                if (cachedMeta && cachedMeta.fileId && cachedMeta.updatedMs) {
+                    params.knownFileId = String(cachedMeta.fileId);
+                    params.knownUpdatedMs = String(cachedMeta.updatedMs);
+                }
+                const qs = new URLSearchParams(params).toString();
+                const res = await fetch(`${gasUrl}${gasUrl.includes('?') ? '&' : '?'}${qs}`, { method: 'GET', redirect: 'follow' });
+                const data = await res.json();
+
+                if (!data) return { status: 'error' };
+                if (data.status === 'unauthorized') {
+                    // Apps Script ยังเป็นเวอร์ชันเก่า (ก่อน V.5.01) ที่ยังไม่เปิด action=public_catalog
+                    if (!silent && typeof showToast === 'function') {
+                        showToast('กรุณาอัปเดตโค้ด Google Apps Script เป็น V.5.01 และกด Deploy (New version) เพื่อให้ทุกเครื่องดึงข้อมูลอัตโนมัติได้ครับ', 'warning', 6500);
+                    }
+                    return { status: 'upgrade_needed' };
+                }
+                if (data.status === 'empty') {
+                    if (!silent && typeof showToast === 'function') {
+                        showToast('ยังไม่มีไฟล์สำรองใน Google Drive กรุณากด "2. สำรองขึ้นคลาวด์ทันที" ก่อน 1 ครั้งครับ', 'warning', 5000);
+                    }
+                    return { status: 'empty' };
+                }
+                if (data.status === 'not_modified') {
+                    setPublicCloudSyncMeta({
+                        ...(cachedMeta || {}),
+                        fileId: data.fileId || (cachedMeta && cachedMeta.fileId),
+                        fileName: data.fileName || (cachedMeta && cachedMeta.fileName),
+                        updatedAt: data.updatedAt || (cachedMeta && cachedMeta.updatedAt),
+                        updatedMs: Number(data.updatedMs || (cachedMeta && cachedMeta.updatedMs) || 0),
+                        checkedAt: Date.now()
+                    });
+                    updatePublicSyncStatusPanel();
+                    if (!silent && typeof showToast === 'function') {
+                        showToast(`หน้าเว็บทุกเครื่องตรงกับข้อมูลล่าสุดบน Google Drive แล้ว (${data.updatedAt || ''})`, 'success', 4200);
+                    }
+                    return { status: 'not_modified' };
+                }
+
+                // ป้องกันการเขียนทับงานที่แอดมินกำลังแก้ไขอยู่บนเครื่องหลัก (ถ้าแอดมินล็อกอินอยู่และข้อมูลในเครื่องใหม่กว่า)
+                const cloudUpdatedMs = Number(data.updatedMs || 0);
+                const localTs = Number((appState && appState._lastSavedAt) || 0);
+                if (!forceRefresh && typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn && localTs > cloudUpdatedMs + 5000) {
+                    return { status: 'skipped_local_newer' };
+                }
+
+                let rawJsonText = '';
+                if (data.status === 'chunked_required' && data.fileId) {
+                    const totalLen = Number(data.totalLength) || 0;
+                    const SLICE = 3000000;
+                    const parts = [];
+                    let offset = 0;
+                    while (offset < totalLen) {
+                        const cqs = new URLSearchParams({
+                            action: 'public_catalog',
+                            offset: String(offset),
+                            length: String(SLICE),
+                            _t: String(Date.now())
+                        }).toString();
+                        const cres = await fetch(`${gasUrl}${gasUrl.includes('?') ? '&' : '?'}${cqs}`, { method: 'GET', redirect: 'follow' });
+                        const cdata = await cres.json();
+                        if (!cdata || cdata.status !== 'ok') throw new Error('ดาวน์โหลดข้อมูลสาธารณะแบบแบ่งชิ้นไม่สำเร็จ');
+                        parts.push(String(cdata.chunk || ''));
+                        offset += SLICE;
+                    }
+                    rawJsonText = parts.join('');
+                } else if (data.status === 'ok' && data.backupJson) {
+                    rawJsonText = data.backupJson;
+                } else {
+                    return { status: 'error', message: data.message };
+                }
+
+                const parsed = JSON.parse(rawJsonText);
+                if (!parsed || !Array.isArray(parsed.products)) return { status: 'invalid' };
+
+                // คงค่า local inquiries / notificationConfig / driveBackupConfig ของเครื่องปัจจุบันไว้
+                const prevInquiries = Array.isArray(appState.inquiries) ? appState.inquiries : [];
+                const prevNotif = appState.notificationConfig ? JSON.parse(JSON.stringify(appState.notificationConfig)) : JSON.parse(JSON.stringify(defaultState.notificationConfig));
+                const prevDrive = appState.driveBackupConfig ? JSON.parse(JSON.stringify(appState.driveBackupConfig)) : JSON.parse(JSON.stringify(defaultState.driveBackupConfig));
+
+                parsed._fromPublicCloudSync = true;
+                parsed.migratedDaikinBbairV410 = true;
+                parsed.migratedCatalogGroupsV404 = true;
+
+                appState = mergeWithDefaults(parsed);
+                appState.inquiries = prevInquiries;
+                appState.notificationConfig = Object.assign({}, prevNotif, {
+                    lineForwardOption: parsed.notificationConfig ? parsed.notificationConfig.lineForwardOption !== false : prevNotif.lineForwardOption
+                });
+                appState.driveBackupConfig = prevDrive;
+                appState._lastSavedAt = cloudUpdatedMs || Date.now();
+
+                saveState(true);
+                applyBrandingToDOM();
+                renderHeroSlideshow();
+                renderBrandSelects();
+                renderCategorySelects();
+                renderProducts();
+                renderServiceRates();
+                renderGalleries();
+                renderClientsMarquee();
+                renderNews();
+                renderPromoUI();
+                updateCartUI();
+                if (typeof isAdminLoggedIn !== 'undefined' && isAdminLoggedIn && typeof renderAdminLists === 'function') {
+                    renderAdminLists();
+                }
+
+                setPublicCloudSyncMeta({
+                    fileId: data.fileId || '',
+                    fileName: data.fileName || '',
+                    updatedAt: data.updatedAt || '',
+                    updatedMs: cloudUpdatedMs,
+                    productsCount: (appState.products || []).length,
+                    syncedAt: Date.now(),
+                    checkedAt: Date.now()
+                });
+                updatePublicSyncStatusPanel();
+
+                if (!silent && typeof showToast === 'function') {
+                    showToast(`ซิงก์ข้อมูลสาธารณะสำเร็จ! (${(appState.products || []).length} รายการ • อัปเดต ${data.updatedAt || ''})`, 'success', 5000);
+                }
+                return { status: 'ok', count: (appState.products || []).length };
+            } catch (err) {
+                console.warn('Public cloud auto-sync skipped:', err);
+                if (!silent && typeof showToast === 'function') {
+                    showToast('ทดสอบดึงข้อมูลสาธารณะไม่สำเร็จ: กรุณาตรวจสอบว่าอัปเดต Apps Script เป็น V.5.01 และ Deploy (New version) แล้ว', 'error', 5500);
+                }
+                return { status: 'error', error: err };
+            } finally {
+                isPublicCloudSyncing = false;
+            }
+        }
+
+        async function testPublicCatalogSync() {
+            saveDriveBackupConfig(true);
+            await syncPublicCatalogFromCloud(true, false);
+        }
+
+        /* ==================== V.5.02 STEALTH ADMIN ACCESS TRIGGERS ==================== */
+        (function initStealthAdminTriggers() {
+            // 1. Keyboard shortcut: Ctrl + Shift + A (or Cmd + Shift + A on Mac)
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || '').toLowerCase() === 'a') {
+                    e.preventDefault();
+                    if (typeof openAdminGate === 'function') openAdminGate();
+                }
+            });
+
+            // 2. Hash change trigger: typing #admin or #yuyen-admin in URL bar while already on page
+            window.addEventListener('hashchange', () => {
+                const h = (window.location.hash || '').trim().toLowerCase();
+                if (h === '#admin' || h === '#yuyen-admin') {
+                    try {
+                        window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+                    } catch (err) {}
+                    if (typeof openAdminGate === 'function') openAdminGate();
+                }
+            });
+
+            // 3. Invisible 5-tap emergency trigger on Footer Version Badge (Web Portal V.5.02)
+            window.addEventListener('DOMContentLoaded', () => {
+                const badge = document.getElementById('footer-version-badge');
+                if (!badge) return;
+                let tapCount = 0;
+                let tapTimer = null;
+                badge.addEventListener('click', () => {
+                    tapCount += 1;
+                    clearTimeout(tapTimer);
+                    if (tapCount >= 5) {
+                        tapCount = 0;
+                        if (typeof openAdminGate === 'function') openAdminGate();
+                    } else {
+                        tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+                    }
+                });
+            });
+        })();
