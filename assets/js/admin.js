@@ -4796,7 +4796,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
         }
 
         /* ==================== DIRECT PRIVATE GOOGLE DRIVE CLOUD BACKUP & RESTORE ENGINE (V.4.03) ==================== */
-        const WEB_PORTAL_VERSION = 'V.5.02';
+        const WEB_PORTAL_VERSION = 'V.5.03';
         let isDriveBusy = false;
         let driveAutoBackupTimer = null;
 
@@ -5326,7 +5326,7 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
             const blob = new Blob([JSON.stringify(stripSensitiveState(appState), null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'yuyen_website_backup_v5_02.json';
+            a.download = 'yuyen_website_backup_v5_03.json';
             a.click();
         }
 
@@ -5544,8 +5544,12 @@ ${p.name}`, cur, { title: 'วางลิงก์รูปภาพสิน�
         }
 
         function getPublicCloudGasUrl() {
+            const officialUrl = (typeof PUBLIC_CLOUD_GAS_URL !== 'undefined' ? PUBLIC_CLOUD_GAS_URL : '').trim();
+            if (typeof isAdminLoggedIn === 'undefined' || !isAdminLoggedIn) {
+                if (officialUrl) return officialUrl;
+            }
             const cfg = (typeof getDriveBackupConfig === 'function') ? getDriveBackupConfig() : {};
-            return ((cfg && cfg.effectiveUrl) || (typeof PUBLIC_CLOUD_GAS_URL !== 'undefined' ? PUBLIC_CLOUD_GAS_URL : '') || '').trim();
+            return ((cfg && cfg.effectiveUrl) || officialUrl || '').trim();
         }
 
         function updatePublicSyncStatusPanel() {
